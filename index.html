@@ -65,9 +65,11 @@
         <section id="story-panel">
 
             <!-- Story Image -->
-            <div id="image-container">
+            <div id="image-container" role="img" aria-label="Story illustration">
+                <!--aria-label Provides an initial accessible description that JavaScript will update. img Treats the entire container as one composite image.-->
 
-                <img id="story-image" src="images/story-placeholder.png" alt="Current story scene">
+                <img id="story-image" src="images/story-placeholder.png" alt="">
+                <!--  alt="" Prevents redundant descriptions of individual image layers.-->
 
             </div>
 

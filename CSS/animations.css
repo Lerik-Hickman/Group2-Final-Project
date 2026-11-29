@@ -1,4 +1,38 @@
 /* ========================================
+   Cinematic Scene Animations & Visual Effects
+   Animation Design & Implementation - Kristina
+   CSS Generation - OpenAI ChatGPT
+   ======================================== */
+
+
+/* ===================================
+   SCENE 1 - THE ADVENTURE BEGINS
+   =================================== */
+#image-container {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+.scene-1 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 80% 25%;
+    animation: scene1ZoomIn 5s ease-in-out forwards;
+}
+
+@keyframes scene1ZoomIn {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.4);
+    }
+}
+
+
+/* ========================================
    SCENE 2 - BOBLIN'S HUT
    ======================================== */
 
@@ -68,4 +102,1204 @@
     100% {
         transform: translateX(-35%);
     }
+}
+
+
+/* =================================
+   SCENE 3 - Kill Boblin the Goblin
+   ================================= */
+
+.scene-3 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 45% 40%;
+    animation: boblinAttack 4s ease-in-out forwards;
+}
+
+@keyframes boblinAttack {
+
+    /* Starting position */
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    /* Build tension */
+    35% {
+        transform: scale(1.15);
+        filter: brightness(1);
+    }
+
+    /* Sudden lunge */
+    45% {
+        transform: scale(1.4);
+    }
+
+    /* Impact - camera shake */
+    48% {
+        transform: scale(1.4) translate(-2%, 1%);
+    }
+
+    51% {
+        transform: scale(1.4) translate(2%, -1%);
+    }
+
+    54% {
+        transform: scale(1.4) translate(-1%, 1%);
+    }
+
+    /* Stabilize */
+    60% {
+        transform: scale(1.4) translate(0, 0);
+        filter: brightness(1);
+    }
+
+    /* Fade to black */
+    100% {
+        transform: scale(1.4);
+        filter: brightness(0);
+    }
+}
+
+
+/* =================================
+   SCENE 4 - Recruit Boblin the Goblin
+   ================================= */
+
+.scene-4 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 35% 65%;
+    animation: boblinHandshake 4.5s ease-in-out forwards;
+}
+
+@keyframes boblinHandshake {
+
+    /* Starting position */
+    0% {
+        transform: scale(1);
+        filter: brightness(1) saturate(1);
+    }
+
+    /* Zoom toward handshake */
+    22% {
+        transform: scale(1.15);
+    }
+
+    /* First handshake */
+    28% {
+        transform: scale(1.15) translateY(-2%) rotate(1deg);
+    }
+
+    34% {
+        transform: scale(1.15) translateY(2%) rotate(-1deg);
+    }
+
+    /* Second handshake */
+    40% {
+        transform: scale(1.15) translateY(-2%) rotate(1deg);
+    }
+
+    46% {
+        transform: scale(1.15) translateY(2%) rotate(-1deg);
+    }
+
+    /* Settle */
+    55% {
+        transform: scale(1.15);
+        filter: brightness(1) saturate(1);
+    }
+
+    /* Reveal Boblin ready for adventure */
+    80% {
+        transform: scale(1);
+    }
+
+    /* Warm celebratory finish */
+    100% {
+        transform: scale(1);
+        filter: brightness(1.08) saturate(1.15);
+    }
+}
+
+
+/* ========================================
+   SCENE 5 - TRAIN WITH THE WIZARDS
+   ======================================== */
+
+#image-container.scene-5 {
+    position: relative;
+}
+
+.scene-5 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+/* Crystal ball glow */
+.scene-5::before {
+    animation: magicPulse 5s ease-in-out infinite alternate;
+    content: "";
+    position: absolute;
+    left: 44%; /*Horizontal location of the crystal ball*/
+    top: 62%; /*Vertical location of the crystal ball*/
+    width: 25%;
+    aspect-ratio: 1; /*Creates a square area for our circular glow*/
+    transform: translate(-50%, -50%); /*Centers the glow over the crystal ball*/
+    background: radial-gradient(
+        circle,
+        rgba(180, 230, 255, 0.9) 0%,
+        rgba(60, 150, 255, 0.6) 30%,
+        transparent 70%
+    );
+    mix-blend-mode: screen; /*Blends the light into the illustration*/
+    pointer-events: none; /*Prevents the glow from intercepting mouse clicks*/
+    z-index: 2;
+}
+
+
+@keyframes magicPulse {
+
+    /* Magic dormant */
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    /* Magic awakens */
+    25% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Energy builds */
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.4);
+    }
+
+    /* Energy recedes */
+    70% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Magical climax */
+    85% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.6);
+    }
+
+    /* Magic settles */
+    100% {
+        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+
+/* Floating magical particles */
+.scene-5::after {
+    content: "";
+    position: absolute;
+    left: 44%;
+    top: 62%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c4f5ff;
+
+    box-shadow:
+        -25px -15px 5px 2px #70d6ff,
+         20px -30px 4px 1px #ffffff,
+        -15px -50px 6px 2px #70d6ff,
+         30px -65px 5px 1px #ffffff,
+          5px -85px 6px 2px #70d6ff;
+
+    pointer-events: none;
+    z-index: 3;
+    animation: magicParticles 3s ease-out infinite;
+}
+
+@keyframes magicParticles {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 0.8;
+    }
+
+    70% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-60px);
+    }
+}
+
+
+   /* ========================================
+   SCENE 6 - GET FLYING POTION
+   ======================================== */
+
+#image-container.scene-6 {
+    position: relative;
+}
+
+/* Background layer */
+.scene-6 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+/* Flying potion layer */
+.scene-6 #flying-potion {
+    animation: potionLevitate 4s ease-in-out infinite;
+    position: absolute;
+    left: 51%;  /*Aligns the potion with the golden stand.*/
+    bottom: 21%;  /*Positions the potion above the stand.*/
+    width: 26%;  /*/*Sizes the potion relative to the container.*/
+    height: auto;
+    transform: translateX(-50%);  /*Centers the potion horizontally.*/
+    z-index: 2;  /*Places the potion in front of the background.*/
+    pointer-events: none;
+}
+
+/*This will make the potion rise, tilt, descend and repeat with a glowing effect.*/
+@keyframes potionLevitate {
+    0%, 100% {
+        transform: translate(-50%, 0);
+        filter: drop-shadow(0 0 4px #70d6ff);
+    }
+
+    50% {
+        transform: translate(-50%, -45%) rotate(-5deg);
+        filter: drop-shadow(0 0 20px #70d6ff)
+                drop-shadow(0 0 10px #ffffff);
+    }
+}
+
+
+/* ========================================
+   SCENE 7 - GET THE MIGHT POTION
+   ======================================== */
+
+#image-container.scene-7 {
+    position: relative;
+}
+
+/* Background layer */
+.scene-7 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+/* Might potion layer */
+.scene-7 #might-potion {
+    animation: mightPower 5s ease-in-out infinite;
+    position: absolute;
+    left: 50%;
+    bottom: 13%;
+    width: 30%;
+    height: auto;
+    transform: translateX(-50%);
+    transform-origin: 50% 78%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+
+
+@keyframes mightPower {
+    0% {
+        transform: translateX(-50%);
+        filter: drop-shadow(0 0 2px #ff4500);
+    }
+
+    30% {
+        transform: translateX(-50%) scale(1.05);
+        filter: drop-shadow(0 0 12px #ff4500);
+    }
+
+    40% {
+        transform: translateX(-50%) rotate(-3deg) scale(1.08);
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(3deg) scale(1.08);
+    }
+
+    60% {
+        transform: translateX(-50%) rotate(-3deg) scale(1.1);
+        filter: drop-shadow(0 0 25px #ff4500)
+                drop-shadow(0 0 15px #ffd700);
+    }
+
+    70% {
+        transform: translateX(-50%) rotate(3deg) scale(1.1);
+    }
+
+    80% {
+        transform: translateX(-50%) scale(1.12);
+        filter: drop-shadow(0 0 30px #ffd700);
+    }
+
+    100% {
+        transform: translateX(-50%);
+        filter: drop-shadow(0 0 5px #ff4500);
+    }
+}
+
+
+/* ========================================
+   SCENE 8 - ARRIVE AT THE TOWER
+   ======================================== */
+
+.scene-8 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 75% 45%;
+    animation: scene8ZoomIn 5s ease-in-out forwards;
+
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 80% 25%;
+    animation: scene1ZoomIn 5s ease-in-out forwards;
+}
+
+
+@keyframes scene8ZoomIn {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.4);
+    }
+}
+
+/* ========================================
+   SCENE 9 - TRAVERSE THE STAIRS AND FIGHT UNDEAD
+   ======================================== */
+
+.scene-9 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 42% 45%;
+    animation: undeadAttack 5s ease-in-out forwards;
+}
+
+@keyframes undeadAttack {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    40% {
+        transform: scale(1.15);
+    }
+
+    48% {
+        transform: scale(1.5);
+    }
+
+    51% {
+        transform: scale(1.5) translate(-2%, 1%);
+    }
+
+    54% {
+        transform: scale(1.5) translate(2%, -1%);
+    }
+
+    57% {
+        transform: scale(1.5) translate(-1%, 1%);
+    }
+
+    60% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1.2);
+        filter: brightness(0.85);
+    }
+}
+
+
+
+/* ========================================
+   SCENE 10 - CLIMB THE TOWER THE OUTSIDE OF THE TOWER
+   ======================================== */
+
+.scene-10 #story-image {
+    width: 104%;  /*gives extra room for horizontal movement without exposing the container edges.*/
+    height: auto;
+    max-width: none;
+    max-height: none;
+    transform-origin: top left;
+    animation: towerClimb 5s ease-in-out forwards;
+}
+
+/*The alternating horizontal positions simulate the player's body swaying while climbing.*/
+@keyframes towerClimb {
+    0% {
+        transform: translate(-2%, -63%);
+    }
+
+    15% {
+        transform: translate(-1%, -53%);
+    }
+
+    30% {
+        transform: translate(-3%, -44%);
+    }
+
+    45% {
+        transform: translate(-1%, -34%);
+    }
+
+    60% {
+        transform: translate(-3%, -25%);
+    }
+
+    75% {
+        transform: translate(-1%, -15%);
+    }
+
+    90% {
+        transform: translate(-3%, -5%);
+    }
+
+    100% {
+        transform: translate(-2%, 0);
+    }
+}
+
+
+
+
+@keyframes scene8ZoomIn {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.4);
+    }
+}
+
+
+/* ========================================
+   SCENE 11 - FALL OFF THE TOWER
+   ======================================== */
+
+.scene-11 #story-image {
+    width: 104%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    transform-origin: top left;
+    animation: towerFall 5s ease-in forwards,
+           fallSway 0.6s ease-in-out 8 alternate,
+           fallBlackout 1s ease-in 4.5s forwards;
+}
+
+@keyframes towerFall {
+    from {
+        transform: translate(-2%, 0);
+    }
+
+    to {
+        transform: translate(-2%, -80%);
+    }
+}
+
+@keyframes fallSway {
+    from {
+        translate: -1% 0;
+    }
+
+    to {
+        translate: 1% 0;
+    }
+}
+
+@keyframes fallBlackout {
+    from {
+        filter: brightness(1) blur(0);
+    }
+
+    to {
+        filter: brightness(0) blur(5px);
+    }
+}
+
+
+/* ========================================
+   SCENE 12 - ARRIVE AT THE TOP
+   ======================================== */
+
+#image-container.scene-12 {
+    position: relative;
+}
+
+.scene-12 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 59% 35%;
+    animation: approachOrb 6s ease-in-out forwards;
+}
+
+/* Magical orb glow */
+
+.scene-12::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 35%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(230, 180, 255, 0.8) 0%,
+        rgba(170, 50, 255, 0.6) 30%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    animation: orbGlow 2s ease-in-out 6s infinite alternate;
+}
+
+.scene-12::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e8c4ff;
+    box-shadow:
+        -40px -20px 6px 2px #c084fc,
+         35px -45px 5px 2px #ffffff,
+        -60px -65px 6px 2px #a855f7,
+         50px -80px 5px 1px #e8c4ff,
+         10px -100px 6px 2px #ffffff;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    animation: orbParticles 3s ease-out 6s infinite;
+}
+
+@keyframes orbParticles {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+}
+
+@keyframes orbGlow {
+    from {
+        opacity: 0.3;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.4);
+    }
+}
+
+
+@keyframes approachOrb {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(-9%, 15%) scale(5);
+    }
+}
+
+
+/* ========================================
+   SCENE 13 - FIGHT THE NECROMANCER
+   ======================================== */
+
+#image-container.scene-13 {
+    position: relative;
+}
+
+.scene-13 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+.scene-13 #necromancer {
+    animation: necromancerLevitate 5s ease-in-out forwards;
+    position: absolute;
+    top: 2%;
+    right: 0;
+    width: 55%;
+    height: auto;
+    z-index: 2;
+}
+
+.scene-13 #hero {
+    animation: heroBattle 5s ease-in-out forwards;
+    position: absolute;
+    bottom: -5%;
+    left: -5%;
+    width: 70%;
+    height: auto;
+    z-index: 3;
+}
+
+.scene-13::after {
+    content: "";
+    position: absolute;
+    left: 55%;
+    top: 45%;
+    width: 45%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+        circle,
+        rgba(240, 200, 255, 0.9),
+        rgba(180, 50, 255, 0.7) 25%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 4;
+    animation: battleMagic 5s ease-in-out forwards;
+}
+
+@keyframes battleMagic {
+    0%, 20% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+
+    55% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    75% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.5);
+    }
+}
+
+
+@keyframes necromancerLevitate {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    20% {
+        transform: translateY(-5%) scale(1.1);
+    }
+
+    40% {
+        transform: translate(-22%, 8%) scale(1.6);
+    }
+
+    55% {
+        transform: translate(-5%, -3%) scale(1.2);
+    }
+
+    75% {
+        transform: translate(-25%, 10%) scale(1.85);
+    }
+
+    100% {
+        transform: translate(-10%, 0) scale(1.4);
+    }
+}
+
+@keyframes heroBattle {
+    0%, 20% {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    40% {
+        transform: translate(22%, -8%) rotate(5deg);
+    }
+
+    55% {
+        transform: translate(-5%, 3%) rotate(-5deg);
+    }
+
+    75% {
+        transform: translate(25%, -10%) rotate(6deg);
+    }
+
+    100% {
+        transform: translate(5%, 0) rotate(0);
+    }
+}
+
+
+/* ========================================
+   SCENE 14 - DIE FIGHTING
+   ======================================== */
+
+.scene-14 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 75% 85%;
+    animation: finalBreath 5s ease-in-out forwards;
+}
+
+@keyframes finalBreath {
+    0% {
+        transform: scale(1);
+        filter: brightness(1) saturate(1) blur(0);
+    }
+
+    25% {
+        transform: scale(1.1);
+        filter: brightness(1) saturate(1) blur(0);
+    }
+
+    50% {
+        transform: translate(-8%, -10%) scale(1.6) rotate(-2deg);
+        filter: brightness(0.85) saturate(0.7) blur(1px);
+    }
+
+    75% {
+        transform: translate(-15%, -25%) scale(2) rotate(-4deg);
+        filter: brightness(0.5) saturate(0.3) blur(3px);
+    }
+
+    100% {
+        transform: translate(-20%, -35%) scale(2.5) rotate(-6deg);
+        filter: brightness(0) saturate(0) blur(8px);
+    }
+}
+
+
+/* ========================================
+   SCENE 15 - GET THE TREASURE
+   ======================================== */
+
+#image-container.scene-15 {
+    position: relative;
+}
+
+.scene-15 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 32% 60%;
+    animation: treasureApproach 5s ease-in-out forwards;
+}
+
+@keyframes treasureApproach {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: translate(18%, -10%) scale(2);
+    }
+}
+
+.scene-15::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: 100%;
+    aspect-ratio: 1;
+    background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 15deg,
+    rgba(255, 220, 100, 1) 22deg,
+    rgba(255, 190, 40, 0.8) 28deg,
+    transparent 35deg 45deg
+);
+
+mask-image: radial-gradient(
+    circle,
+    transparent 5%,
+    black 20%,
+    black 45%,
+    transparent 75%
+);
+
+
+/*golden sunburst*/
+mask-image: radial-gradient(
+    circle,
+    transparent 15%,
+    black 30%,
+    transparent 75%
+);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    animation: treasureGlow 2s ease-in-out 5s infinite alternate;
+}
+
+@keyframes treasureGlow {
+    0% {
+        opacity: 0.15;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+
+    100% {
+        opacity: 0.15;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+}
+
+.scene-15::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: 60%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+        circle,
+        rgba(255, 240, 150, 0.9),
+        rgba(255, 200, 50, 0.6) 35%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    animation: treasureGlow 3s ease-in-out 5s infinite;
+}
+
+@keyframes jewelSparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    25% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.2;
+        transform: scale(0.9);
+    }
+
+    75% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* ========================================
+   SCENE 16 - RESCUE THE PRINCESS
+   ======================================== */
+
+#image-container.scene-16 {
+    position: relative;
+}
+
+/* Background layer */
+.scene-16 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    animation: princessBackgroundDim 5s ease-in-out forwards;
+}
+
+/* Princess layer */
+.scene-16 #princess {
+    position: absolute;
+    bottom: 0;
+    right: -5%;
+    width: 85%;
+    height: auto;
+    z-index: 2;
+    transform-origin: bottom center;
+    animation: princessApproach 5s ease-in-out forwards;
+}
+
+/* Hero's reaching hand */
+.scene-16 #hero-hand {
+    position: absolute;
+    bottom: -5%;
+    left: -5%;
+    width: 60%;
+    height: auto;
+    z-index: 3;
+    transform-origin: bottom left;
+    animation: heroReach 5s ease-in-out forwards;
+}
+
+.scene-16::after {
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0;
+    animation: fairytaleGlow 5s ease-in-out forwards;
+}
+
+@keyframes fairytaleGlow {
+    0%, 30% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes princessApproach {
+    from {
+        transform: translate(0, 0) scale(0.85);
+    }
+
+    to {
+        transform: translate(-10%, 0) scale(1.15);
+    }
+}
+
+@keyframes heroReach {
+    from {
+        transform: translate(-12%, 15%) rotate(-5deg);
+    }
+
+    to {
+        transform: translate(12%, -8%) rotate(3deg);
+    }
+}
+
+@keyframes princessBackgroundDim {
+    0%, 50% {
+        filter: brightness(1);
+    }
+
+    100% {
+        filter: brightness(0.65);
+    }
+}
+
+/* ========================================
+   SCENE 17 - TREASURE
+   ======================================== */
+
+#image-container.scene-17 {
+    position: relative;
+}
+
+.scene-17 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 75% 53%;
+    animation: diamondApproach 5s ease-in-out forwards;
+}
+
+@keyframes diamondApproach {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: translate(-15%, 0) scale(1.8);
+    }
+}
+
+.scene-17::before {
+    content: "";
+    position: absolute;
+    left: 60%;
+    top: 53%;
+    width: 40%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+        circle,
+        rgba(220, 250, 255, 0.8),
+        rgba(70, 180, 255, 0.5) 30%,
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    animation: diamondGlow 2s ease-in-out 5s infinite alternate;
+}
+
+@keyframes diamondGlow {
+    from {
+        opacity: 0.2;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+}
+
+.scene-17::after {
+    content: "";
+    position: absolute;
+    left: 60%;
+    top: 53%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow:
+        -45px -30px 5px 2px #ffffff,
+         35px -45px 6px 2px #70d6ff,
+        -25px  40px 5px 1px #ffffff,
+         50px  20px 6px 2px #70d6ff,
+          5px -65px 5px 2px #ffffff;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0;
+    animation: diamondSparkle 2s ease-in-out 5s infinite;
+}
+
+@keyframes diamondSparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+/* ========================================
+   SCENE 18 - NO MAIDENS, NO TREASURE
+   ======================================== */
+
+.scene-18 #story-image {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    transform-origin: 38% 48%;
+    animation: emptyTreasure 5s ease-in-out forwards;
+}
+
+@keyframes emptyTreasure {
+    0% {
+        transform: scale(1);
+        filter: saturate(1);
+    }
+
+    40%, 55% {
+        transform: scale(1.5);
+        filter: saturate(1);
+    }
+
+    62% {
+        transform: scale(1.5) rotate(-2deg);
+    }
+
+    69% {
+        transform: scale(1.5) rotate(2deg);
+    }
+
+    76% {
+        transform: scale(1.5) rotate(-2deg);
+    }
+
+    83% {
+        transform: scale(1.5) rotate(2deg);
+    }
+
+    100% {
+        transform: scale(1.5) rotate(0);
+        filter: saturate(0.2) brightness(0.8);
+    }
+}
+
+
+/* ========================================
+   Accessibility - Reduced Motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #image-container #story-image,
+    #image-container .animation-layer,
+    #image-container::before,
+    #image-container::after {
+        animation: none !important;
+    }
+
+    .scene-2 #hut-door {
+        transform: translateX(-35%);
+    }
+
+    .scene-5::after {
+    opacity: 0;
+}
 }
