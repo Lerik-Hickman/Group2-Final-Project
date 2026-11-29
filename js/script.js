@@ -3,15 +3,24 @@ Ashika Negi, Kristina Solloway, Lerik Hickman
 Purpose: Handle all logic to facilitate a visual novel
     and associated features
 Last updated by: Lerik Hickman
-Date: 11/16/2026
+Date: 11/22/2026
 */
+
+// Big ugly beast (simulated JSON data)
+const DATA = '{' +
+    '"nodes": [' +
+    '' +
+    ']' +
+'}';
 
 // Global constants
 const TOTAL_ACHIEVEMENTS = 5;
 
 // Global variables (mostly for getting HTML elements)
-var inventory = [];
-var completed_acheivements = [];
+let inventory = [];
+let completedAcheivements = [];
+let currentNode = {};
+let storyIndex = 0;
 
 // User Input Module - Kristina
 let characterName = "";
@@ -21,7 +30,15 @@ let characterName = "";
 //     to run before the user interacts with the site gets put here
 function main()
 {
-    get_nodes();
+    currentNode = getNode("N1");
+    if (currentNode == "")
+    {
+        alert("ERROR: Story could not be loaded.");
+    }
+    else
+    {
+        currentNode.expandNode();
+    }
 }
 
 /*
@@ -42,11 +59,11 @@ image: !!!Not yet implemented!!! String location of image
 GET DATA USING METHODS NOT VARIABLE ACCESSES
 
 Methods:
-get_name() Returns the name of the object
-get_content() Returns array of strings of story content
-get_special() Rturns name of special event this node requires
-get_image() !!!NOT YET IMPLEMENTED!!! Returns location of image as string
-expand_node() Moves node from a small lower section to the main section
+getName() Returns the name of the node
+getContent() Returns array of strings of story content
+getSpecial() Rturns name of special event this node requires
+getImage() !!!NOT YET IMPLEMENTED!!! Returns location of image as string
+expandNode() Moves node from a small lower section to the main section
 clear() Deletes self from HTML
 */
 class StoryNode
@@ -57,17 +74,64 @@ class StoryNode
         // Sets object variables equal to the arguments
         this.name = name; // Name of the node
         this.content = content; // Story text content
-        this.pointers = pointers; // Array of StoryNodes this node leads to
+        this.pointers = [getNode(pointers[0], getNode(pointers[1]))]; // Array of StoryNodes this node leads to
         this.special = special; // String name of special action
         //this.image = image; placeholder for when we add images
     }
 
-    // Gets the name of the object
+    // Gets the name of the node
+    getName()
+    {
+        return this.name;
+    }
+    
+    // Gets the story content array of the node
+    getContent()
+    {
+        return this.content;
+    }
+
+    // Gets the nodes this node leads to
+    getPointers()
+    {
+        return this.pointers;
+    }
+
+    // Gets the string of a special functionality of the node
+    getSpecial()
+    {
+        return this.special;
+    }
+
+    // Gets the path to the image for the node
+    getImage()
+    {
+        //return this.image;
+    }
+
+    // Controls logic for transfering the node from a small selection option to
+    //      the main active node
+    expandNode()
+    {
+        // Adds self to activeNode
+
+        // Adds self.image to html
+
+        // Calls update story
+    }
+
+    // Removes self from HTML elemnts
+    clearNode()
+    {
+        // If active, remove from main slot
+
+        // Else, remove all content from small selection options
+    }
 }
 
 
 // Updates main node to clicked node
-function switch_nodes()
+function switchNode()
 {
     // gets current active node
     // compares clicked node with pointers
@@ -77,11 +141,55 @@ function switch_nodes()
 }
 
 
-// Creates StoryNodes from JSON
-function get_nodes()
+// Updates story text
+function updateStory()
 {
+    let content = activeNode.getContent();
+    // input validation
+    if (storyIndex === content.length)
+    {
+        // Hide continue button
+        return;
+    }
 
+    // Set innerHTML to content[++i]
+    if (storyIndex === content.length - 1)
+    {
+        // Hide continue button
+        return;
+    }
 }
+
+
+// Creates StoryNodes from JSON
+function getNode(targetNode)
+{
+    let node = {}; // returns the node
+    // Get array of JSON arrays that hold the data for individual nodes
+    let data = JSON.parse(DATA);
+
+    // Bail out for no selected node. Used for ending nodes
+    if (targetNode === "")
+    {
+        return;
+    }
+
+    // Seach for the desired node and return it if found
+    for (let i = 0; i < data.nodes.length; i++)
+    {
+        if (data.nodes[i][0] === targetNode)
+        {
+            node = new StoryNode(data.nodes[i][1], data.nodes[i][2],
+                data.nodes[i][3], data.nodes[i][4]);
+            return node;
+        }
+    }
+    
+    // If no node is found, return null
+    return "";
+    
+}
+
 
 // Remember delayed event and play a sound here
 
@@ -93,11 +201,11 @@ name: String name of the item
 image: String of location of the small icon for the item
 
 Methods:
-get_name() Returns name of the item
-get_image() Returns the string of the location fo the image
-add_to_inventory() Adds item to HMTL, sets is_equipped to true, and add
+getName() Returns name of the item
+getImage() Returns the string of the location fo the image
+addToInventory() Adds item to HMTL, sets is_equipped to true, and add
     to inventory
-remove_from_inventory() Deletes self from HTML
+removeFromInventory() Deletes self from HTML
 */
 class item
 {
@@ -117,8 +225,8 @@ name: String name of the achievement
 image: String of location of the small icon for the achievement
 
 Methods:
-get_name() Returns name of the achievement
-get_image() Returns the string of the location fo the achievement
+getName() Returns name of the achievement
+getImage() Returns the string of the location fo the achievement
 complete() Adds achievement to HMTL, sets is_completed to true,
     and add to completed_achievements
 */
@@ -133,7 +241,7 @@ class achievements
 }
 
 // Log Module: Adds content to history log
-function update_log(content)
+function updateLog(content)
 {
     // Add content to log
 }
