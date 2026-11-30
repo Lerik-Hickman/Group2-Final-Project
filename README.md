@@ -47,14 +47,16 @@ This is where all official documentation and code for the final project is kept
 
 ## L. Hickman TO-DO
  - [x] Create Story Flowchart
- - [ ] Create full story text
- - [x] Story Module prototype
- - [ ] Saving/Loading Module
+ - [x] Create full story text
+ - [x] Story Module
+ - [ ] Special event handling
+ - [ ] Conditional logic handling
+ - [ ] Saving Module
+ - [ ] Loading
  - [ ] Reset Module
  - [ ] Keyboard Listener
  - [ ] Log logic
  - [ ] Cooridinate log with someone (to make its dispay toggleable)
- - [ ] Make icons for the items and achievements
 
 ## A. Negi TO-DO
 
@@ -64,6 +66,7 @@ This is where all official documentation and code for the final project is kept
 - [ ] Achievement Tracker Module (unlock function written, standalone tests passed, story integration pending)
 - [x] History log styling (CSS done, history toggle tested, story integration pending)
 - [x] Alerts section (HTML, CSS, and JavaScript tested, story integration pending)
+- [ ] Create icons for items and achievements
 
 ## K. Solloway TO-DO
  - [ ] Create Project Management tool in GitHub - in progress
