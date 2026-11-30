@@ -47,23 +47,26 @@ This is where all official documentation and code for the final project is kept
 
 ## L. Hickman TO-DO
  - [x] Create Story Flowchart
- - [ ] Create full story text
- - [x] Story Module prototype
- - [ ] Saving/Loading Module
+ - [x] Create full story text
+ - [x] Story Module
+ - [ ] Special event handling
+ - [ ] Conditional logic handling
+ - [ ] Saving Module
+ - [ ] Loading
  - [ ] Reset Module
  - [ ] Keyboard Listener
  - [ ] Log logic
  - [ ] Cooridinate log with someone (to make its dispay toggleable)
- - [ ] Make icons for the items and achievements
 
 ## A. Negi TO-DO
 
 - [x] Overarching structure of HTML (layout created and tested on desktop and mobile)
-- [ ] QTE Module (HTML and CSS ready, JavaScript still needed)
-- [ ] Item Tracker Module
-- [ ] Achievement Tracker Module
-- [x] History log styling (CSS completed, JavaScript integration still needed)
-- [x] Alerts section (HTML and CSS done, notifications still need JavaScript)
+- [ ] QTE Module (JavaScript written and standalone tests passed, story integration pending)
+- [ ] Item Tracker Module (add and remove functions written, standalone tests passed, story integration pending)
+- [ ] Achievement Tracker Module (unlock function written, standalone tests passed, story integration pending)
+- [x] History log styling (CSS done, history toggle tested, story integration pending)
+- [x] Alerts section (HTML, CSS, and JavaScript tested, story integration pending)
+- [ ] Create icons for items and achievements
 
 ## K. Solloway TO-DO
  - [ ] Create Project Management tool in GitHub - in progress
@@ -72,8 +75,8 @@ This is where all official documentation and code for the final project is kept
  - [ ] Create overlay images for animation (if time permits)
  - [ ] Hover Module
  - [x] User Input Module — Initial implementation complete (Main Character Name)
- - [ ] User Input Module - Add Princess and Wizard Name input.
- - [ ] Progress Bar Module — Initial implementation complete; story integration pending. Need to add fractional status indicator.
+ - [x] User Input Module - Add Princess and Wizard Name input.
+ - [x] Progress Bar Module — Initial fractional status implementation complete; story integration pending.
  - [x] An interactive Figma lo-fi prototype was created to help guide the design and development of our branching story game.
        [View Prototype](https://www.figma.com/proto/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=5-34&t=gJgiWvKBoA760ZvC-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=5%3A34)
        [View Design Mode](https://www.figma.com/design/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=0-1&p=f&t=THFwbAcHwFUC9olr-0)
