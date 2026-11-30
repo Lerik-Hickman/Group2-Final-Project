@@ -9,8 +9,6 @@
 // Tracks the currently playing scene sound
 let currentSound = null;
 
-let deletedscenes = [];
-
 /* ========================================
    ANIMATION REGISTRY
    ======================================== */
@@ -62,11 +60,10 @@ for (const className of Array.from(container.classList)) {
     }
 }
 
-    let layers = document.getElementsByClassName("animation-layer");
+    const layers = document.getElementsByClassName("animation-layer");
 
     while (layers.length > 0) {
         layers[0].parentNode.removeChild(layers[0]);
-
     }
 }
 
