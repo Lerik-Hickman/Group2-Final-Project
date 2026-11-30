@@ -4,15 +4,29 @@ Ashika Negi, Kristina Solloway, Lerik Hickman
 Purpose: Handle all logic to facilitate a visual novel
     and associated features
 Last updated by: Lerik Hickman
-Date: 11/16/2026
+Date: 11/22/2026
 */
+
+// Big ugly beast (simulated JSON data)
+const DATA = '{' +
+    '"nodes": [' +
+    '["N1", "Once Upon a Peaceful Day", "[\'In a land that knew not of war for many ages, where the budding lillies grew under the protection of the noble oaks, a young lad with more grit than tact received a most forboading letter. \\"Up atop the highest stairs, I hold in chains your maiden fair. Be swift, oh knight, of squire old, lest tales of cowardace for you be told.\\"\', \'He whipped in a dash for his pack and a saddle, donning his armor in case of a battle. His sword in the noonday light did gleam, from the top of his swift gelding. This lad who held a title not, rode fast and far and cast his lot. His name was charName, though none knew it well, he knew exactly the place where aid must dwell.\', \'\']", "[\'N2\', \'N5\']", "[]", "images\\\\images\\\\Scene 1 Story Start.png"],\n' +
+    '["N2", "The Hut of a Goblin Most Fowl", "[\'There was but one good location, he knew, that held the answers and hidden truth. A creature of wretched and diminitive growth, whose nose was as long as his stench was gross. He lived alone in hut so queer, not even the ignoble savages drew near. But on this fatefull day, to the horrid Boblin, charName, a vist would pay.\', \'Inside the hut, where the creature dwelled, stood creeking shelves with items occult being upheld. With a cracking bang and shouting shrill lept the horrid creature ill. His face was wrinkled and he smelled of rot, as he wore only rags held up by a knot. \\"What rude and viscious manners have your kind. I would kill you, if I but had the time.\\"\', \'The creature spoke through rotted fangs, with blood of venom coursing throught his veins. The hasty charName had not time, so he threatened the thing of feeble mind. \\"We need not fight for thee to know, that I would slay thee within thy home. thy havest but one option, so bend thy knee. The ought I seek thy will provide for me.\\"\']", "[\'N3\', \'N4\']", "[]", "images\\\\Scene 2.1 Explore Boblin the Goblins Hut.png"],\n' +
+    '["N3", "A Tresure Most Rare", "[\'\\"Many a tale, surely you have spun, of the fancicul treasures you have come upon. While I believe in nary a word, give me your artifacts, or face my sword.\\" The creature cowered under thinning hair, clasped his hands and wailled in despair. \\"Have mercy, oh giant, you beast so fowl. I have not more than an adventurer\'s cowl.\\"\', \'\\"But if on your travels, a lock you do see, I have an old merchant\'s skeleton key. Be it a door or a lockbox, the key just hold, and all of the contents to you will unfold. Now leave me be, and get out of my sight. You have done much harm, not to mention of fright.\\"\', \'So he took the key and tied it to a string. And around his neck it laid with a gleem.\']", "[\'N8\', \'\']", "[]", "images\\\\Scene 3 Kill Boblin the Goblin.png"],\n' +
+    '["N4", "A Soldier to Face Dispair", "[\'\\"I have need of an ally, in case an ambush be sprung. Thy have known only turmoil, and with thy aid, combat can be won.\\" The beedy eyes gazed up in awe, and yellow saliva slid down his jaw. Up from his rear he did bound, grabing a cap and to his hip a quiver he bound.\', \'\\"You trully are kind, oh sir of great renown, to offer me glory, and a friend be found. I will let you neither falter nor flounder, and any foes that we face I will scour.\\"\']", "[\'N8\', \'\']", "[]", "images\\\\Scene 4 Recruit Boblin the Goblin.png"],\n' +
+    '["N5", "The Lair with Wizarads of Power", "[\'In the field of the castle, in the shadow of th keep, sat an old wizard\'s lair with little company to speak. The wizards did practice their acana occult, and refined many brews and threw magical bolts. In this clearing, charName did go, to find the old man covered in robes.\', \'Unlike the stories, which was all that charName could know, the old man had company, and his cheeks were aglow. Not with magic, or of ailing from old, but from joy and wonder, allied with the eyes of a doe. He was waving his hands with the company of a girl, whose face shone of beaty, and age did not know.\', \'After a time of glourious display, the two roared with laughter at the mesmerizing display. With a quest truly dire, and the need of haste, charName spoke loudly, letting not the silence go to waste. \\"Mighty wizard, and acolyte so pure, I am need of a potion, but not one that cures\\"\', \'\\"I must face by myself a battle, and tickery infused with ire. I know not what thy tinctures can grant me, but I pray thy have what I desire.\\" The jolly old man turned stiff like a stone, then cried out the pains of a nearby crow. \\"I have some indeed, young lad, very brave. But I fear I cannot guarantee, thy life it will save.\\"\', \'He dug in his robes, in his pockets well obscured, and returned with glass filled liquids of color absurd. The first swam with colors, some bold many bland. The other seemed to be held by not even a hand. \\"These are but all that I have where I stand, now go choose quickly, the battle is at hand.\\"\']", "[\'N6\', \'N7\']", "[]", "images\\\\Scene 5 Train with the Wizards.png"],\n' +
+    '["N6", "The Potion of Flight", "[\'\\"To honor the lofty that considers my plight, would be an injustice of terrible might. But be certain, oh gracious master, that I wish to take flight.\\" With a flick of his wrist and a wave of the hand, the potion took flight to where charName did stand. With the aid of great magic, for a princess so fair. He took off with great haste, to that dread fiend\'s lair.\']", "[\'N8\', \'\']", "[]", "images\\\\Scene 6 Get Flying Potion.png"],\n' +
+
+'}';
 
 // Global constants
 const TOTAL_ACHIEVEMENTS = 5;
 
 // Global variables (mostly for getting HTML elements)
-var inventory = [];
-var completed_acheivements = [];
+let inventory = [];
+let completedAcheivements = [];
+let currentNode = {};
+let storyIndex = 0;
 
 // User Input Module - Kristina
 let characterName = "";
@@ -24,7 +38,15 @@ let princessName = "";
 //     to run before the user interacts with the site gets put here
 function main()
 {
-    get_nodes();
+    currentNode = getNode("N1");
+    if (currentNode == "")
+    {
+        alert("ERROR: Story could not be loaded.");
+    }
+    else
+    {
+        currentNode.expandNode();
+    }
 }
 
 /*
@@ -45,11 +67,11 @@ image: !!!Not yet implemented!!! String location of image
 GET DATA USING METHODS NOT VARIABLE ACCESSES
 
 Methods:
-get_name() Returns the name of the object
-get_content() Returns array of strings of story content
-get_special() Rturns name of special event this node requires
-get_image() !!!NOT YET IMPLEMENTED!!! Returns location of image as string
-expand_node() Moves node from a small lower section to the main section
+getName() Returns the name of the node
+getContent() Returns array of strings of story content
+getSpecial() Rturns name of special event this node requires
+getImage() !!!NOT YET IMPLEMENTED!!! Returns location of image as string
+expandNode() Moves node from a small lower section to the main section
 clear() Deletes self from HTML
 */
 class StoryNode
@@ -60,17 +82,64 @@ class StoryNode
         // Sets object variables equal to the arguments
         this.name = name; // Name of the node
         this.content = content; // Story text content
-        this.pointers = pointers; // Array of StoryNodes this node leads to
+        this.pointers = [getNode(pointers[0], getNode(pointers[1]))]; // Array of StoryNodes this node leads to
         this.special = special; // String name of special action
         //this.image = image; placeholder for when we add images
     }
 
-    // Gets the name of the object
+    // Gets the name of the node
+    getName()
+    {
+        return this.name;
+    }
+    
+    // Gets the story content array of the node
+    getContent()
+    {
+        return this.content;
+    }
+
+    // Gets the nodes this node leads to
+    getPointers()
+    {
+        return this.pointers;
+    }
+
+    // Gets the string of a special functionality of the node
+    getSpecial()
+    {
+        return this.special;
+    }
+
+    // Gets the path to the image for the node
+    getImage()
+    {
+        //return this.image;
+    }
+
+    // Controls logic for transfering the node from a small selection option to
+    //      the main active node
+    expandNode()
+    {
+        // Adds self to activeNode
+
+        // Adds self.image to html
+
+        // Calls update story
+    }
+
+    // Removes self from HTML elemnts
+    clearNode()
+    {
+        // If active, remove from main slot
+
+        // Else, remove all content from small selection options
+    }
 }
 
 
 // Updates main node to clicked node
-function switch_nodes()
+function switchNode()
 {
     // gets current active node
     // compares clicked node with pointers
@@ -80,11 +149,55 @@ function switch_nodes()
 }
 
 
-// Creates StoryNodes from JSON
-function get_nodes()
+// Updates story text
+function updateStory()
 {
+    let content = activeNode.getContent();
+    // input validation
+    if (storyIndex === content.length)
+    {
+        // Hide continue button
+        return;
+    }
 
+    // Set innerHTML to content[++i]
+    if (storyIndex === content.length - 1)
+    {
+        // Hide continue button
+        return;
+    }
 }
+
+
+// Creates StoryNodes from JSON
+function getNode(targetNode)
+{
+    let node = {}; // returns the node
+    // Get array of JSON arrays that hold the data for individual nodes
+    let data = JSON.parse(DATA);
+    console.log(data)
+    // Bail out for no selected node. Used for ending nodes
+    if (targetNode === "")
+    {
+        return;
+    }
+
+    // Seach for the desired node and return it if found
+    for (let i = 0; i < data.nodes.length; i++)
+    {
+        if (data.nodes[i][0] === targetNode)
+        {
+            node = new StoryNode(data.nodes[i][1], data.nodes[i][2],
+                data.nodes[i][3], data.nodes[i][4]);
+            return node;
+        }
+    }
+    
+    // If no node is found, return null
+    return "";
+    
+}
+
 
 // Remember delayed event and play a sound here
 
@@ -92,8 +205,18 @@ function get_nodes()
    ITEM MODULE - ASHIKA
    =================================== */
 
-class item {
-    constructor(name, image) {
+/*
+Methods:
+getName() Returns name of the item
+getImage() Returns the string of the location fo the image
+addToInventory() Adds item to HMTL, sets is_equipped to true, and add
+    to inventory
+removeFromInventory() Deletes self from HTML
+*/
+class item
+{
+    constructor(name, image)
+    {
         this.name = name;
         this.image = image;
         this.is_equipped = false;
@@ -166,12 +289,17 @@ class item {
 }
 
 
-/* ===================================
-   ACHIEVEMENT MODULE - ASHIKA
-   =================================== */
-
-class achievements {
-    constructor(name, image) {
+/*
+Methods:
+getName() Returns name of the achievement
+getImage() Returns the string of the location fo the achievement
+complete() Adds achievement to HMTL, sets is_completed to true,
+    and add to completed_achievements
+*/
+class achievements
+{
+    constructor(name, image)
+    {
         this.name = name;
         this.image = image;
         this.is_completed = false;
@@ -233,7 +361,7 @@ class achievements {
 
 
 // Log Module: Adds content to history log
-function update_log(content)
+function updateLog(content)
 {
     // Add content to log
 }
