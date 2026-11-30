@@ -86,3 +86,10 @@ He went home rich, and with mournful gaze, the princess was kept chained for all
 
 N18: Return empty handed
 With great greed and a hand full of crate, the young knight turned way from his fate. He abondoned the princess and went home with glee. Until, he had realized, he had not a key.
+
+
+
+
+N10, N12, N13, N14 have variant text
+N9, N10, N13, and N15 have conditional checks
+N10 has a QTE
