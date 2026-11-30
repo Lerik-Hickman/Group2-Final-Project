@@ -338,7 +338,9 @@ function animateScene2() {
 
     container.setAttribute("aria-label", "The climbing rope breaks as the player plummets from the tower toward a river in the valley below.");
     container.classList.add("scene-11");
-    playSound("11 falling.m4a");
+    setTimeout(() => {
+        playSound("11 falling.m4a");
+    }, 2000);
 
 }
 
