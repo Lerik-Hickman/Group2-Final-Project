@@ -228,10 +228,19 @@ header {
     width: 100%;
     min-height: 130px;
     cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
 }
 
-#choices button:hover {
-    background-image: var(--choice-image);
+#choices button:hover,
+#choices button:focus-visible {
+    background-image:
+    linear-gradient(
+        rgba(17, 24, 39, 0.55),
+        rgba(17, 24, 39, 0.55)
+    ),
+    var(--choice-image);
+    color: #F5F5F5;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

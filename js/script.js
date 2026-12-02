@@ -170,22 +170,34 @@ class StoryNode
         CHOICE_TWO.style.display = "none";
         
         // Sets button images
-        /* try
+            // Assigns each choice button its corresponding story image
+            // using a CSS custom property so the image only appears on hover.
+            // Converts relative image paths to absolute URLs to ensure
+            // the CSS background images resolve correctly.
+            // Removes the custom property if a choice is unavailable,
+            // preventing images from previous story nodes from carrying over.
+        try
         {
-            CHOICE_ONE.style.backgroundImage = `url("${this.pointers[0].image}")`;
+            CHOICE_ONE.style.setProperty(
+            "--choice-image",
+            `url("${new URL(this.pointers[0].getImage(), document.baseURI).href}")`
+            );
         }
         catch
         {
-            CHOICE_ONE.style.backgroundImage = "";
+            CHOICE_ONE.style.removeProperty("--choice-image");
         }
         try
         {
-            CHOICE_TWO.style.backgroundImage = `url("${this.pointers[0].image}")`;
+            CHOICE_TWO.style.setProperty(
+            "--choice-image",
+            `url("${new URL(this.pointers[1].getImage(), document.baseURI).href}")`
+            );
         }
         catch
         {
-            CHOICE_TWO.style.backgroundImage = "";
-        } */ // Images aren't showing up, just throws errors. FIX
+            CHOICE_TWO.style.removeProperty("--choice-image");
+        } 
 
         // Adds self to currentNode
         currentNode = this; 
