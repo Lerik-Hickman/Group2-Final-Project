@@ -230,6 +230,13 @@ header {
     cursor: pointer;
 }
 
+#choices button:hover {
+    background-image: var(--choice-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 /* Right sidebar */
 #right-sidebar {
     display: flex;
