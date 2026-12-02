@@ -244,7 +244,9 @@ class StoryNode
             {
                 CHOICE_TWO.style.display = "none"
             }
-            
+            if (this.pointers[0] === undefined && this.pointers[1] === undefined) {
+                completeProgress();
+            }
         }
 
         // Increment storyIndex to track progress
@@ -257,6 +259,7 @@ class StoryNode
     {
         this.pointers[option].expandNode();
         // checks for special events. check null first since most nodes don't have a special event
+        advanceProgress();
     }
 }
 
@@ -793,4 +796,10 @@ function advanceProgress() {
     updateProgress();
 
    
+}
+
+function completeProgress() {
+    currentStage = totalStages;
+    updateProgress();
+
 }
