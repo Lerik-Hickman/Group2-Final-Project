@@ -8,25 +8,38 @@ Date: 11/29/2026
 
 // Big ugly beast (simulated JSON data)
 const DATA = '{\n' +
-    '"nodes": [\n' +
-    '["N1", "Once Upon a Peaceful Day", [\"In a land that knew not of war for many ages, where the budding lillies grew under the protection of the noble oaks, a young lad with more grit than tact received a most forboading letter. \\"Up atop the highest stairs, I hold in chains your maiden fair. Be swift, oh knight, of squire old, lest tales of cowardace for you be told.\\"\", \"He whipped in a dash for his pack and a saddle, donning his armor in case of a battle. His sword in the noonday light did gleam, from the top of his swift gelding. This lad who held a title not, rode fast and far and cast his lot. His name was charName, though none knew it well, he knew exactly the place where aid must dwell.\"], [\"N2\", \"N5\"], "", "images\\\\scenes\\\\Scene 1 Story Start.png", "scene-1"],\n' +
-    '["N2", "The Hut of a Goblin Most Fowl", [\"There was but one good location, he knew, that held the answers and hidden truth. A creature of wretched and diminitive growth, whose nose was as long as his stench was gross. He lived alone in hut so queer, not even the ignoble savages drew near. But on this fatefull day, to the horrid Boblin, charName, a vist would pay.\", \"Inside the hut, where the creature dwelled, stood creeking shelves with items occult being upheld. With a cracking bang and shouting shrill lept the horrid creature ill. His face was wrinkled and he smelled of rot, as he wore only rags held up by a knot. \\"What rude and viscious manners have your kind. I would kill you, if I but had the time.\\"\", \"The creature spoke through rotted fangs, with blood of venom coursing throught his veins. The hasty charName had not time, so he threatened the thing of feeble mind. \\"We need not fight for thee to know, that I would slay thee within thy home. thy havest but one option, so bend thy knee. The ought I seek thy will provide for me.\\"\"], [\"N3\", \"N4\"], "", "images\\\\scenes\\\\Scene 2 Explore Boblin the Goblins Hut.png", "scene-2"],\n' +
-    '["N3", "A Tresure Most Rare", [\"\\"Many a tale, surely you have spun, of the fancicul treasures you have come upon. While I believe in nary a word, give me your artifacts, or face my sword.\\" The creature cowered under thinning hair, clasped his hands and wailled in despair. \\"Have mercy, oh giant, you beast so fowl. I have not more than an adventurer\'s cowl.\\"\", \"\\"But if on your travels, a lock you do see, I have an old merchant\'s skeleton key. Be it a door or a lockbox, the key just hold, and all of the contents to you will unfold. Now leave me be, and get out of my sight. You have done much harm, not to mention of fright.\\"\", \"So he took the key and tied it to a string. And around his neck it laid with a gleem.\"], [\"N8\", \"\"], {\"addItem\": [\"skeleton_key\", \"images\\\\items\\\\skeleton_key.png\"]}, \"images\\\\scenes\\\\Scene 3 Kill Boblin the Goblin.png\", \"scene-3\"],\n' +
-    '["N4", "A Soldier to Face Dispair", [\"\\"I have need of an ally, in case an ambush be sprung. Thy have known only turmoil, and with thy aid, combat can be won.\\" The beedy eyes gazed up in awe, and yellow saliva slid down his jaw. Up from his rear he did bound, grabing a cap and to his hip a quiver he bound.\", \"\\"You trully are kind, oh sir of great renown, to offer me glory, and a friend be found. I will let you neither falter nor flounder, and any foes that we face I will scour.\\"\"], [\"N8\", \"\"], {\"addItem\": [\"boblin\", \"images\\\\items\\\\boblin.png\"]}, "images\\\\scenes\\\\Scene 4 Recruit Boblin the Goblin.png", "scene-4"],\n' +
-    '["N5", "The Lair with Wizarads of Power", [\"In the field of the castle, in the shadow of th keep, sat an old wizard\'s lair with little company to speak. The wizards did practice their acana occult, and refined many brews and threw magical bolts. In this clearing, charName did go, to find the old man covered in robes.\", \"Unlike the stories, which was all that charName could know, the old man had company, and his cheeks were aglow. Not with magic, or of ailing from old, but from joy and wonder, allied with the eyes of a doe. He was waving his hands with the company of a girl, whose face shone of beaty, and age did not know.\", \"After a time of glourious display, the two roared with laughter at the mesmerizing display. With a quest truly dire, and the need of haste, charName spoke loudly, letting not the silence go to waste. \\"Mighty wizard, and acolyte so pure, I am need of a potion, but not one that cures\\"\", \"\\"I must face by myself a battle, and tickery infused with ire. I know not what thy tinctures can grant me, but I pray thy have what I desire.\\" The jolly old man turned stiff like a stone, then cried out the pains of a nearby crow. \\"I have some indeed, young lad, very brave. But I fear I cannot guarantee, thy life it will save.\\"\", \"He dug in his robes, in his pockets well obscured, and returned with glass filled liquids of color absurd. The first swam with colors, some bold many bland. The other seemed to be held by not even a hand. \\"These are but all that I have where I stand, now go choose quickly, the battle is at hand.\\"\"], [\"N6\", \"N7\"], "", "images\\\\scenes\\\\Scene 5 Train with the Wizards.png", "scene-5"],\n' +
-    '["N6", "The Potion of Flight", [\"\\"To honor the lofty that considers my plight, would be an injustice of terrible might. But be certain, oh gracious master, that I wish to take flight.\\" With a flick of his wrist and a wave of the hand, the potion took flight to where charName did stand. With the aid of great magic, for a princess so fair. He took off with great haste, to that dread fiend\'s lair.\"], [\"N8\", \"\"], {\"addItem\": [\"flight_potion\", \"images\\\\items\\\\flight_potion.png\"]}, "images\\\\scenes\\\\Scene 6 Get Flying Potion.png", "scene-6"],\n' +
-    '["N7", "The Potion of Might", [\"\\"I thank thee for thy kindness, and thank thee for might. I must choose the one with colors that change in my sight.\\" The old man grinned, then bent with a bow. \\"A noble choice, young lad. Go, save that princess. Be glad.\\" charName knew not how the wizard knew of the princess, nor how he could think of being glad, but he accepted the potion, and left to the path.\"], [\"N8\", \"\"], {\"addItem\": [\"might_potion\", \"images\\\\items\\\\might_potion.png\"]}, "images\\\\scenes\\\\Scene 7 Get Might Potion.png", "scene-7"],\n' +
-    '["N8", "To the Tower", [\"At the foot of a hill, with mauve clouds in the sky, stood tall a stone castle, three castles in height. Across a great bridge, with braziers alight, echo wails of the dead, and snarls of spite. Behind those great walls of a stalwart stone make, hid a maiden with blonde hair, and the eyes of a lake.\", \"A man of mid wit, and does not death wish, would never enter such a bastian of terrible befit. But for a lass so pure, a brave man must reach that top door. The only query remaining, is the path to which his future is containing\"], [\"N9\", \"N10\"], "", "images\\\\scenes\\\\Scene 8 Arrive at the Tower.png", "scene-8"],\n' +
-    '["N9", "Fight Through the Garrison", [\"With a crash like a storm and a flash of a blade, charName did cut through the wretched fray. Though on the stairs of a tower so high, charName faced an ambush of foes so dire.\", \"With corpses now live surounding on all sides, he had but a moment to find a way out alive.\"], [\"N12\", \"N14\"], {\"determineNode\": [[\"might_potion\", 0], [\"boblin\", 0]]}, "images\\\\scenes\\\\Scene 9 Traverse the Stairs and Fight Undead.png", "scene-9"],\n' +
-    '["N10", "Climb Up the Bulwarks", [\"Approaching the crumbling structure of defense, it is clear that what is best is to avoid the suspense. A battle would aid not, nor a sword to the throat, thus it is ideal to ascend that which layes beyond the moat.\"], [\"N12\", \"N11\"], {\"determineNode\": [\"flight_potion\", 0]}, "images\\\\scenes\\\\Scene 10 Climb the Outside of the Tower.png", "scene-10"],\n' +
-    '["N11", "Fall Into Doom", [\"Up from the pebbles, and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way, oh what a terrible sight. In no more than a second he was flat on the ground, wtih head no thicker than the band of a crown. His journey did end, in no grand display.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 11 Fall Off the Tower.png", "scene-11"],\n' +
-    '["N12", "Reach the Tower Top", [\"After that challenge, which charName faced with much courage, he met face-to-face with the escence of scourge. His face was twisted like a wisened old oak, and his voice sound of grinding whenever he spoke. \\"Thee are too late, thee bratty young fool. For I need but thy soul to infuse in my tool.\\"\", \"\\"thee thought her life sacred, her essence so pure. But it can\'t hold a spell with a sterngth so poor. So give me thy life, thy wretched young lad, for here in my presence thy\'ll surely be had.\\" Behind the wretched old man, feet bound in chains and fetered of hands, was the maiden so fair, of whom must be saved, and chest bound in leather, with loot to be claimed.\"], [\"N13\", \"N15\"], "", "images\\\\scenes\\\\Scene 12 Arrive at the Top of the Tower.png", "scene-12"],\n' +
-    '["N13", "Fight the Sorcerer", [\"By the force of will so grand, charName took on the foe with sword in hand. \\"Oh, wretched fool, thee can\'t kill me,\\" said the vile, wretched man. With a flash of purple and a blinding light, thus off kicked that final fight.\", \"With strength unmatched and courage strong, charName did charge at the dreadful one. Magic was flung at charName with malice, but he deflected the blow without even wavering his balance. In not much time was the wizard dispatched, in a single blow his head was detached.\"], [\"N14\", \"N16\"], {\"determineNode\": [[\"might_potion\", 1], [\"boblin\", 1]]}, "images\\\\scenes\\\\Scene 13 Fight the Necromancer.png", "scene-13"],\n' +
-    '["N14", "Face Death", [\"With a valiant effort, and a bloody display, charName did fight for ten men that day. But spear through the heart and a sword to the head, brought low that young man who lay pitifly dead. What happened to the maiden, not a soul did know. But land did rot, till the people were ate by crows.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 14 Die Fighting.png", "scene-14"],\n' +
-    '["N15", "Succumb to Greed", [\"I came not for violence, so spare me the fight. I came only for treasure and riches delight. What you have in that chest would satisfy me. Then I would tell others, you had already been beat. I keep my gold, and you keep your life. Before the forces of the king amount a great fight\\"\", \"The brutal old mage, without guile or grit, steped to the side and threw not a fit. \\"Take, young knight, and be on your way. For a fight is the last thing I want on this day.\\"\"], [\"N17\", \"N18\"], {\"determineNode\": [[\"skeleton_key\", 0]]}, "images\\\\scenes\\\\Scene 15 Forget the Princess, Get the Treasure.png", "scene-15"],\n' +
-    '["N16", "Return with the Maiden", [\"Removing her feters and tending her wounds, charName did save that darling who swooned, \\"Oh great knight! Oh noble a Sir! Oh great power I surely observed. To what end and thee have tested thy fate? Surely it was for more than merely my sake.\\"\", \"\\"Oh precious maiden, if truth I do tell. I rescued thy life cause I fell under thy spell. For many a year I have seen thy beauty. Oh the anguish at thy taking is what this man did to me.\\"\", \"\\"You saved not my life, but if honor be kept. I will ensure that your house will be swept. And you stomach be full, if I do have my say. Only say the word, and I would wed you today\\"\", \"So off the two lovers did ride on that steed. Off to the home that held them indeed. From their life to their death never did their gaze wander, and after many childer their love did grow fonder.\", \"So fret not the fate and hasty young knight, for in battle he was tested, and rewarded that night.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 16 Rescue the Princess.png", "scene-16"],\n' +
-    '["N17", "The Treasure of Ages", [\"charName took the great chest and took his skeleton key, and saw mountains of jewels accented by gold. It was not a day of heroic might, it was a day of greed and a cowardly night.\", \"He went home rich, and with mournful gaze, the princess was kept chained for all of her days.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 17 Treasure.png", "scene-17"],\n' +
-    '["N18", "Return Empty Handed", [\"With great greed and a hand full of crate, the young knight turned way from his fate. He abondoned the princess and went home with glee. Until, he had realized, he had not a key.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 18 No Maidens, No Treasure.png", "scene-18"]\n' +
+    '"nodes": [\n' + // number, name, content, pointers, special, image, animation, achievement
+    '["N1", "Once Upon a Peaceful Day", [\"In a land that knew not of war for many ages, where the budding lillies grew under the protection of the noble oaks, a young lad with more grit than tact received a most forboading letter. \\"Up atop the highest stairs, I hold in chains your maiden fair. Be swift, oh knight, of squire old, lest tales of cowardace for you be told.\\"\", \"He whipped in a dash for his pack and a saddle, donning his armor in case of a battle. His sword in the noonday light did gleam, from the top of his swift gelding. This lad who held a title not, rode fast and far and cast his lot. His name was charName, though none knew it well, he knew exactly the place where aid must dwell.\"], [\"N2\", \"N5\"], "", "images\\\\scenes\\\\Scene 1 Story Start.png", "scene-1", ""],\n' +
+    '["N2", "The Hut of a Goblin Most Fowl", [\"There was but one good location, he knew, that held the answers and hidden truth. A creature of wretched and diminitive growth, whose nose was as long as his stench was gross. He lived alone in hut so queer, not even the ignoble savages drew near. But on this fatefull day, to the horrid Boblin, charName, a vist would pay.\", \"Inside the hut, where the creature dwelled, stood creeking shelves with items occult being upheld. With a cracking bang and shouting shrill lept the horrid creature ill. His face was wrinkled and he smelled of rot, as he wore only rags held up by a knot. \\"What rude and viscious manners have your kind. I would kill you, if I but had the time.\\"\", \"The creature spoke through rotted fangs, with blood of venom coursing throught his veins. The hasty charName had not time, so he threatened the thing of feeble mind. \\"We need not fight for thee to know, that I would slay thee within thy home. thy havest but one option, so bend thy knee. The ought I seek thy will provide for me.\\"\"], [\"N3\", \"N4\"], "", "images\\\\scenes\\\\Scene 2 Explore Boblin the Goblins Hut.png", "scene-2", ""],\n' +
+    '["N3", "A Tresure Most Rare", [\"\\"Many a tale, surely you have spun, of the fancicul treasures you have come upon. While I believe in nary a word, give me your artifacts, or face my sword.\\" The creature cowered under thinning hair, clasped his hands and wailled in despair. \\"Have mercy, oh giant, you beast so fowl. I have not more than an adventurer\'s cowl.\\"\", \"\\"But if on your travels, a lock you do see, I have an old merchant\'s skeleton key. Be it a door or a lockbox, the key just hold, and all of the contents to you will unfold. Now leave me be, and get out of my sight. You have done much harm, not to mention of fright.\\"\", \"So he took the key and tied it to a string. And around his neck it laid with a gleem.\"], [\"N8\", \"\"], {\"addItem\": [\"skeleton_key\", \"images\\\\items\\\\skeleton_key.png\"]}, \"images\\\\scenes\\\\Scene 3 Kill Boblin the Goblin.png\", \"scene-3\", ""],\n' +
+    '["N4", "A Soldier to Face Dispair", [\"\\"I have need of an ally, in case an ambush be sprung. Thy have known only turmoil, and with thy aid, combat can be won.\\" The beedy eyes gazed up in awe, and yellow saliva slid down his jaw. Up from his rear he did bound, grabing a cap and to his hip a quiver he bound.\", \"\\"You trully are kind, oh sir of great renown, to offer me glory, and a friend be found. I will let you neither falter nor flounder, and any foes that we face I will scour.\\"\"], [\"N8\", \"\"], {\"addItem\": [\"boblin\", \"images\\\\items\\\\boblin.png\"]}, "images\\\\scenes\\\\Scene 4 Recruit Boblin the Goblin.png", "scene-4", ""],\n' +
+    '["N5", "The Lair with Wizarads of Power", [\"In the field of the castle, in the shadow of th keep, sat an old wizard\'s lair with little company to speak. The wizards did practice their acana occult, and refined many brews and threw magical bolts. In this clearing, charName did go, to find the old man covered in robes.\", \"Unlike the stories, which was all that charName could know, the old man had company, and his cheeks were aglow. Not with magic, or of ailing from old, but from joy and wonder, allied with the eyes of a doe. He was waving his hands with the company of a girl, whose face shone of beaty, and age did not know.\", \"After a time of glourious display, the two roared with laughter at the mesmerizing display. With a quest truly dire, and the need of haste, charName spoke loudly, letting not the silence go to waste. \\"Mighty wizard, and acolyte so pure, I am need of a potion, but not one that cures\\"\", \"\\"I must face by myself a battle, and tickery infused with ire. I know not what thy tinctures can grant me, but I pray thy have what I desire.\\" The jolly old man turned stiff like a stone, then cried out the pains of a nearby crow. \\"I have some indeed, young lad, very brave. But I fear I cannot guarantee, thy life it will save.\\"\", \"He dug in his robes, in his pockets well obscured, and returned with glass filled liquids of color absurd. The first swam with colors, some bold many bland. The other seemed to be held by not even a hand. \\"These are but all that I have where I stand, now go choose quickly, the battle is at hand.\\"\"], [\"N6\", \"N7\"], "", "images\\\\scenes\\\\Scene 5 Train with the Wizards.png", "scene-5", ""],\n' +
+    '["N6", "The Potion of Flight", [\"\\"To honor the lofty that considers my plight, would be an injustice of terrible might. But be certain, oh gracious master, that I wish to take flight.\\" With a flick of his wrist and a wave of the hand, the potion took flight to where charName did stand. With the aid of great magic, for a princess so fair. He took off with great haste, to that dread fiend\'s lair.\"], [\"N8\", \"\"], {\"addItem\": [\"flight_potion\", \"images\\\\items\\\\flight_potion.png\"]}, "images\\\\scenes\\\\Scene 6 Get Flying Potion.png", "scene-6", ""],\n' +
+    '["N7", "The Potion of Might", [\"\\"I thank thee for thy kindness, and thank thee for might. I must choose the one with colors that change in my sight.\\" The old man grinned, then bent with a bow. \\"A noble choice, young lad. Go, save that princess. Be glad.\\" charName knew not how the wizard knew of the princess, nor how he could think of being glad, but he accepted the potion, and left to the path.\"], [\"N8\", \"\"], {\"addItem\": [\"might_potion\", \"images\\\\items\\\\might_potion.png\"]}, "images\\\\scenes\\\\Scene 7 Get Might Potion.png", "scene-7", ""],\n' +
+    '["N8", "To the Tower", [\"At the foot of a hill, with mauve clouds in the sky, stood tall a stone castle, three castles in height. Across a great bridge, with braziers alight, echo wails of the dead, and snarls of spite. Behind those great walls of a stalwart stone make, hid a maiden with blonde hair, and the eyes of a lake.\", \"A man of mid wit, and does not death wish, would never enter such a bastian of terrible befit. But for a lass so pure, a brave man must reach that top door. The only query remaining, is the path to which his future is containing\"], [\"N9\", \"N10\"], "", "images\\\\scenes\\\\Scene 8 Arrive at the Tower.png", "scene-8", ""],\n' +
+    '["N9", "Fight Through the Garrison", [\"With a crash like a storm and a flash of a blade, charName did cut through the wretched fray. Though on the stairs of a tower so high, charName faced an ambush of foes so dire.\", \"With corpses now live surounding on all sides, he had but a moment to find a way out alive.\"], [\"N12\", \"N14\"], {\"determineNode\": [[\"might_potion\", 0], [\"boblin\", 0]]}, "images\\\\scenes\\\\Scene 9 Traverse the Stairs and Fight Undead.png", "scene-9", ""],\n' +
+    '["N10", "Climb Up the Bulwarks", [\"Approaching the crumbling structure of defense, it is clear that what is best is to avoid the suspense. A battle would aid not, nor a sword to the throat, thus it is ideal to ascend that which layes beyond the moat.\"], [\"N12\", \"N11\"], {\"determineNode\": [\"flight_potion\", 0]}, "images\\\\scenes\\\\Scene 10 Climb the Outside of the Tower.png", "scene-10", ""],\n' +
+    '["N11", "Fall Into Doom", [\"Up from the pebbles, and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way, oh what a terrible sight. In no more than a second he was flat on the ground, wtih head no thicker than the band of a crown. His journey did end, in no grand display.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 11 Fall Off the Tower.png", "scene-11", "Die Falling"],\n' +
+    '["N12", "Reach the Tower Top", [\"After that challenge, which charName faced with much courage, he met face-to-face with the escence of scourge. His face was twisted like a wisened old oak, and his voice sound of grinding whenever he spoke. \\"Thee are too late, thee bratty young fool. For I need but thy soul to infuse in my tool.\\"\", \"\\"thee thought her life sacred, her essence so pure. But it can\'t hold a spell with a sterngth so poor. So give me thy life, thy wretched young lad, for here in my presence thy\'ll surely be had.\\" Behind the wretched old man, feet bound in chains and fetered of hands, was the maiden so fair, of whom must be saved, and chest bound in leather, with loot to be claimed.\"], [\"N13\", \"N15\"], "", "images\\\\scenes\\\\Scene 12 Arrive at the Top of the Tower.png", "scene-12", ""],\n' +
+    '["N13", "Fight the Sorcerer", [\"By the force of will so grand, charName took on the foe with sword in hand. \\"Oh, wretched fool, thee can\'t kill me,\\" said the vile, wretched man. With a flash of purple and a blinding light, thus off kicked that final fight.\", \"With strength unmatched and courage strong, charName did charge at the dreadful one. Magic was flung at charName with malice, but he deflected the blow without even wavering his balance. In not much time was the wizard dispatched, in a single blow his head was detached.\"], [\"N14\", \"N16\"], {\"determineNode\": [[\"might_potion\", 1], [\"boblin\", 1]]}, "images\\\\scenes\\\\Scene 13 Fight the Necromancer.png", "scene-13", ""],\n' +
+    '["N14", "Face Death", [\"With a valiant effort, and a bloody display, charName did fight for ten men that day. But spear through the heart and a sword to the head, brought low that young man who lay pitifly dead. What happened to the maiden, not a soul did know. But land did rot, till the people were ate by crows.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 14 Die Fighting.png", "scene-14", "Die Fighting"],\n' +
+    '["N15", "Succumb to Greed", [\"I came not for violence, so spare me the fight. I came only for treasure and riches delight. What you have in that chest would satisfy me. Then I would tell others, you had already been beat. I keep my gold, and you keep your life. Before the forces of the king amount a great fight\\"\", \"The brutal old mage, without guile or grit, steped to the side and threw not a fit. \\"Take, young knight, and be on your way. For a fight is the last thing I want on this day.\\"\"], [\"N17\", \"N18\"], {\"determineNode\": [[\"skeleton_key\", 0]]}, "images\\\\scenes\\\\Scene 15 Forget the Princess, Get the Treasure.png", "scene-15", "The Treasure of Ages"],\n' +
+    '["N16", "Return with the Maiden", [\"Removing her feters and tending her wounds, charName did save that darling who swooned, \\"Oh great knight! Oh noble a Sir! Oh great power I surely observed. To what end and thee have tested thy fate? Surely it was for more than merely my sake.\\"\", \"\\"Oh precious maiden, if truth I do tell. I rescued thy life cause I fell under thy spell. For many a year I have seen thy beauty. Oh the anguish at thy taking is what this man did to me.\\"\", \"\\"You saved not my life, but if honor be kept. I will ensure that your house will be swept. And you stomach be full, if I do have my say. Only say the word, and I would wed you today\\"\", \"So off the two lovers did ride on that steed. Off to the home that held them indeed. From their life to their death never did their gaze wander, and after many childer their love did grow fonder.\", \"So fret not the fate and hasty young knight, for in battle he was tested, and rewarded that night.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 16 Rescue the Princess.png", "scene-16", "Save the Princess"],\n' +
+    '["N17", "The Treasure of Ages", [\"charName took the great chest and took his skeleton key, and saw mountains of jewels accented by gold. It was not a day of heroic might, it was a day of greed and a cowardly night.\", \"He went home rich, and with mournful gaze, the princess was kept chained for all of her days.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 17 Treasure.png", "scene-17", "Treasure of the Ages"],\n' +
+    '["N18", "Return Empty Handed", [\"With great greed and a hand full of crate, the young knight turned way from his fate. He abondoned the princess and went home with glee. Until, he had realized, he had not a key.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 18 No Maidens, No Treasure.png", "scene-18", "No Maidens, no Treasure"]\n' +
+    '],\n' +
+    '"items": [\n' + // name, image
+    '["skeleton_key", "images\\\\items\\\\skeleton_key"],\n' +
+    '["boblin", "images\\\\items\\\\boblin"],\n' +
+    '["might_potion", "images\\\\items\\\\might_potion"],\n' +
+    '["flight_potion", "images\\\\items\\\\flight_potion"]\n' +
+    '],\n' +
+    '"achievements": [\n' + // name, image
+    '["Die Fighting", "images\\\\achievements\\\\die_fighting"],\n' +
+    '["Die Falling", "images\\\\achievements\\\\die_falling"],\n' +
+    '["Save the Princess", "images\\\\achievements\\\\save_princess"],\n' +
+    '["The Treasure of Ages", "images\\\\achievements\\\\treasure_of_ages"],\n' +
+    '["No Maidens, no Treasure", "images\\\\achievements\\\\no_maidens_no_treasure"]\n' +
     ']\n' +
 '}';
 // DEV NOTE: N10, N12, N13, N14 have variant text
@@ -41,13 +54,16 @@ const CONTINUE_BUTTON = document.getElementById("continue-button");
 const STORY_IMAGE = document.getElementById("story-image");
 const BUTTON_DIV = document.getElementById("choices")
 const ALERT_LIST = document.getElementById("alerts-list");
+const data = JSON.parse(DATA);
 
 
 // Global variables
 let inventory = [];
-let completedAcheivements = [];
+let completedAchievements = [];
 let currentNode = {};
 let createdNodes = [];
+let createdItems = [];
+let createdAchievements = [];
 let isCompleted = false;
 
 
@@ -61,9 +77,68 @@ let princessName = "";
 //     to run before the user interacts with the site gets put here
 function main()
 {
-    // Sets current node to first node
-    currentNode = getNode("N1");
-    console.log(currentNode)
+    // Get cookie
+    let saveCookie = document.cookie.split("; ");
+    let cookieCurrentNode = "";
+    let cookieAchievements = [];
+    let cookieItems = [];
+    for (let i = 0; i < saveCookie.length; i++)
+    {
+        console.log(saveCookie[i])
+        console.log(saveCookie[i].startsWith("completedAchievements"));
+        if (saveCookie[i].startsWith("currentNode"))
+        {
+            console.log(saveCookie[i].split("=")[1])
+            cookieCurrentNode = saveCookie[i].split("=")[1];
+        }
+        else if (saveCookie[i].startsWith("completedAchievements"))
+        {
+            try
+            {
+                let achievementCookie = saveCookie[i].split("=");
+                console.log(achievementCookie)
+                achievementCookie = achievementCookie[1].split(",");
+                console.log(achievementCookie)
+                for (let j = 0; j < achievementCookie.length; j++)
+                {
+                    console.log("achievement check: " + achievementCookie[j])
+                    cookieAchievements.push(achievementCookie[j]);
+                }
+            }
+            catch
+            {
+                console.log("No achievement cookies");
+            }
+        }
+        else if (saveCookie[i].startsWith("items"))
+        {
+            try
+            {
+                let itemCookie = saveCookie[i].split("=");
+                itemCookie = itemCookie[1].split(",");
+                for (let j = 0; j < itemCookie.length; j++)
+                {
+                    cookieItems.push(itemCookie[j]);
+                }
+            }
+            catch
+            {
+                console.log("No item cookies");
+            }
+        }
+    }
+
+    console.log(cookieAchievements)
+    if (cookieCurrentNode)
+    {
+       currentNode = getNode(cookieCurrentNode);
+    }
+    else
+    {
+        // Sets current node to first node
+        currentNode = getNode("N1");
+        console.log(currentNode)
+    }
     
     // Input validation
     if (currentNode == "")
@@ -76,6 +151,145 @@ function main()
         currentNode.expandNode();
     }
     
+    // Creates Items
+    getItems(cookieItems);
+
+    // Creates Achievements
+    getAchievements(cookieAchievements);
+}
+
+
+// Creates StoryNodes from JSON
+function getNode(targetNode)
+{
+    let node = {}; // returns the node
+    // Get array of JSON arrays that hold the data for individual nodes
+    let isCreated = false;
+    // Bail out for no selected node. Used for ending nodes
+    if (targetNode === "")
+    {
+        return;
+    }
+
+    // Seach for the desired node and return it if found
+    for (let i = 0; i < data.nodes.length; i++)
+    {
+        if (data.nodes[i][0] === targetNode)
+        {
+            // If the node already exists, return the existing node instead of making a new one
+            for (let j = 0; j < createdNodes.length; j++)
+            {
+                if (createdNodes[j].number == targetNode)
+                {
+                    return createdNodes[j];
+                }
+            }
+            node = new StoryNode(data.nodes[i][0], data.nodes[i][1], data.nodes[i][2],
+            data.nodes[i][3], data.nodes[i][4], data.nodes[i][5], data.nodes[i][6], data.nodes[i][7]);
+            createdNodes.push(node); 
+            console.log(node)
+            return node;
+        }
+    }
+    
+    // If no node is found, return
+    return;   
+}
+
+function getItems(saveCookie)
+{
+    // If items aren't created, create them
+    if (createdItems.length === 0)
+    {
+        // Get item JSON
+        let items = data.items;
+        // Construct items
+        for (let i = 0; i < items.length; i++)
+        {
+            createdItems.push(new Item(items[i][0], items[i][1]))
+        }
+        console.log(createdItems)
+    }
+
+    // Set items according to cookie
+    for (let i = 0; i < saveCookie.length; i++)
+    {
+        for (let j = 0; j < createdItems.length; j++)
+        {
+            if (createdItems[j].getName() === saveCookie[i])
+            {
+                createdItems[j].addToInventory();
+            }
+        }
+    }
+}
+
+function getAchievements(saveCookie)
+{
+    console.log(saveCookie)
+    // If achievements aren't created, create them
+    if (createdAchievements.length === 0)
+    {
+        console.log("hello")
+       // Get achievement JSON
+        let achievements = data.achievements;
+        // Construct achievements
+        for (let i = 0; i < achievements.length; i++)
+        {
+            createdAchievements.push(new Achievement(achievements[i][0], achievements[i][1]));
+        }
+        console.log(createdAchievements)
+    }
+
+    // Set achievements according to cookie
+    for (let i = 0; i < saveCookie.length; i++)
+    {
+        for (let j = 0; j < createdAchievements.length; j++)
+        {
+            console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
+            if (createdAchievements[j].getName() === saveCookie[i])
+            {
+                createdAchievements[j].complete();
+            }
+        }
+    }
+}
+
+
+// Saves before user leaves
+window.addEventListener("pagehide", () => {saveGame()});
+
+function saveGame()
+{
+    // Clear old cookie
+    document.cookie = "currentNode=; completedAchievements=; items=; expires=Thu, 01 Jan 1970 00:00:00";
+    let i
+
+    // Get list of completed achievement names
+    let achievements = "";
+    for (i = 0; i < completedAchievements.length - 1; i++) // length - 1 because commas
+    {
+        achievements = achievements + completedAchievements[i].getName() + ",";
+    }
+    // Get final name without comma
+    achievements = achievements + completedAchievements[i].getName(); 
+    console.log("Achievement String: " + achievements) 
+
+    // Get list of current items
+    let items = "";
+    for (i = 0; i < inventory.length - 1; i++) // length - 1 because commas
+    {
+        item = items + inventory[i].getName() + ",";
+    }
+    // Get final name without comma
+    items = items + inventory[i].getName(); 
+    console.log("Items String: " + achievements) 
+
+    // Save cookie
+    document.cookie = "currentNode=" + currentNode.getNumber() + "; max-age=604800";
+    document.cookie = "items=" + items + "; max-age=604800";
+    document.cookie = "completedAchievements=" + achievements + "; max-age=604800"; // Saves for one week
+    console.log(document.cookie);
 }
 
 /*
@@ -114,7 +328,7 @@ specialAction() Performs a special action, if any
 class StoryNode
 {
     // Initializes/constructs the instance's variables
-    constructor(number, name, content, pointers, special, imagePath, animation)
+    constructor(number, name, content, pointers, special, imagePath, animation, achievement)
     {
         // Sets object variables equal to the arguments
         this.number = number;
@@ -124,7 +338,14 @@ class StoryNode
         this.special = special; // String name of special action
         this.image = imagePath;
         this.animation = animation;
+        this.achievement = achievement;
         this.storyIndex = 0;
+    }
+
+    // Gets the number ID of the node
+    getNumber()
+    {
+        return this.number;
     }
 
     // Gets the name of the node
@@ -226,8 +447,14 @@ class StoryNode
         // Resets story if story is completed
         if (isCompleted)
         {
-            console.log("hello");
-            reset();
+            for (let i = 0; i < createdAchievements.length; i++)
+            {
+                reset();
+                if (this.achievement === createdAchievements[i].getName())
+                {
+                    createdAchievements[i].complete();
+                }
+            }
             return;
         }
         // input validation
@@ -389,47 +616,6 @@ class StoryNode
 
 
 
-// Creates StoryNodes from JSON
-function getNode(targetNode)
-{
-    let node = {}; // returns the node
-    // Get array of JSON arrays that hold the data for individual nodes
-    let data = JSON.parse(DATA);
-    let isCreated = false;
-    // Bail out for no selected node. Used for ending nodes
-    if (targetNode === "")
-    {
-        return;
-    }
-
-    // Seach for the desired node and return it if found
-    for (let i = 0; i < data.nodes.length; i++)
-    {
-        if (data.nodes[i][0] === targetNode)
-        {
-            // If the node already exists, return the existing node instead of making a new one
-            for (let j = 0; j < createdNodes.length; j++)
-            {
-                if (createdNodes[j].number == targetNode)
-                {
-                    return createdNodes[j];
-                }
-            }
-            node = new StoryNode(data.nodes[i][0], data.nodes[i][1], data.nodes[i][2],
-            data.nodes[i][3], data.nodes[i][4], data.nodes[i][5], data.nodes[i][6]);
-            createdNodes.push(node); 
-            console.log(node)
-            return node;
-        }
-    }
-    
-    // If no node is found, return
-    return;
-    
-}
-
-
-
 // Resets the story once the story is completed
 function reset()
 {
@@ -449,7 +635,6 @@ function reset()
 
     // Reset HTML elements
     resetProgress();
-    resetAlert();
     CONTINUE_BUTTON.innerHTML = "Continue";
 
     // Reset story
@@ -570,33 +755,40 @@ class Item
 Methods:
 getName() Returns name of the achievement
 getImage() Returns the string of the location fo the achievement
-complete() Adds achievement to HMTL, sets is_completed to true,
-    and add to completed_achievements
+complete() Adds achievement to HMTL, sets isCompleted to true,
+    and add to completedAchievements
 */
-class Achievements
+class Achievement
 {
-    constructor(name, image)
+    constructor(name, image, isCompleted)
     {
         this.name = name;
         this.image = image;
-        this.is_completed = false;
+        if (isCompleted) // Accounts for loading from original JSON or cookie - Lerik
+        {
+            this.isCompleted = isCompleted;
+        }
+        else
+        {
+            this.isCompleted = false;
+        }
         this.element = null;
     }
 
-    get_name() {
+    getName() {
         return this.name;
     }
 
-    get_image() {
+    getImage() {
         return this.image;
     }
 
     complete() {
-        if (this.is_completed) {
+        if (this.isCompleted) {
             return false;
         }
 
-        if (completed_acheivements.some(
+        if (completedAchievements.some(
             existing => existing.name === this.name
         )) {
             return false;
@@ -626,10 +818,10 @@ class Achievements
         entry.appendChild(label);
 
         list.appendChild(entry);
-        completed_acheivements.push(this);
+        completedAchievements.push(this);
 
         this.element = entry;
-        this.is_completed = true;
+        this.isCompleted = true;
 
         showGameAlert("Achievement unlocked: " + this.name);
         return true;
@@ -655,7 +847,10 @@ function showGameAlert(message) {
         console.error("Alerts list not found.");
         return;
     }
-
+    
+    // Changed to keep only most recent alert - Lerik
+    resetAlert();
+    // Back to Ashika's work - Lerik
     const alert = document.createElement("p");
     alert.className = "game-alert";
     alert.textContent = message;
@@ -663,9 +858,9 @@ function showGameAlert(message) {
     ALERT_LIST.appendChild(alert);
 
     // Keep only the five newest alerts.
-    while (ALERT_LIST.children.length > 5) {
-        ALERT_LIST.firstElementChild.remove();
-    }
+    // while (ALERT_LIST.children.length > 5) {
+        //ALERT_LIST.firstElementChild.remove();
+    //} // <- Comented out by Lerik
 }
 
 function resetAlert() // Lerik
