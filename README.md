@@ -69,12 +69,12 @@ This is where all official documentation and code for the final project is kept
 - [ ] Create icons for items and achievements
 
 ## K. Solloway TO-DO
- - [x] Create Project Management tool in GitHub - in progress
+ - [x] Create Project Management tool in GitHub
  - [ ] text formatted correctly within a div
  - [x] Generate story board images - 18
  - [x] Create overlay images for animation (if time permits)
- - [ ] Hover Module - in progress
- - [ ] Choice buttons - hover behavior to toggle between image and text.
+ - [x] Hover Module
+ - [x] Choice buttons - hover behavior to toggle between image and text.
  - [x] User Input Module — Initial implementation complete (Main Character Name)
  - [x] User Input Module - Add Princess and Wizard Name input.
  - [x] Progress Bar Module — Initial fractional status implementation complete; story integration complete.

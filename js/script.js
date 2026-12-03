@@ -787,7 +787,7 @@ const progressMessage = document.getElementById("progress-message");
 
 // Track the player's progress
 let currentStage = 1;
-const totalStages = 7;
+const totalStages = 8;
 
 // Update the progress bar and percentage
 function updateProgress() {
