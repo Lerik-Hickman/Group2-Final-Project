@@ -70,7 +70,7 @@ This is where all official documentation and code for the final project is kept
 
 ## K. Solloway TO-DO
  - [x] Create Project Management tool in GitHub
- - [ ] text formatted correctly within a div
+ - [x] text formatted correctly within a div
  - [x] Generate story board images - 18
  - [x] Create overlay images for animation (if time permits)
  - [x] Hover Module
@@ -81,7 +81,7 @@ This is where all official documentation and code for the final project is kept
  - [x] An interactive Figma lo-fi prototype was created to help guide the design and development of our branching story game.
        [View Prototype](https://www.figma.com/proto/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=5-34&t=gJgiWvKBoA760ZvC-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=5%3A34)
        [View Design Mode](https://www.figma.com/design/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=0-1&p=f&t=THFwbAcHwFUC9olr-0)
- - [ ] Hi-fi Prototype with styling - [View Hi-fi Mode](https://www.figma.com/proto/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=1-4&t=bjeyz6uwHjuRyqW3-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A4)
+ - [x] Hi-fi Prototype with styling - [View Hi-fi Mode](https://www.figma.com/proto/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=1-4&t=bjeyz6uwHjuRyqW3-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A4)
  
        
 </details>
