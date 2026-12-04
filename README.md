@@ -72,7 +72,7 @@ This is where all official documentation and code for the final project is kept
  - [x] Create Project Management tool in GitHub
  - [x] text formatted correctly within a div
  - [x] Generate story board images - 18
- - [x] Create overlay images for animation (if time permits)
+ - [x] Create overlay images for animation
  - [x] Hover Module
  - [x] Choice buttons - hover behavior to toggle between image and text.
  - [x] User Input Module — Initial implementation complete (Main Character Name)
