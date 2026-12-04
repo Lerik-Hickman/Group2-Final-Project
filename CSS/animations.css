@@ -135,8 +135,8 @@
 
     /* Starting position */
     0% {
-        transform: scale(1);
-        filter: brightness(1);
+    transform: scale(1);
+    filter: brightness(1) saturate(1);
     }
 
     /* Build tension */
@@ -169,10 +169,10 @@
         filter: brightness(1);
     }
 
-    /* Fade to black */
+    /* Darken and hold the final image */
     100% {
-        transform: scale(1.4);
-        filter: brightness(0);
+    transform: scale(1.4);
+    filter: brightness(0.5) saturate(0.4);
     }
 }
 
