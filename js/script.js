@@ -980,6 +980,8 @@ class StoryNode
             if (this.special.qte)
             {
                 let qteInfo = this.special.qte;
+                CHOICE_ONE.style.backgroundImage = "";
+                CHOICE_TWO.style.backgroundImage = "";
                 console.log(qteInfo.timeOutFunction)
                 console.log(qteInfo.successFunction)
                 start_qte(qteInfo.time, functionList[qteInfo.timeOutFunction], functionList[qteInfo.successFunction]);
@@ -1055,6 +1057,8 @@ class StoryNode
         // Hide story buttons
         CHOICE_ONE.style.visibility = "hidden";
         CHOICE_TWO.style.visibility = "hidden";
+
+        completeProgress();
 
         // Show reset button
         CONTINUE_BUTTON.innerHTML = "Reset";
@@ -1977,7 +1981,7 @@ const progressMessage = document.getElementById("progress-message");
 
 
 // Track the player's progress
-let currentStage = 1;
+let currentStage = 0;
 const totalStages = 8;
 
 // Update the progress bar and percentage
@@ -2003,4 +2007,12 @@ function completeProgress() {
     currentStage = totalStages;
     updateProgress();
 
+}
+
+// Resets progress bar to starting value - Lerik
+function resetProgress()
+{
+    currentStage = 0;
+    progressBar.value = currentStage;
+    progressFraction.textContent = currentStage + "/" + totalStages;
 }
