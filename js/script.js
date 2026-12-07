@@ -892,6 +892,23 @@ class StoryNode
             this.determineContentByFlag(this.special.determineContentByFlag);
         }
 
+        try
+        {
+            CHOICE_ONE.style.backgroundImage = `url("${this.pointers[0].image}")`;
+        }
+        catch
+        {
+            CHOICE_ONE.style.backgroundImage = "";
+        }
+        try
+        {
+            CHOICE_TWO.style.backgroundImage = `url("${this.pointers[0].image}")`;
+        }
+        catch
+        {
+            CHOICE_TWO.style.backgroundImage = "";
+        }
+
         // Reset story index
         this.storyIndex = 0;
 
