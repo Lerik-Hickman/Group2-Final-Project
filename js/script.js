@@ -200,10 +200,12 @@ const DATA =
             '"special":\n' +
                 '{\n' +
                     '"determineNode":\n' +
-                        '{\n' +
-                            '"itemNames": "flight_potion",\n' +
-                            '"pointerIndex": 0\n' +
-                        '},\n' +
+                        '[\n' +
+                            '{\n' +
+                                '"itemName": "flight_potion",\n' +
+                                '"pointerIndex": 0\n' +
+                            '}\n' +
+                        '],\n' +
                     '"determineContentByItem":\n' +
                         '{\n' +
                             '"itemName": "flight_potion",\n' +
@@ -213,7 +215,7 @@ const DATA =
                         '{\n' +
                             '"Time": 10,\n' +
                             '"timeOutFunction": "fall",\n' +
-                            '"successFunctino": "climb",\n' +
+                            '"successFunction": "climb",\n' +
                             '"buttonLeft": "Loose Rock",\n' +
                             '"buttonRight": "Sturdy Rock"\n' +
                         '}\n' +
@@ -318,7 +320,12 @@ const DATA =
                                 '"itemName": "allStart",\n' +
                                 '"contentIndex": 0\n' +
                             '}\n' +
-                        ']\n' +
+                        '],\n' +
+                    '"addItemFlag":\n' +
+                        '{\n' +
+                            '"flagName": "survivedSorcerer",\n' +
+                            '"items": ["might_potion", "boblin"]\n' +
+                        '}\n' +
                 '},\n' +
             '"imagePath": "images/scenes/Scene 13 Fight the Necromancer.png",\n' +
             '"animation": "scene-13",\n' +
@@ -407,7 +414,7 @@ const DATA =
             '"special": {},\n' +
             '"imagePath": "images/scenes/Scene 17 Treasure.png",\n' +
             '"animation": "scene-17",\n' +
-            '"achievement": "Treasure of the Ages"\n' +
+            '"achievement": "The Treasure of Ages"\n' +
         '},\n' +
         '{\n' +
             '"number": "N18",\n' +
@@ -872,8 +879,10 @@ class StoryNode
         // Resets story if story is completed
         if (isCompleted)
         {
+                console.log(this.achievement)
             for (let i = 0; i < createdAchievements.length; i++)
             {
+                    console.log(createdAchievements[i].getName())
                 if (this.achievement === createdAchievements[i].getName())
                 {
                     createdAchievements[i].complete();
@@ -910,12 +919,13 @@ class StoryNode
             if (this.special.qte)
             {
                 let qteInfo = this.special.qte;
-                start_qte(qteInfo.qteTime, functionList[qteInfo.timeOutFunction], functionList[qteInfo.successFunction]);
-                style_qte(this.special.qte.buttonLeft, this.special.qte.buttonRight);
+                console.log(qteInfo.timeOutFunction)
+                console.log(qteInfo.successFunction)
+                start_qte(qteInfo.time, functionList[qteInfo.timeOutFunction], functionList[qteInfo.successFunction]);
+                style_qte(qteInfo.buttonLeft, qteInfo.buttonRight);
             }
-
             // Enable story progression buttons
-            if (this.pointers[0] && this.pointers[1])
+            else if (this.pointers[0] && this.pointers[1])
             {
                 this.dualNodeDisplay();
             }
@@ -996,9 +1006,11 @@ class StoryNode
     determineNodeByItem(items)
     {
         console.log(items)
+        console.log(items.length)
         let hasItem = false;
         for (let i = 0; i < items.length; i++)
         {
+            console.log(items[i].itemName)
             if (this.checkItem(items[i].itemName))
             {
                 hasItem = true;
@@ -1008,6 +1020,7 @@ class StoryNode
         if (!hasItem) // If item doesn't exist, remove item-related node
         {
             console.log("item doesn't exist")
+            console.log(items[0])
             this.pointers[items[0].pointerIndex] = "";
         }
         else if (items[0].pointerIndex === 1)
@@ -1108,17 +1121,20 @@ class StoryNode
         let allEndIndex = 0;
         let allStartIndex = 0;
         let transfer = [];
+        let loadContent = []; // Used for tracking what content should be displayed
         // Process flags
         for (let i = 0; i < flags.length; i++)
         {
+            loadContent.push(false);
             console.log("i: " + i)
             // Search for the flag
             for (let j = 0; j < storyFlags.length; j++)
             {
                 console.log("j: " + j + " flag name: " + flags[i].flagName + " check name " + storyFlags[j].getName())
-                if (flags[i].flagName === storyFlags[j].getName())
+                console.log("flag " + flags[i].flagName + ": " + flags[i].flagTruthy + ", story flag " + storyFlags[j].getName() + ": " + storyFlags[j].isComplete)
+                if (flags[i].flagName === storyFlags[j].getName() && flags[i].flagTruthy === storyFlags[j].isComplete)
                 {
-                    flags[i].flagTruthy = true;
+                    loadContent[i] = true;
                     console.log(flags[i].flagTruthy)
                 }
             }
@@ -1148,10 +1164,10 @@ class StoryNode
         if (flags.length > 0)
         {
             console.log("content changed")
-            for (let i = 0; i < flags.length; i += 2)
+            for (let i = 0; i < flags.length; i++)
             {
-                console.log("Is flag true? " + flags[i].flagTruthy)
-                if (flags[i].flagTruthy)    
+                console.log("Is flag true? " + loadContent[i])
+                if (loadContent[i])    
                 {
                     for (let j = 0; j < this.content[flags[i].contentIndex].length; j++)
                     {
@@ -1170,7 +1186,7 @@ class StoryNode
             }
         }
         
-        console.log("tranfer: " + transfer)
+        console.log("transfer: " + transfer)
         if (transfer.length > 0)
         {
             this.content = transfer;
@@ -1188,10 +1204,11 @@ class StoryNode
             console.log(inventory[i].getName())
             if (item === inventory[i].getName())
             {
-                
+                console.log("item: " + item + ", inventory item: " + inventory[i].getName())
                 hasItem = true;
             }
         }
+        console.log("has item: " + hasItem)
         return hasItem;
     }
 
@@ -1208,13 +1225,16 @@ class StoryNode
     // Adds a flag to the storyFlag array and checks for an associated item
     addItemFlag(flags) // flagInfo is an array
     {
+        console.log("add flag")
+        console.log(flags.items.length)
         let hasItem = false;
         for (let i = 0; i < flags.items.length; i++)
         {
-            if (this.checkItem(flags.items[i].itemName));
+            console.log("flag item: " + flags.items[i])
+            if (this.checkItem(flags.items[i]))
             {
+                console.log("has item")
                 hasItem = true;
-                break;
             }
         }
         storyFlags.push(new StoryFlag(flags.flagName));
@@ -1224,6 +1244,7 @@ class StoryNode
             {
                 if (storyFlags[i].getName() === flags.flagName)
                 {
+                    console.log("complete flag")
                     storyFlags[i].complete();
                 }
             }
@@ -1241,6 +1262,7 @@ function reset()
     {
         inventory[i].removeFromInventory();
     }
+    qteCounters.climbedRocks = 0;
     createdNodes = [];
     storyFlags = [];
 
@@ -1695,19 +1717,49 @@ function fall()
     currentNode.expandNode();
 }
 
-function climb()
+function climb(choiceNumber)
 {
+    
+    qteCounters.climbedRocks++;
     console.log("Climbed Rocks: " + qteCounters.climbedRocks)
     if (qteCounters.climbedRocks < 3)
     {
+        console.log(choiceNumber)
+        // Cause fail on wrong input
+        if (choiceNumber === 1)
+        {
+            console.log(CHOICE_ONE.innerHTML)
+            if (CHOICE_ONE.innerHTML === "Loose Rock")
+            {
+                if (qteTimeoutAction && typeof qteTimeoutAction === "function")
+                {
+                    qteTimeoutAction();
+                    stop_qte();
+                }
+            }
+        }
+        else
+        {
+            console.log(CHOICE_TWO.innerHTML)
+            if (CHOICE_TWO.innerHTML === "Loose Rock")
+            {
+                if (qteTimeoutAction && typeof qteTimeoutAction === "function")
+                {
+                    qteTimeoutAction();
+                    stop_qte();
+                }
+            }
+        }
+
+        // Swap buttons
         console.log("Swap")
-        qteCounters.climbedRocks++;
         let temp = CHOICE_ONE.innerHTML;
         CHOICE_ONE.innerHTML = CHOICE_TWO.innerHTML;
         CHOICE_TWO.innerHTML = temp;
     }
     else
     {
+        qteCounters.climbedRocks = 0;
         console.log("climb")
         stop_qte();
         currentNode = getNode("N12");
@@ -1717,6 +1769,8 @@ function climb()
 
 function style_qte(buttonOneText, buttonTwoText)
 {
+    CHOICE_ONE.style.visibility = "visible";
+    CHOICE_TWO.style.visibility = "visible";
     CHOICE_ONE.innerHTML = buttonOneText;
     CHOICE_TWO.innerHTML = buttonTwoText;    
 }
