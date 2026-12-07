@@ -191,7 +191,8 @@ const DATA =
             '"content":\n' +
             '[\n' +
                 '[\n' +
-                    '"Up from the pebbles and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way. Oh what a terrible sight! But with great luck, his life could be spared if onto a rock, he could grab, if aware", " "\n' +
+                    '"Up from the pebbles and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way. Oh what a terrible sight! But with great luck, his life could be spared if onto a rock, he could grab, if aware",\n' +
+                    '"In a mid fit, he tried to gain stock, he threw out his and and grabed a: "\n' +
                 '],\n' +
                 '[\n' +
                     '"Approaching the crumbling structure of defense, it is clear that what is best is to avoid the suspense. A battle would aid not, nor a sword to the throat, thus it is ideal to ascend that which lies beyond the moat."\n' +
@@ -385,7 +386,7 @@ const DATA =
                 '},\n' +
             '"imagePath": "images/scenes/Scene 15 Forget the Princess, Get the Treasure.png",\n' +
             '"animation": "scene-15",\n' +
-            '"achievement": "The Treasure of Ages"\n' +
+            '"achievement": ""\n' +
         '},\n' +
         '{\n' +
             '"number": "N16",\n' +
@@ -435,42 +436,42 @@ const DATA =
     '[\n' + 
         '{\n' +
             '"itemName": "Skeleton Key",\n' +
-            '"imagePath": "images/items/skeleton_key"\n' +
+            '"imagePath": "images/items/skeleton_key.png"\n' +
         '},\n' +
         '{\n' +
             '"itemName": "boblin",\n' +
-            '"imagePath": "images/items/boblin"\n' +
+            '"imagePath": "images/items/boblin.png"\n' +
         '},\n' +
         '{\n' +
             '"itemName": "Might Potion",\n' +
-            '"imagePath": "images/items/might_potion"\n' +
+            '"imagePath": "images/items/might_potion.png"\n' +
         '},\n' +
         '{\n' +
             '"itemName": "Flight Potion",\n' +
-            '"imagePath": "images/items/flight_potion"\n' +
+            '"imagePath": "images/items/flight_potion.png"\n' +
         '}\n' +
     '],\n' +
     '"achievements":\n' +
     '[\n' +
         '{\n' +
             '"achievementName": "Die Fighting",\n' +
-            '"imagePath": "images/achievements/die_fighting"\n' +
+            '"imagePath": "images/achievements/die_fighting.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "Die Falling",\n' +
-            '"imagePath": "images/achievements/die_falling"\n' +
+            '"imagePath": "images/achievements/die_falling.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "Save the Princess",\n' +
-            '"imagePath": "images/achievements/save_princess"\n' +
+            '"imagePath": "images/achievements/save_princess.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "The Treasure of Ages",\n' +
-            '"imagePath": "images/achievements/treasure_of_ages"\n' +
+            '"imagePath": "images/achievements/treasure_of_ages.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "No Maidens, no Treasure",\n' +
-            '"imagePath": "images/achievements/no_maidens_no_treasure"\n' +
+            '"imagePath": "images/achievements/no_maidens_no_treasure.png"\n' +
         '}\n' +
     ']\n' +
 '}';
@@ -537,7 +538,7 @@ function main()
             {
                 let achievementCookie = saveCookie[i].split("=");
                 console.log(achievementCookie)
-                achievementCookie = achievementCookie[1].split(",");
+                achievementCookie = achievementCookie[1].split("/,");
                 console.log(achievementCookie)
                 for (let j = 0; j < achievementCookie.length; j++)
                 {
@@ -596,7 +597,7 @@ function main()
     getItems();
 
     // Creates Achievements
-    getAchievements();
+    getAchievements(cookieAchievements);
 }
 
 
@@ -674,7 +675,7 @@ function getItems()
     // }
 }
 
-function getAchievements()
+function getAchievements(saveCookie)
 {
     /*
     Comented out various lines related to loading mid-game.
@@ -699,17 +700,17 @@ function getAchievements()
     }
 
     // Set achievements according to cookie
-    // for (let i = 0; i < saveCookie.length; i++)
-    // {
-    //     for (let j = 0; j < createdAchievements.length; j++)
-    //     {
-    //         console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
-    //         if (createdAchievements[j].getName() === saveCookie[i])
-    //         {
-    //             createdAchievements[j].complete();
-    //         }
-    //     }
-    // }
+    for (let i = 0; i < saveCookie.length; i++)
+    {
+        for (let j = 0; j < createdAchievements.length; j++)
+        {
+            console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
+            if (createdAchievements[j].getName() === saveCookie[i])
+            {
+                createdAchievements[j].complete();
+            }
+        }
+    }
 }
 
 
@@ -735,7 +736,7 @@ function saveGame()
     let achievements = "";
     for (i = 0; i < completedAchievements.length - 1; i++) // length - 1 because commas
     {
-        achievements = achievements + completedAchievements[i].getName() + ",";
+        achievements = achievements + completedAchievements[i].getName() + "/,";
     }
     // Get final name without comma
     if (completedAchievements.length > 0)
@@ -876,10 +877,6 @@ class StoryNode
         {
             this.determineNodeByItem(this.special.determineNode);
         }
-        if (this.special.addItem)
-        {
-            this.addItem(this.special.addItem);
-        }
         if (this.special.addItemFlag)
         {
             this.addItemFlag(this.special.addItemFlag);
@@ -936,19 +933,6 @@ class StoryNode
         // Resets story if story is completed
         if (isCompleted)
         {
-            for (let i = 0; i < createdAchievements.length; i++)
-            {
-                if (this.achievement === createdAchievements[i].getName())
-                {
-                    createdAchievements[i].complete();
-                }
-            }
-            
-            // Add achievement message to history
-            if (this.achievement)
-            {
-                add_history_entry("Achievement unlocked: " + this.achievement);
-            }
             reset();
             return;
         }
@@ -970,7 +954,7 @@ class StoryNode
         STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replace("charName", characterName);
 
         // Add story to log
-        add_history_entry(this.content[this.storyIndex]);
+        add_history_entry(this.content[this.storyIndex].replace("charName", characterName));
        
         if (this.storyIndex === this.content.length - 1)
         {
@@ -996,19 +980,30 @@ class StoryNode
             else if (!this.pointers[0] && !this.pointers[1])
             {
                 this.endNodeDisplay();
+                completeProgress();
             }
             else
             {
                 this.singleNodeDisplay();
             }
 
-            // Add item and achievements to log
+            // Add item to inventory and history
             if (this.special.addItem)
             {
+                this.addItem(this.special.addItem);
                 add_history_entry("Collected: " + this.special.addItem.name)
             }
-            if (this.pointers[0] === undefined && this.pointers[1] === undefined) {
-                completeProgress();
+
+            // Adds achievement to achievements and history
+            for (let i = 0; i < createdAchievements.length; i++)
+            {
+                console.log(this.achievement + " : " + createdAchievements[i].getName())
+                if (this.achievement === createdAchievements[i].getName())
+                {
+                    createdAchievements[i].complete();
+                    add_history_entry("Achievement unlocked: " + this.achievement);
+                    break;
+                }
             }
         }
 
