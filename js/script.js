@@ -246,7 +246,7 @@ const DATA =
                 '[\n' +
                     '[\n' +
                         '"After that challenge, which charName faced with much courage, he came face-to-face with the essence of scourge. His face was twisted like a wizened old oak, and his voice sound of grinding whenever he spoke. \\"Thou art too late, thou bratty young fool. For I need but thy soul to infuse into my tool.\\"",\n' +
-                        '"\\"thou thought her life sacred, her essence so pure. But it can\'t hold a spell with a sterngth so poor. So give me thy life, thy wretched young lad, for here in my presence thou shalt surely be had.\\" Behind the wretched old man, feet bound in chains and fettered of hands, was the maiden so fair, of whom must be saved, and a chest bound in leather, with loot to be claimed."\n' +
+                        '"\\"Thou thought her life sacred, her essence so pure. But it can\'t hold a spell with a sterngth so poor. So give me thy life, thy wretched young lad, for here in my presence thou shalt surely be had.\\" Behind the wretched old man, feet bound in chains and fettered of hands, was the maiden so fair, of whom must be saved, and a chest bound in leather, with loot to be claimed."\n' +
                     '],\n' +
                     '[\n' +
                         '"In his moment of need, he acted as lightning, and swung his blade with a power so frightening. If another soul had seen the sight, they narily could describe the feats of might. He crushed through the skulls of his undead foes, and cleft in twain their animated bones. The stairs did fracture at his overswing, and the walls were left with marks so harrowing."\n' +
@@ -951,10 +951,10 @@ class StoryNode
 
         // Set innerHTML to next block of story content
         console.log(this.content[this.storyIndex])
-        STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replace("charName", characterName);
+        STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replaceAll("charName", characterName);
 
         // Add story to log
-        add_history_entry(this.content[this.storyIndex].replace("charName", characterName));
+        add_history_entry(this.content[this.storyIndex].replaceAll("charName", characterName));
        
         if (this.storyIndex === this.content.length - 1)
         {
