@@ -75,7 +75,7 @@ const DATA =
                 '{\n' +
                     '"addItem":\n' +
                         '{\n' +
-                            '"name": "boblin",\n' +
+                            '"name": "Boblin",\n' +
                             '"imagePath": "images/items/boblin.png"\n' +
                         '}\n' +
                     '},\n' +
@@ -85,7 +85,7 @@ const DATA =
         '},\n' +
         '{\n' +
             '"number": "N5",\n' +
-            '"name": "The Lair with Wizarads of Power",\n' +
+            '"name": "The Lair with Wizards of Power",\n' +
             '"content":\n' +
                 '[\n' +
                     '"In the field of the castle, in the shadow of the keep, sat an old wizard\'s lair, with little company to speak. The wizards did practice their acana occult, and refined many brews and threw magical bolts. Into this clearing, charName did go, to find the old man covered in robes.",\n' +
@@ -171,14 +171,14 @@ const DATA =
                                 '"pointerIndex": 0\n' +
                             '},\n' +
                             '{\n' +
-                                '"itemName": "boblin",\n' +
+                                '"itemName": "Boblin",\n' +
                                 '"pointerIndex": 0\n' +
                             '}\n' +
                         '],\n' +
                     '"addItemFlag":\n' +
                         '{\n' +
                             '"flagName": "survivedSkeletons",\n' +
-                            '"items": ["boblin", "Might Potion"]\n' +
+                            '"items": ["Boblin", "Might Potion"]\n' +
                         '}\n' +
                 '},\n' +
             '"imagePath": "images/scenes/Scene 9 Traverse the Stairs and Fight Undead.png",\n' +
@@ -192,7 +192,7 @@ const DATA =
             '[\n' +
                 '[\n' +
                     '"Up from the pebbles and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way. Oh what a terrible sight! But with great luck, his life could be spared if onto a rock, he could grab, if aware.",\n' +
-                    '"In a mid fit, he tried to gain stock, he threw out his and and grabbed a: "\n' +
+                    '"In a mid fit, he tried to gain stock, he threw out his and and grabbed a: qte"\n' +
                 '],\n' +
                 '[\n' +
                     '"Approaching the crumbling structure of defense, it is clear that what is best is to avoid the suspense. A battle would aid not, nor a sword to the throat, thus it is ideal to ascend that which lies beyond the moat."\n' +
@@ -209,10 +209,12 @@ const DATA =
                             '}\n' +
                         '],\n' +
                     '"determineContentByItem":\n' +
-                        '{\n' +
-                            '"itemName": "Flight Potion",\n' +
-                            '"contentIndex": 1\n' +
-                        '},\n' +
+                        '[\n' +
+                            '{\n' +
+                                '"itemName": "Flight Potion",\n' +
+                                '"contentIndex": 1\n' +
+                            '}\n' +
+                        '],\n' +
                     '"qte":\n' +
                         '{\n' +
                             '"Time": 10,\n' +
@@ -258,18 +260,24 @@ const DATA =
             '"pointers": ["N13", "N15"],\n' +
             '"special":\n' +
                 '{\n' +
-                    '"determineContentByItem":\n' +
+                    '"determineContentByItemAndFlag":\n' +
                         '[\n' +
                             '{\n' +
-                                '"itemName": "Might Potion",\n' +
-                                '"contentIndex": 1\n' +
-                            '},\n' +
-                            '{\n' +
-                                '"itemName": "boblin",\n' +
+                                '"flagName": "survivedSkeletons",\n' +
+                                '"itemName": "Boblin",\n' +
+                                '"flagTruthy": true,\n' +
                                 '"contentIndex": 2\n' +
                             '},\n' +
                             '{\n' +
+                                '"flagName": "survivedSkeletons",\n' +
+                                '"itemName": "Might Potion",\n' +
+                                '"flagTruthy": true,\n' +
+                                '"contentIndex": 1\n' +
+                            '},\n' +
+                            '{\n' +
+                                '"flagName": "allEnd",\n' +
                                 '"itemName": "allEnd",\n' +
+                                '"flagTruthy": true,\n' +
                                 '"contentIndex": 0\n' +
                             '}\n' +
                         ']\n' +
@@ -304,7 +312,7 @@ const DATA =
                                 '"pointerIndex": 1\n' +
                             '},\n' +
                             '{\n' +
-                                '"itemName": "boblin",\n' +
+                                '"itemName": "Boblin",\n' +
                                 '"pointerIndex": 1\n' +
                             '}\n' +
                         '],\n' +
@@ -315,7 +323,7 @@ const DATA =
                                 '"contentIndex": 1\n' +
                             '},\n' +
                             '{\n' +
-                                '"itemName": "boblin",\n' +
+                                '"itemName": "Boblin",\n' +
                                 '"contentIndex": 2\n' +
                             '},\n' +
                             '{\n' +
@@ -326,7 +334,7 @@ const DATA =
                     '"addItemFlag":\n' +
                         '{\n' +
                             '"flagName": "survivedSorcerer",\n' +
-                            '"items": ["Might Potion", "boblin"]\n' +
+                            '"items": ["Might Potion", "Boblin"]\n' +
                         '}\n' +
                 '},\n' +
             '"imagePath": "images/scenes/Scene 13 Fight the Necromancer.png",\n' +
@@ -439,7 +447,7 @@ const DATA =
             '"imagePath": "images/items/skeleton_key.png"\n' +
         '},\n' +
         '{\n' +
-            '"itemName": "boblin",\n' +
+            '"itemName": "Boblin",\n' +
             '"imagePath": "images/items/boblin.png"\n' +
         '},\n' +
         '{\n' +
@@ -813,6 +821,7 @@ class StoryNode
         this.animation = animation;
         this.achievement = achievement;
         this.storyIndex = 0;
+        this.runQTE = false;
     }
 
     // Gets the number ID of the node
@@ -889,6 +898,10 @@ class StoryNode
         {
             this.determineContentByFlag(this.special.determineContentByFlag);
         }
+        else if (this.special.determineContentByItemAndFlag)
+        {
+            this.determineContentByItemAndFlag(this.special.determineContentByItemAndFlag);
+        }
 
         try
         {
@@ -949,6 +962,13 @@ class StoryNode
             CONTINUE_BUTTON.style.display = "";
         }
 
+        // Check for qte
+        if (this.content[this.storyIndex].toLowerCase().endsWith("qte"))
+        {
+            this.content[this.storyIndex] = this.content[this.storyIndex].replace(/qte/i, "");
+            this.runQTE = true;
+        }
+
         // Set innerHTML to next block of story content
         console.log(this.content[this.storyIndex])
         STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replaceAll("charName", characterName);
@@ -962,7 +982,7 @@ class StoryNode
             CONTINUE_BUTTON.style.display = "none";
 
             // Check for QTE
-            if (this.special.qte)
+            if (this.special.qte && this.runQTE === true)
             {
                 let qteInfo = this.special.qte;
                 CHOICE_ONE.style.backgroundImage = "";
@@ -1123,7 +1143,7 @@ class StoryNode
             if (!hasItem && this.checkItem(items[i].itemName))
             {
                 hasItem = true;
-                itemIndex = i;
+                itemIndex = items[i].contentIndex;
             }
             // Checks for content for all versions
             if (items[i].itemName === "allEnd")
@@ -1155,13 +1175,6 @@ class StoryNode
             for (let i = 0; i < this.content[itemIndex].length; i++)
             {
                 transfer.push(this.content[itemIndex][i]);
-            }
-        }
-        else
-        {
-            for (let i = 0; i < this.content[0].length; i++)
-            {
-                transfer.push(this.content[0][i]);
             }
         }
         // Checks for universal end content
@@ -1212,12 +1225,12 @@ class StoryNode
             if (flags[i].flagName === "allEnd")
             {
                 hasAllEnd = true;
-                allEndIndex = i;
+                allEndIndex = flags[i].contentIndex;
             }
             if (flags[i].flagName === "allStart")
             {
                 hasAllStart = true;
-                allStartIndex = i;
+                allStartIndex = flags[i].contentIndex;
             }
         }
 
@@ -1229,12 +1242,11 @@ class StoryNode
                 transfer.push(this.content[allStartIndex][i]);
             }
         }
-        console.log(flags.length)
         // Determines text content
-        if (flags.length > 0)
+        if (loadContent.length > 0)
         {
             console.log("content changed")
-            for (let i = 0; i < flags.length; i++)
+            for (let i = 0; i < loadContent.length; i++)
             {
                 console.log("Is flag true? " + loadContent[i])
                 if (loadContent[i])    
@@ -1250,6 +1262,100 @@ class StoryNode
         // Checks for universal end content
         if (hasAllEnd)
         {
+            for (let i = 0; i < this.content[allEndIndex].length; i++)
+            {
+                transfer.push(this.content[allEndIndex][i]);
+            }
+        }
+        
+        console.log("transfer: " + transfer)
+        if (transfer.length > 0)
+        {
+            this.content = transfer;
+            console.log(this.content)
+        }
+    }
+
+
+    // Checks which content should be cycled through using both items and flagsItems
+    determineContentByItemAndFlag(flagsItems)
+    {
+        // Checks if the player has the item
+        console.log("flagsItems: " + flagsItems)
+        let hasAllStart = false;
+        let hasAllEnd = false;
+        let allEndIndex = 0;
+        let allStartIndex = 0;
+        let transfer = [];
+        let loadContent = []; // Used for tracking what content should be displayed
+        // Process flags
+        for (let i = 0; i < flagsItems.length; i++)
+        {
+            loadContent.push(false);
+            console.log("i: " + i)
+            // Search for the flag
+            for (let j = 0; j < storyFlags.length; j++)
+            {
+                // If the flag exists and matches the required truthiness
+                console.log("j: " + j + " flag name: " + flagsItems[i].flagName + " check name " + storyFlags[j].getName())
+                console.log("flag " + flagsItems[i].flagName + ": " + flagsItems[i].flagTruthy + ", story flag " + storyFlags[j].getName() + ": " + storyFlags[j].isComplete)
+                if (flagsItems[i].flagName === storyFlags[j].getName() && flagsItems[i].flagTruthy === storyFlags[j].isComplete)
+                {
+                    // And if the item exists
+                    for (let k = 0; k < inventory.length; k++)
+                    {
+                        if (flagsItems[i].itemName === inventory[k].getName())
+                        {
+                            // Mark associated content to be loaded
+                            loadContent[i] = true;
+                        }
+                    }
+                }
+            }
+            // Checks for content for all versions
+            if (flagsItems[i].flagName === "allEnd")
+            {
+                hasAllEnd = true;
+                allEndIndex = flagsItems[i].contentIndex;
+            }
+            if (flagsItems[i].flagName === "allStart")
+            {
+                hasAllStart = true;
+                allStartIndex = flagsItems[i].contentIndex;
+            }
+        }
+
+        // Checks for universal start content
+        if (hasAllStart)
+        {
+            console.log("Has all start")
+            for (let i = 0; i < this.content[allStartIndex].length; i++)
+            {
+                transfer.push(this.content[allStartIndex][i]);
+            }
+        }
+        // Determines text content
+        if (loadContent.length > 0)
+        {
+            for (let i = 0; i < loadContent.length; i++)
+            {
+                console.log("Is flag true? " + loadContent[i])
+                if (loadContent[i])    
+                {
+                    console.log("content changed")
+                    for (let j = 0; j < this.content[flagsItems[i].contentIndex].length; j++)
+                    {
+                        transfer.push(this.content[flagsItems[i].contentIndex][j]);
+                    }
+                }
+            }
+            
+        }
+        // Checks for universal end content
+        if (hasAllEnd)
+        {
+            console.log("Has all end")
+            console.log(allEndIndex)
             for (let i = 0; i < this.content[allEndIndex].length; i++)
             {
                 transfer.push(this.content[allEndIndex][i]);
