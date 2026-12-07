@@ -15,28 +15,21 @@
 
 <body>
 
-    <!-- USER INPUT - KRISTINA-->
-    <div id="welcome-overlay">
-        <h2>Welcome, Adventurer!</h2>
+<!-- USER INPUT - KRISTINA-->
+<div id="welcome-overlay">
+    <h2>Welcome, Adventurer!</h2>
 
-        <p>Enter the names of your characters to begin.</p>
+    <p>Enter your character's name to begin.</p>
 
-        <label for="character-name">Character Name:</label>
-        <input type="text" id="character-name" maxlength="20" autocomplete="off">
+    <label for="character-name">Character Name:</label>
+    <input type="text" id="character-name" maxlength="20" autocomplete="off" value="Rabbit">
 
-        <label for="princess-name">Princess Name:</label>
-        <input type="text" id="princess-name" maxlength="20" autocomplete="off">
+    <p id="name-error" role="alert"></p>
 
-        <label for="wizard-name">Wizard Name:</label>
-        <input type="text" id="wizard-name" maxlength="20" autocomplete="off">
+    <button id="begin-adventure" type="button">Begin Adventure</button>
+</div>
+<!-- END USER INPUT-->
 
-        <p id="name-error" role="alert"></p>
-
-        <button id="begin-adventure" type="button">Begin Adventure</button>
-    </div>
-    <!-- END USER INPUT-->
-
-    </div>
 
     <!-- Game Title -->
     <header>
