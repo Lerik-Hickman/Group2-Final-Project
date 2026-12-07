@@ -54,7 +54,7 @@ const DATA =
                 '{\n' +
                     '"addItem":\n' +
                     '{\n' +
-                        '"name": "skeleton_key",\n' +
+                        '"name": "Skeleton Key",\n' +
                         '"imagePath": "images/items/skeleton_key.png"\n' +
                     '}\n' +
                 '},\n' +
@@ -112,7 +112,7 @@ const DATA =
                 '{\n' +
                     '"addItem":\n' +
                         '{\n' +
-                            '"name": "flight_potion",\n' +
+                            '"name": "Flight Potion",\n' +
                             '"imagePath": "images/items/flight_potion.png"\n' +
                         '}\n' +
                 '},\n' +
@@ -132,7 +132,7 @@ const DATA =
                 '{\n' +
                     '"addItem":\n' +
                         '{\n' +
-                            '"name": "might_potion",\n' +
+                            '"name": "Might Potion",\n' +
                             '"imagePath": "images/items/might_potion.png"\n' +
                         '}\n' +
                 '},\n' +
@@ -167,7 +167,7 @@ const DATA =
                     '"determineNode":\n' +
                         '[\n' +
                             '{\n' +
-                                '"itemName": "might_potion",\n' +
+                                '"itemName": "Might Potion",\n' +
                                 '"pointerIndex": 0\n' +
                             '},\n' +
                             '{\n' +
@@ -178,7 +178,7 @@ const DATA =
                     '"addItemFlag":\n' +
                         '{\n' +
                             '"flagName": "survivedSkeletons",\n' +
-                            '"items": ["boblin", "might_potion"]\n' +
+                            '"items": ["boblin", "Might Potion"]\n' +
                         '}\n' +
                 '},\n' +
             '"imagePath": "images/scenes/Scene 9 Traverse the Stairs and Fight Undead.png",\n' +
@@ -202,13 +202,13 @@ const DATA =
                     '"determineNode":\n' +
                         '[\n' +
                             '{\n' +
-                                '"itemName": "flight_potion",\n' +
+                                '"itemName": "Flight Potion",\n' +
                                 '"pointerIndex": 0\n' +
                             '}\n' +
                         '],\n' +
                     '"determineContentByItem":\n' +
                         '{\n' +
-                            '"itemName": "flight_potion",\n' +
+                            '"itemName": "Flight Potion",\n' +
                             '"contentIndex": 1\n' +
                         '},\n' +
                     '"qte":\n' +
@@ -259,7 +259,7 @@ const DATA =
                     '"determineContentByItem":\n' +
                         '[\n' +
                             '{\n' +
-                                '"itemName": "might_potion",\n' +
+                                '"itemName": "Might Potion",\n' +
                                 '"contentIndex": 1\n' +
                             '},\n' +
                             '{\n' +
@@ -298,7 +298,7 @@ const DATA =
                     '"determineNode":\n' +
                         '[\n' +
                             '{\n' +
-                                '"itemName": "might_potion",\n' +
+                                '"itemName": "Might Potion",\n' +
                                 '"pointerIndex": 1\n' +
                             '},\n' +
                             '{\n' +
@@ -309,7 +309,7 @@ const DATA =
                     '"determineContentByItem":\n' +
                         '[\n' +
                             '{\n' +
-                                '"itemName": "might_potion",\n' +
+                                '"itemName": "Might Potion",\n' +
                                 '"contentIndex": 1\n' +
                             '},\n' +
                             '{\n' +
@@ -324,7 +324,7 @@ const DATA =
                     '"addItemFlag":\n' +
                         '{\n' +
                             '"flagName": "survivedSorcerer",\n' +
-                            '"items": ["might_potion", "boblin"]\n' +
+                            '"items": ["Might Potion", "boblin"]\n' +
                         '}\n' +
                 '},\n' +
             '"imagePath": "images/scenes/Scene 13 Fight the Necromancer.png",\n' +
@@ -377,7 +377,7 @@ const DATA =
                     '"determineNode":\n' +
                         '[\n' +
                             '{\n' +
-                                '"itemName": "skeleton_key",\n' +
+                                '"itemName": "Skeleton Key",\n' +
                                 '"pointerIndex": 0\n' +
                             '}\n' +
                         ']\n' +
@@ -433,7 +433,7 @@ const DATA =
     '"items":\n' +
     '[\n' + 
         '{\n' +
-            '"itemName": "skeleton_key",\n' +
+            '"itemName": "Skeleton Key",\n' +
             '"imagePath": "images/items/skeleton_key"\n' +
         '},\n' +
         '{\n' +
@@ -441,11 +441,11 @@ const DATA =
             '"imagePath": "images/items/boblin"\n' +
         '},\n' +
         '{\n' +
-            '"itemName": "might_potion",\n' +
+            '"itemName": "Might Potion",\n' +
             '"imagePath": "images/items/might_potion"\n' +
         '},\n' +
         '{\n' +
-            '"itemName": "flight_potion",\n' +
+            '"itemName": "Flight Potion",\n' +
             '"imagePath": "images/items/flight_potion"\n' +
         '}\n' +
     '],\n' +
@@ -508,11 +508,19 @@ let princessName = "";
 //     to run before the user interacts with the site gets put here
 function main()
 {
+    /*
+    Comented out various lines related to loading mid-game.
+    These lines logic mostly work still, but cookies are not large enough 
+        for storing flags.
+    Without flags, these features completely break, thus have been removed.
+    They are saved for later reference/refinement.
+    */
+
     // Get cookie
     let saveCookie = document.cookie.split("; ");
-    let cookieCurrentNode = "";
+    //let cookieCurrentNode = "";
     let cookieAchievements = [];
-    let cookieItems = [];
+    //let cookieItems = [];
     for (let i = 0; i < saveCookie.length; i++)
     {
         console.log(saveCookie[i])
@@ -522,7 +530,7 @@ function main()
         //     console.log(saveCookie[i].split("=")[1])
         //     cookieCurrentNode = saveCookie[i].split("=")[1];
         // }
-         if (saveCookie[i].startsWith("completedAchievements")) // else if
+        if (saveCookie[i].startsWith("completedAchievements")) // else if
         {
             try
             {
@@ -541,30 +549,30 @@ function main()
                 console.log("No achievement cookies");
             }
         }
-        else if (saveCookie[i].startsWith("items"))
-        {
-            try
-            {
-                let itemCookie = saveCookie[i].split("=");
-                itemCookie = itemCookie[1].split(",");
-                for (let j = 0; j < itemCookie.length; j++)
-                {
-                    cookieItems.push(itemCookie[j]);
-                }
-            }
-            catch
-            {
-                console.log("No item cookies");
-            }
-        }
+        // else if (saveCookie[i].startsWith("items"))
+        // {
+        //     try
+        //     {
+        //         let itemCookie = saveCookie[i].split("=");
+        //         itemCookie = itemCookie[1].split(",");
+        //         for (let j = 0; j < itemCookie.length; j++)
+        //         {
+        //             cookieItems.push(itemCookie[j]);
+        //         }
+        //     }
+        //     catch
+        //     {
+        //         console.log("No item cookies");
+        //     }
+        // }
     }
 
     console.log(cookieAchievements)
-    if (cookieCurrentNode)
-    {
-       currentNode = getNode(cookieCurrentNode);
-    }
-    else
+    // if (cookieCurrentNode)
+    // {
+    //    currentNode = getNode(cookieCurrentNode);
+    // }
+    // else
     {
         // Sets current node to first node
         currentNode = getNode("N1");
@@ -583,10 +591,10 @@ function main()
     }
     
     // Creates Items
-    getItems(cookieItems);
+    getItems();
 
     // Creates Achievements
-    getAchievements(cookieAchievements);
+    getAchievements();
 }
 
 
@@ -628,8 +636,16 @@ function getNode(targetNode)
     return;   
 }
 
-function getItems(saveCookie)
+function getItems()
 {
+    /*
+    Comented out various lines related to loading mid-game.
+    These lines logic mostly work still, but cookies are not large enough 
+        for storing flags.
+    Without flags, these features completely break, thus have been removed.
+    They are saved for later reference/refinement.
+    */
+
     // If items aren't created, create them
     if (createdItems.length === 0)
     {
@@ -644,21 +660,28 @@ function getItems(saveCookie)
     }
 
     // Set items according to cookie
-    for (let i = 0; i < saveCookie.length; i++)
-    {
-        for (let j = 0; j < createdItems.length; j++)
-        {
-            if (createdItems[j].getName() === saveCookie[i])
-            {
-                createdItems[j].addToInventory();
-            }
-        }
-    }
+    // for (let i = 0; i < saveCookie.length; i++)
+    // {
+    //     for (let j = 0; j < createdItems.length; j++)
+    //     {
+    //         if (createdItems[j].getName() === saveCookie[i])
+    //         {
+    //             createdItems[j].addToInventory();
+    //         }
+    //     }
+    // }
 }
 
-function getAchievements(saveCookie)
+function getAchievements()
 {
-    console.log(saveCookie)
+    /*
+    Comented out various lines related to loading mid-game.
+    These lines logic mostly work still, but cookies are not large enough 
+        for storing flags.
+    Without flags, these features completely break, thus have been removed.
+    They are saved for later reference/refinement.
+    */
+
     // If achievements aren't created, create them
     if (createdAchievements.length === 0)
     {
@@ -674,17 +697,17 @@ function getAchievements(saveCookie)
     }
 
     // Set achievements according to cookie
-    for (let i = 0; i < saveCookie.length; i++)
-    {
-        for (let j = 0; j < createdAchievements.length; j++)
-        {
-            console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
-            if (createdAchievements[j].getName() === saveCookie[i])
-            {
-                createdAchievements[j].complete();
-            }
-        }
-    }
+    // for (let i = 0; i < saveCookie.length; i++)
+    // {
+    //     for (let j = 0; j < createdAchievements.length; j++)
+    //     {
+    //         console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
+    //         if (createdAchievements[j].getName() === saveCookie[i])
+    //         {
+    //             createdAchievements[j].complete();
+    //         }
+    //     }
+    // }
 }
 
 
@@ -693,6 +716,15 @@ window.addEventListener("pagehide", () => {saveGame()});
 
 function saveGame()
 {
+    /*
+    Comented out various lines related to loading mid-game.
+    These lines logic mostly work still, but cookies are not large enough 
+        for storing flags.
+    Without flags, these features completely break, thus have been removed.
+    They are saved for later reference/refinement.
+    */
+
+
     // Clear old cookie
     document.cookie = "currentNode=; completedAchievements=; items=; expires=Thu, 01 Jan 1970 00:00:00";
     let i
@@ -711,21 +743,21 @@ function saveGame()
     console.log("Achievement String: " + achievements) 
 
     // Get list of current items
-    let items = "";
-    for (i = 0; i < inventory.length - 1; i++) // length - 1 because commas
-    {
-        item = items + inventory[i].getName() + ",";
-    }
-    // Get final name without comma
-    if (inventory.length > 0)
-    {
-        items = items + inventory[i].getName(); 
-    }
-    console.log("Items String: " + achievements) 
+    // let items = "";
+    // for (i = 0; i < inventory.length - 1; i++) // length - 1 because commas
+    // {
+    //     item = items + inventory[i].getName() + ",";
+    // }
+    // // Get final name without comma
+    // if (inventory.length > 0)
+    // {
+    //     items = items + inventory[i].getName(); 
+    // }
+    // console.log("Items String: " + achievements) 
 
     // Save cookie
-    document.cookie = "currentNode=" + currentNode.getNumber() + "; max-age=604800";
-    document.cookie = "items=" + items + "; max-age=604800";
+    // document.cookie = "currentNode=" + currentNode.getNumber() + "; max-age=604800";
+    // document.cookie = "items=" + items + "; max-age=604800";
     document.cookie = "completedAchievements=" + achievements + "; max-age=604800"; // Saves for one week
     console.log(document.cookie);
 }
@@ -879,14 +911,18 @@ class StoryNode
         // Resets story if story is completed
         if (isCompleted)
         {
-                console.log(this.achievement)
             for (let i = 0; i < createdAchievements.length; i++)
             {
-                    console.log(createdAchievements[i].getName())
                 if (this.achievement === createdAchievements[i].getName())
                 {
                     createdAchievements[i].complete();
                 }
+            }
+            
+            // Add achievement message to history
+            if (this.achievement)
+            {
+                add_history_entry("Achievement unlocked: " + this.achievement);
             }
             reset();
             return;
@@ -908,7 +944,8 @@ class StoryNode
         console.log(this.content[this.storyIndex])
         STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replace("charName", characterName);
 
-        
+        // Add story to log
+        add_history_entry(this.content[this.storyIndex]);
        
         if (this.storyIndex === this.content.length - 1)
         {
@@ -937,6 +974,13 @@ class StoryNode
             {
                 this.singleNodeDisplay();
             }
+
+            // Add item and achievements to log
+            if (this.special.addItem)
+            {
+                add_history_entry("Collected: " + this.special.addItem.name)
+            }
+            
         }
 
         // Increment storyIndex to track progress
@@ -1537,6 +1581,7 @@ function showGameAlert(message) {
     
     // Changed to keep only most recent alert - Lerik
     resetAlert();
+
     // Back to Ashika's work - Lerik
     const alert = document.createElement("p");
     alert.className = "game-alert";
