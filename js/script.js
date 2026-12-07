@@ -17,12 +17,12 @@ const DATA = '{\n' +
     '["N6", "The Potion of Flight", [\"\\"To honor the lofty that considers my plight, would be an injustice of terrible might. But be certain, oh gracious master, that I wish to take flight.\\" With a flick of his wrist and a wave of the hand, the potion took flight to where charName did stand. With the aid of great magic, for a princess so fair. He took off with great haste, to that dread fiend\'s lair.\"], [\"N8\", \"\"], {\"addItem\": [\"flight_potion\", \"images\\\\items\\\\flight_potion.png\"]}, "images\\\\scenes\\\\Scene 6 Get Flying Potion.png", "scene-6", ""],\n' +
     '["N7", "The Potion of Might", [\"\\"I thank thee for thy kindness, and thank thee for might. I must choose the one with colors that change in my sight.\\" The old man grinned, then bent with a bow. \\"A noble choice, young lad. Go, save that princess. Be glad.\\" charName knew not how the wizard knew of the princess, nor how he could think of being glad, but he accepted the potion, and left to the path.\"], [\"N8\", \"\"], {\"addItem\": [\"might_potion\", \"images\\\\items\\\\might_potion.png\"]}, "images\\\\scenes\\\\Scene 7 Get Might Potion.png", "scene-7", ""],\n' +
     '["N8", "To the Tower", [\"At the foot of a hill, with mauve clouds in the sky, stood tall a stone castle, three castles in height. Across a great bridge, with braziers alight, echo wails of the dead, and snarls of spite. Behind those great walls of a stalwart stone make, hid a maiden with blonde hair, and the eyes of a lake.\", \"A man of mid wit, and does not death wish, would never enter such a bastian of terrible befit. But for a lass so pure, a brave man must reach that top door. The only query remaining, is the path to which his future is containing\"], [\"N9\", \"N10\"], "", "images\\\\scenes\\\\Scene 8 Arrive at the Tower.png", "scene-8", ""],\n' +
-    '["N9", "Fight Through the Garrison", [\"With a crash like a storm and a flash of a blade, charName did cut through the wretched fray. Though on the stairs of a tower so high, charName faced an ambush of foes so dire.\", \"With corpses now live surounding on all sides, he had but a moment to find a way out alive.\"], [\"N12\", \"N14\"], {\"determineNode\": [[\"might_potion\", 0], [\"boblin\", 0]]}, "images\\\\scenes\\\\Scene 9 Traverse the Stairs and Fight Undead.png", "scene-9", ""],\n' +
-    '["N10", "Climb Up the Bulwarks", [\"Approaching the crumbling structure of defense, it is clear that what is best is to avoid the suspense. A battle would aid not, nor a sword to the throat, thus it is ideal to ascend that which layes beyond the moat.\"], [\"N12\", \"N11\"], {\"determineNode\": [\"flight_potion\", 0]}, "images\\\\scenes\\\\Scene 10 Climb the Outside of the Tower.png", "scene-10", ""],\n' +
+    '["N9", "Fight Through the Garrison", [\"With a crash like a storm and a flash of a blade, charName did cut through the wretched fray. Though on the stairs of a tower so high, charName faced an ambush of foes so dire.\", \"With corpses now live surounding on all sides, he had but a moment to find a way out alive.\"], [\"N12\", \"N14\"], {\"determineNode\": [[\"might_potion\", 0], [\"boblin\", 0]], \"addItemFlag\": [\"survivedSkeletons\", [\"boblin\", \"might_potion\"]]}, "images\\\\scenes\\\\Scene 9 Traverse the Stairs and Fight Undead.png", "scene-9", ""],\n' +
+    '["N10", "Climb Up the Bulwarks", [[\"Up from the pebbles, and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way, oh what a terrible sight. But with great luck his life was spared, when a firm rock, his key ensared. He grabed onto the rock and the key \'fore he fell. And up to that tower he went just as well.\"], [\"Approaching the crumbling structure of defense, it is clear that what is best is to avoid the suspense. A battle would aid not, nor a sword to the throat, thus it is ideal to ascend that which lays beyond the moat.\"]], [\"N12\", \"N11\"], {\"determineNode\": [\"flight_potion\", 0], \"determineContentByItem\": [[\"flight_potion\", 1]]}, "images\\\\scenes\\\\Scene 10 Climb the Outside of the Tower.png", "scene-10", ""],\n' +
     '["N11", "Fall Into Doom", [\"Up from the pebbles, and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way, oh what a terrible sight. In no more than a second he was flat on the ground, wtih head no thicker than the band of a crown. His journey did end, in no grand display.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 11 Fall Off the Tower.png", "scene-11", "Die Falling"],\n' +
-    '["N12", "Reach the Tower Top", [\"After that challenge, which charName faced with much courage, he met face-to-face with the escence of scourge. His face was twisted like a wisened old oak, and his voice sound of grinding whenever he spoke. \\"Thee are too late, thee bratty young fool. For I need but thy soul to infuse in my tool.\\"\", \"\\"thee thought her life sacred, her essence so pure. But it can\'t hold a spell with a sterngth so poor. So give me thy life, thy wretched young lad, for here in my presence thy\'ll surely be had.\\" Behind the wretched old man, feet bound in chains and fetered of hands, was the maiden so fair, of whom must be saved, and chest bound in leather, with loot to be claimed.\"], [\"N13\", \"N15\"], "", "images\\\\scenes\\\\Scene 12 Arrive at the Top of the Tower.png", "scene-12", ""],\n' +
-    '["N13", "Fight the Sorcerer", [\"By the force of will so grand, charName took on the foe with sword in hand. \\"Oh, wretched fool, thee can\'t kill me,\\" said the vile, wretched man. With a flash of purple and a blinding light, thus off kicked that final fight.\", \"With strength unmatched and courage strong, charName did charge at the dreadful one. Magic was flung at charName with malice, but he deflected the blow without even wavering his balance. In not much time was the wizard dispatched, in a single blow his head was detached.\"], [\"N14\", \"N16\"], {\"determineNode\": [[\"might_potion\", 1], [\"boblin\", 1]]}, "images\\\\scenes\\\\Scene 13 Fight the Necromancer.png", "scene-13", ""],\n' +
-    '["N14", "Face Death", [\"With a valiant effort, and a bloody display, charName did fight for ten men that day. But spear through the heart and a sword to the head, brought low that young man who lay pitifly dead. What happened to the maiden, not a soul did know. But land did rot, till the people were ate by crows.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 14 Die Fighting.png", "scene-14", "Die Fighting"],\n' +
+    '["N12", "Reach the Tower Top", [[\"After that challenge, which charName faced with much courage, he met face-to-face with the escence of scourge. His face was twisted like a wisened old oak, and his voice sound of grinding whenever he spoke. \\"Thee are too late, thee bratty young fool. For I need but thy soul to infuse in my tool.\\"\", \"\\"thee thought her life sacred, her essence so pure. But it can\'t hold a spell with a sterngth so poor. So give me thy life, thy wretched young lad, for here in my presence thy\'ll surely be had.\\" Behind the wretched old man, feet bound in chains and fetered of hands, was the maiden so fair, of whom must be saved, and chest bound in leather, with loot to be claimed.\"], [\"In his moment of need, he acted as lightning, and swung his blade with a power so frightening. If another soul had seen the sight, they narily could describe the feats of might.\", \"He crushed through the skulls of his undead foes, and cleft in twain their animated bones. The stairs did fracture and his overswing, and the walls were left with marks so harrowing.\"], [\"As the bones of his foes did rattle, he called for his ally for aid in battle. The two rugged heroes, one sickly, one fair, fought side by side in this deathly affair. As though a great flood, made all up of bone, did crash down upon that great ugly stone, the bodies once lifeless that gained life again, where returned to their order as though they were slain.\"]], [\"N13\", \"N15\"], {"determineContentByItem": [["might_potion", 1], ["boblin", 2], ["allEnd", 0]]}, "images\\\\scenes\\\\Scene 12 Arrive at the Top of the Tower.png", "scene-12", ""],\n' +
+    '["N13", "Fight the Sorcerer", [[\"By the force of will so grand, charName took on the foe with sword in hand. \\"Oh, wretched fool, thee can\'t kill me,\\" said the vile, wretched man. With a flash of purple and a blinding light, thus off kicked that final fight.\"], [\"With strength unmatched and courage strong, charName did charge at the dreadful one. Magic was flung at charName with malice, but he deflected the blow without even wavering his balance. In not much time was the wizard dispatched, in a single blow his head was detached.\"], [\"With a shout of grain pain and the stench of burnt hair, charName\'s new ally was no longer there. In but a second, had the ally been slain, and in but a second the wizard was same. charName lept from his spot, and plunging his sword, carved into the heart and that ancient dark lord.\", \"Down with an anguished cry, and the fading of eyes, no mournful soul, at his death did cry.\"]], [\"N14\", \"N16\"], {\"determineNode\": [[\"might_potion\", 1], [\"boblin\", 1]], \"determineContentByItem\": [[\"might_potion\", 1], [\"boblin\", 2], [\"allStart\", 0]]}, "images\\\\scenes\\\\Scene 13 Fight the Necromancer.png", "scene-13", ""],\n' +
+    '["N14", "Face Death", [[\"With a valiant effort, and a bloody display, charName did fight for ten men that day. But spear through the heart and a sword to the head, brought low that young man who lay pitifly dead. What happened to the maiden, not a soul did know. But land did rot, till the people were ate by crows.\"], [\"With a quick dash, the blast he nearly escaped, but he had not a leg, and he knew surely his fate. His rush for revenge and his haste for the flight, was the last mistake he made before losing his life.\"]], [\"\", \"\"], {\"determineContentByFlag\": [[\"survivedSkeletons\", false, 0], [\"survivedSorcerer\", false, 1]]}, "images\\\\scenes\\\\Scene 14 Die Fighting.png", "scene-14", "Die Fighting"],\n' +
     '["N15", "Succumb to Greed", [\"I came not for violence, so spare me the fight. I came only for treasure and riches delight. What you have in that chest would satisfy me. Then I would tell others, you had already been beat. I keep my gold, and you keep your life. Before the forces of the king amount a great fight\\"\", \"The brutal old mage, without guile or grit, steped to the side and threw not a fit. \\"Take, young knight, and be on your way. For a fight is the last thing I want on this day.\\"\"], [\"N17\", \"N18\"], {\"determineNode\": [[\"skeleton_key\", 0]]}, "images\\\\scenes\\\\Scene 15 Forget the Princess, Get the Treasure.png", "scene-15", "The Treasure of Ages"],\n' +
     '["N16", "Return with the Maiden", [\"Removing her feters and tending her wounds, charName did save that darling who swooned, \\"Oh great knight! Oh noble a Sir! Oh great power I surely observed. To what end and thee have tested thy fate? Surely it was for more than merely my sake.\\"\", \"\\"Oh precious maiden, if truth I do tell. I rescued thy life cause I fell under thy spell. For many a year I have seen thy beauty. Oh the anguish at thy taking is what this man did to me.\\"\", \"\\"You saved not my life, but if honor be kept. I will ensure that your house will be swept. And you stomach be full, if I do have my say. Only say the word, and I would wed you today\\"\", \"So off the two lovers did ride on that steed. Off to the home that held them indeed. From their life to their death never did their gaze wander, and after many childer their love did grow fonder.\", \"So fret not the fate and hasty young knight, for in battle he was tested, and rewarded that night.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 16 Rescue the Princess.png", "scene-16", "Save the Princess"],\n' +
     '["N17", "The Treasure of Ages", [\"charName took the great chest and took his skeleton key, and saw mountains of jewels accented by gold. It was not a day of heroic might, it was a day of greed and a cowardly night.\", \"He went home rich, and with mournful gaze, the princess was kept chained for all of her days.\"], [\"\", \"\"], "", "images\\\\scenes\\\\Scene 17 Treasure.png", "scene-17", "Treasure of the Ages"],\n' +
@@ -42,7 +42,7 @@ const DATA = '{\n' +
     '["No Maidens, no Treasure", "images\\\\achievements\\\\no_maidens_no_treasure"]\n' +
     ']\n' +
 '}';
-// DEV NOTE: N10, N12, N13, N14 have variant text
+
 // N10 has a QTE
 
 // Global constants
@@ -65,6 +65,7 @@ let createdNodes = [];
 let createdItems = [];
 let createdAchievements = [];
 let isCompleted = false;
+let storyFlags = [];
 
 
 // User Input Module - Kristina
@@ -86,12 +87,12 @@ function main()
     {
         console.log(saveCookie[i])
         console.log(saveCookie[i].startsWith("completedAchievements"));
-        if (saveCookie[i].startsWith("currentNode"))
-        {
-            console.log(saveCookie[i].split("=")[1])
-            cookieCurrentNode = saveCookie[i].split("=")[1];
-        }
-        else if (saveCookie[i].startsWith("completedAchievements"))
+        // if (saveCookie[i].startsWith("currentNode"))
+        // {
+        //     console.log(saveCookie[i].split("=")[1])
+        //     cookieCurrentNode = saveCookie[i].split("=")[1];
+        // }
+        if (saveCookie[i].startsWith("completedAchievements")) // re-add else-if
         {
             try
             {
@@ -272,7 +273,10 @@ function saveGame()
         achievements = achievements + completedAchievements[i].getName() + ",";
     }
     // Get final name without comma
-    achievements = achievements + completedAchievements[i].getName(); 
+    if (completedAchievements.length > 0)
+    {
+        achievements = achievements + completedAchievements[i].getName(); 
+    }
     console.log("Achievement String: " + achievements) 
 
     // Get list of current items
@@ -282,7 +286,10 @@ function saveGame()
         item = items + inventory[i].getName() + ",";
     }
     // Get final name without comma
-    items = items + inventory[i].getName(); 
+    if (inventory.length > 0)
+    {
+        items = items + inventory[i].getName(); 
+    }
     console.log("Items String: " + achievements) 
 
     // Save cookie
@@ -394,34 +401,28 @@ class StoryNode
         CHOICE_TWO.style.visibility = "hidden";
         CHOICE_ONE.style.display = "block";
         CHOICE_TWO.style.display = "block";
-        
-        // Sets button images
-        /* try
-        {
-            CHOICE_ONE.style.backgroundImage = `url("${this.pointers[0].getImage()}")`;
-        }
-        catch
-        {
-            CHOICE_ONE.style.backgroundImage = "";
-        }
-        try
-        {
-            CHOICE_TWO.style.backgroundImage = `url("${this.pointers[0].getImage()}")`;
-        }
-        catch
-        {
-            CHOICE_TWO.style.backgroundImage = "";
-        } */ // Images aren't showing up, just throws errors. FIX
 
-        // checks for special events
+        // checks for special events. Each node can have multiple
         console.log(this.special)
         if (this.special.determineNode)
         {
             this.determineNodeByItem(this.special.determineNode);
         }
-        else if (this.special.addItem)
+        if (this.special.addItem)
         {
             this.addItem(this.special.addItem);
+        }
+        if (this.special.addItemFlag)
+        {
+            this.addItemFlag(this.special.addItemFlag);
+        }
+        if (this.special.determineContentByItem)
+        {
+            this.determineContentByItem(this.special.determineContentByItem);
+        }
+        else if (this.special.determineContentByFlag)
+        {
+            this.determineContentByFlag(this.special.determineContentByFlag);
         }
 
         // Adds self to currentNode
@@ -471,6 +472,7 @@ class StoryNode
         }
 
         // Set innerHTML to next block of story content
+        console.log(this.content[this.storyIndex])
         STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replace("charName", characterName);
 
         
@@ -559,7 +561,7 @@ class StoryNode
 
 
     // Sets pointers based on if items are had, and only one should display
-    determineNodeByItem(items) // Items dict is a dictionary of key value pairs
+    determineNodeByItem(items)
     {
         console.log(items)
         let hasItem = false;
@@ -588,6 +590,160 @@ class StoryNode
         }
     }
 
+    // Checks which content should be cycled through using items
+    determineContentByItem(items)
+    {
+        // Checks if the player has the item
+        console.log("items: " + items)
+        let hasItem = false;
+        let hasAllEnd = false;
+        let hasAllStart = false;
+        let itemIndex = 0;
+        let allEndIndex = 0;
+        let allStartIndex = 0;
+        let transfer = [];
+        for (let i = 0; i < items.length; i++)
+        {
+            // Checks for item
+            if (!hasItem && this.checkItem(items[i][0]))
+            {
+                hasItem = true;
+                itemIndex = i;
+            }
+            // Checks for content for all versions
+            if (items[i][0] === "allEnd")
+            {
+                hasAllEnd = true;
+                allEndIndex = items[i][1];
+            }
+            if (items[i][0] === "allStart")
+            {
+                hasAllStart = true;
+                allStartIndex = items[i][1];
+            }
+        }
+        console.log(hasItem)
+        console.log(transfer)
+        // Checks for universal start content
+        if (hasAllStart)
+        {
+            for (let i = 0; i < this.content[allStartIndex].length; i++)
+            {
+                transfer.push(this.content[allStartIndex][i]);
+            }
+        }
+        // Determines text content
+        if (hasItem)
+        {
+            console.log("content changed")
+            for (let i = 0; i < this.content[itemIndex].length; i++)
+            {
+                for (let j = 0; j < this.content[itemIndex][i].length; j++)
+                {
+                    transfer.push(this.content[itemIndex][i][j]);
+                }
+            }
+        }
+        // Checks for universal end content
+        if (hasAllEnd)
+        {
+            for (let i = 0; i < this.content[allEndIndex].length; i++)
+            {
+                for (let j = 0; j < this.content[allEndIndex][i].length; j++)
+                {
+                    transfer.push(this.content[allEndIndex][i][j]);
+                }
+            }
+        }
+        if (transfer.length > 0)
+        {
+            this.content = transfer;
+            console.log(this.content)
+        }
+    }
+
+
+    // Checks which content should be cycled through using flags
+    determineContentByFlag(flags)
+    {
+        // Checks if the player has the item
+        console.log("flags: " + flags)
+        let processedFlags = [];
+        let hasAllStart = false;
+        let hasAllEnd = false;
+        let allEndIndex = 0;
+        let allStartIndex = 0;
+        let transfer = [];
+        // Process flags
+        for (let i = 0; i < flags.length; i++)
+        {
+            console.log("i: " + i)
+            // Search for the flag
+            for (let j = 0; j < storyFlags.length; j++)
+            {
+                console.log("j: " + j + " flag name: " + flags[i][0] + " check name " + storyFlags[j].getName())
+                if (flags[i][0] === storyFlags[j].getName())
+                {
+                    processedFlags.push([flags[i][0], (flags[i][1] === storyFlags[j].getIsComplete()), flags[i][2]]);
+                }
+            }
+            // Checks for content for all versions
+            if (flags[i][0] === "allEnd")
+            {
+                hasAllEnd = true;
+                allEndIndex = i;
+            }
+            if (flags[i][0] === "allStart")
+            {
+                hasAllStart = true;
+                allStartIndex = i;
+            }
+        }
+
+        // Checks for universal start content
+        if (hasAllStart)
+        {
+            for (let i = 0; i < this.content[allStartIndex].length; i++)
+            {
+                transfer.push(this.content[allStartIndex][i]);
+            }
+        }
+        console.log(processedFlags.length)
+        // Determines text content
+        if (processedFlags.length > 0)
+        {
+            console.log("content changed")
+            for (let i = 0; i < processedFlags.length; i += 2)
+            {
+                let flagIndex = processedFlags[i][2]
+                console.log("Is flag true? " + processedFlags[i][1])
+                if (processedFlags[i][1])    
+                {
+                    for (let contentIndex = 0; contentIndex < this.content[flagIndex].length; contentIndex++)
+                    {
+                        transfer.push(this.content[flagIndex][contentIndex]);
+                    }
+                }
+            }
+            
+        }
+        // Checks for universal end content
+        if (hasAllEnd)
+        {
+            for (let i = 0; i < this.content[allEndIndex].length; i++)
+            {
+                transfer.push(this.content[allEndIndex][i]);
+            }
+        }
+        
+        console.log("tranfer: " + transfer)
+        if (transfer.length > 0)
+        {
+            this.content = transfer;
+            console.log(this.content)
+        }
+    }
+
 
     // Checks if item is in inventory
     checkItem(item)
@@ -605,12 +761,40 @@ class StoryNode
         return hasItem;
     }
 
+
+    // Adds an item to the inventory
     addItem(item)
     {
         console.log(item[0])
         console.log(item[1])
         let newitem = new Item(item[0], item[1]);
         newitem.addToInventory();
+    }
+
+
+    // Adds a flag to the storyFlag array and checks for an associated item
+    addItemFlag(flagInfo) // flagInfo is an array
+    {
+        let hasItem = false;
+        for (let item = 0; item < flagInfo[1].length; item++)
+        {
+            if (this.checkItem(flagInfo[1][item]));
+            {
+                hasItem = true;
+                break;
+            }
+        }
+        storyFlags.push(new StoryFlag(flagInfo[0]));
+        if (hasItem)
+        {
+            for (let i = 0; i < storyFlags.length; i++)
+            {
+                if (storyFlags[i].getName() === flagInfo[1])
+                {
+                    storyFlags[i].complete();
+                }
+            }
+        }
     }
 }
 
@@ -625,6 +809,7 @@ function reset()
         inventory[i].removeFromInventory();
     }
     createdNodes = [];
+    storyFlags = [];
 
     // Reset completion tracker
     isCompleted = false;
@@ -657,6 +842,39 @@ if (CHOICE_TWO)
 if (CONTINUE_BUTTON)
 {
     CONTINUE_BUTTON.addEventListener("click", () => currentNode.updateStory());
+}
+
+
+/*
+Methods:
+getName() Returns name of the achievement
+getIsComplete() Returns bool of if flag has been completed
+complete() Adds achievement to HMTL, sets isCompleted to true,
+    and add to completedAchievements
+*/
+class StoryFlag
+{
+    constructor(name)
+    {
+        this.name = name;
+        this.isComplete = false;
+    }
+
+    getName() {
+        return this.name;
+    }
+
+    getIsComplete()
+    {
+        return this.isComplete;
+    }
+
+    complete() {
+        if (this.isComplete) {
+            return;
+        }
+        this.isComplete = true;
+    }
 }
 
 
