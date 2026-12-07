@@ -92,7 +92,7 @@ const DATA =
                     '"Unlike the stories, which were all that charName could know, the old man had company, and his cheeks were aglow. Not with magic, nor of ailing from old, but from joy and wonder, underneath the eyes of a doe. He was waving his hands in the company of a girl, whose face shone of beauty, and which age did not know.",\n' +
                     '"After a time of glorious display, the two roared with laughter as if children at play. With a quest truly dire, and in need of haste, charName spoke loudly, letting not the silence go to waste. \\"Mighty wizard, and acolyte so pure, I am in need of a potion, but not one that cures.\\"",\n' +
                     '"\\"I must face by myself a battle, and trickery infused with ire. I know not what thy tinctures can grant me, but I pray thou hast what I desire.\\" The jolly old man turned stiff like a stone, then cried out in pain, like that of a crow. \\"I have some indeed, young lad, very brave. But I fear I cannot guarantee, thy life it will save.\\"",\n' +
-                    '"He dug in his robes, in his pockets well obscured, and returned with glass filled liquids of color absurd. The first swam with colors, some bold, many bland. The other seemed to be held by not even a hand. \\"These are all that I have where I stand. Now go, choose quickly. The battle is at hand.\\""\n' +
+                    '"He dug in his robes, in his pockets well obscured, and returned with glaliquid filled flasks of color absurd. The first swam with colors, some bold, many bland. The other seemed to be held by not even a hand. \\"These are all that I have where I stand. Now go, choose quickly. The battle is at hand.\\""\n' +
                 '],\n' +
             '"pointers": ["N6", "N7"],\n' +
             '"special": {},\n' +
@@ -191,8 +191,8 @@ const DATA =
             '"content":\n' +
             '[\n' +
                 '[\n' +
-                    '"Up from the pebbles and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way. Oh what a terrible sight! But with great luck, his life could be spared if onto a rock, he could grab, if aware",\n' +
-                    '"In a mid fit, he tried to gain stock, he threw out his and and grabed a: "\n' +
+                    '"Up from the pebbles and up from the dirt, charName did climb as though for sport. He rushed up the blocks and rushed to the heights, till his grip gave way. Oh what a terrible sight! But with great luck, his life could be spared if onto a rock, he could grab, if aware.",\n' +
+                    '"In a mid fit, he tried to gain stock, he threw out his and and grabbed a: "\n' +
                 '],\n' +
                 '[\n' +
                     '"Approaching the crumbling structure of defense, it is clear that what is best is to avoid the suspense. A battle would aid not, nor a sword to the throat, thus it is ideal to ascend that which lies beyond the moat."\n' +
@@ -246,7 +246,7 @@ const DATA =
                 '[\n' +
                     '[\n' +
                         '"After that challenge, which charName faced with much courage, he came face-to-face with the essence of scourge. His face was twisted like a wizened old oak, and his voice sound of grinding whenever he spoke. \\"Thou art too late, thou bratty young fool. For I need but thy soul to infuse into my tool.\\"",\n' +
-                        '"\\"Thou thought her life sacred, her essence so pure. But it can\'t hold a spell with a sterngth so poor. So give me thy life, thy wretched young lad, for here in my presence thou shalt surely be had.\\" Behind the wretched old man, feet bound in chains and fettered of hands, was the maiden so fair, of whom must be saved, and a chest bound in leather, with loot to be claimed."\n' +
+                        '"\\"Thou thought her life sacred, her essence so pure. But it can\'t hold a spell with a strength so poor. So give me thy life, thy wretched young lad, for here in my presence thou shalt surely be had.\\" Behind the wretched old man, feet bound in chains and fettered of hands, was the maiden so fair, of whom must be saved, and a chest bound in leather, with loot to be claimed."\n' +
                     '],\n' +
                     '[\n' +
                         '"In his moment of need, he acted as lightning, and swung his blade with a power so frightening. If another soul had seen the sight, they narily could describe the feats of might. He crushed through the skulls of his undead foes, and cleft in twain their animated bones. The stairs did fracture at his overswing, and the walls were left with marks so harrowing."\n' +
@@ -370,7 +370,7 @@ const DATA =
             '"name": "Succumb to Greed",\n' +
             '"content":\n' +
                 '[\n' +
-                    '"I came not for violence, so spare me the fight. I came only for treasure and riches delight. What you have in that chest would satisfy me. Then I would tell others, you had already been beat. I keep my gold, and you keep your life. Before the forces of the king amount a great fight\\"",\n' +
+                    '"\\"I came not for violence, so spare me the fight. I came only for treasure and riches delight. What you have in that chest would satisfy me. Then I would tell others, you had already been beat. I keep my gold, and you keep your life. Before the forces of the king amount a great fight.\\"",\n' +
                     '"The brutal old mage, without guile or grit, stepped to the side and threw not a fit. \\"Take, young knight, and be on your way. For a fight is the last thing I want on this day.\\""\n' +
                 '],\n' +
             '"pointers": ["N17", "N18"],\n' +
@@ -395,7 +395,7 @@ const DATA =
                 '[\n' +
                     '"Removing her fetters and tending her wounds, charName did save that darling who swooned, \\"Oh great knight! Oh noble a Sir! Oh great power I surely observed. To what end and thee have tested thy fate? Surely it was for more than merely my sake.\\"",\n' +
                     '"\\"Oh precious maiden, if truth I do tell. I rescued thy life cause I fell under thy spell. For many a year I have seen thy beauty. Oh the anguish at thy taking is what this man did to me.\\"",\n' +
-                    '"\\"You saved not my life, but if honor be kept. I will ensure that your house will be swept. And you stomach be full, if I do have my say. Only say the word, and I would wed you today\\"",\n' +
+                    '"\\"You saved not my life, but if honor be kept. I will ensure that your house will be swept. And your stomach be full, if I do have my say. Only say the word, and I would wed you today.\\"",\n' +
                     '"So off the two lovers did ride on that steed. Off to the home that held them indeed. From their life to their death never did their gaze wander, and after many children their love did grow fonder.",\n' +
                     '"So fret not the fate and hasty young knight, for in battle he was tested, and rewarded that night."\n' +
                 '],\n' +
@@ -410,7 +410,7 @@ const DATA =
             '"name": "The Treasure of Ages",\n' +
             '"content":\n' +
                 '[\n' +
-                    '"charName took the great chest and took his skeleton key, and saw mountains of jewels accented by gold. It was not a day of heroic might, it was a day of greed and a cowardly night. He went home rich, and with mournful gaze, the princess was kept chained for all of her days."\n' +
+                    '"charName used the key, and the great chest did open, and he saw mountains of jewels and coins of golden. It was not a day of heroic might, it was a day of greed and a cowardly night. He went home rich, and with mournful gaze, the princess was kept chained for all of her days."\n' +
                 '],\n' +
             '"pointers": ["", ""],\n' +
             '"special": {},\n' +
