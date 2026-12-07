@@ -458,7 +458,7 @@ class achievements
             return false;
         }
 
-        if (completed_acheivements.some(
+        if (completedAcheivements.some(
             existing => existing.name === this.name
         )) {
             return false;
@@ -488,7 +488,7 @@ class achievements
         entry.appendChild(label);
 
         list.appendChild(entry);
-        completed_acheivements.push(this);
+        completedAcheivements.push(this);
 
         this.element = entry;
         this.is_completed = true;
