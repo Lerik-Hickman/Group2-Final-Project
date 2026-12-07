@@ -876,10 +876,6 @@ class StoryNode
         {
             this.determineNodeByItem(this.special.determineNode);
         }
-        if (this.special.addItem)
-        {
-            this.addItem(this.special.addItem);
-        }
         if (this.special.addItemFlag)
         {
             this.addItemFlag(this.special.addItemFlag);
@@ -936,6 +932,7 @@ class StoryNode
         // Resets story if story is completed
         if (isCompleted)
         {
+            // Adds achievement to achievements and history
             for (let i = 0; i < createdAchievements.length; i++)
             {
                 if (this.achievement === createdAchievements[i].getName())
@@ -943,12 +940,11 @@ class StoryNode
                     createdAchievements[i].complete();
                 }
             }
-            
-            // Add achievement message to history
             if (this.achievement)
             {
                 add_history_entry("Achievement unlocked: " + this.achievement);
             }
+            
             reset();
             return;
         }
@@ -996,19 +992,18 @@ class StoryNode
             else if (!this.pointers[0] && !this.pointers[1])
             {
                 this.endNodeDisplay();
+                completeProgress();
             }
             else
             {
                 this.singleNodeDisplay();
             }
 
-            // Add item and achievements to log
+            // Add item to inventory and history
             if (this.special.addItem)
             {
+                this.addItem(this.special.addItem);
                 add_history_entry("Collected: " + this.special.addItem.name)
-            }
-            if (this.pointers[0] === undefined && this.pointers[1] === undefined) {
-                completeProgress();
             }
         }
 
