@@ -596,7 +596,7 @@ function main()
     getItems();
 
     // Creates Achievements
-    getAchievements();
+    getAchievements(cookieAchievements);
 }
 
 
@@ -674,7 +674,7 @@ function getItems()
     // }
 }
 
-function getAchievements()
+function getAchievements(saveCookie)
 {
     /*
     Comented out various lines related to loading mid-game.
@@ -699,17 +699,17 @@ function getAchievements()
     }
 
     // Set achievements according to cookie
-    // for (let i = 0; i < saveCookie.length; i++)
-    // {
-    //     for (let j = 0; j < createdAchievements.length; j++)
-    //     {
-    //         console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
-    //         if (createdAchievements[j].getName() === saveCookie[i])
-    //         {
-    //             createdAchievements[j].complete();
-    //         }
-    //     }
-    // }
+    for (let i = 0; i < saveCookie.length; i++)
+    {
+        for (let j = 0; j < createdAchievements.length; j++)
+        {
+            console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
+            if (createdAchievements[j].getName() === saveCookie[i])
+            {
+                createdAchievements[j].complete();
+            }
+        }
+    }
 }
 
 
