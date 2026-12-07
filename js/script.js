@@ -385,7 +385,7 @@ const DATA =
                 '},\n' +
             '"imagePath": "images/scenes/Scene 15 Forget the Princess, Get the Treasure.png",\n' +
             '"animation": "scene-15",\n' +
-            '"achievement": "The Treasure of Ages"\n' +
+            '"achievement": ""\n' +
         '},\n' +
         '{\n' +
             '"number": "N16",\n' +
@@ -537,7 +537,7 @@ function main()
             {
                 let achievementCookie = saveCookie[i].split("=");
                 console.log(achievementCookie)
-                achievementCookie = achievementCookie[1].split(",");
+                achievementCookie = achievementCookie[1].split("/,");
                 console.log(achievementCookie)
                 for (let j = 0; j < achievementCookie.length; j++)
                 {
@@ -735,7 +735,7 @@ function saveGame()
     let achievements = "";
     for (i = 0; i < completedAchievements.length - 1; i++) // length - 1 because commas
     {
-        achievements = achievements + completedAchievements[i].getName() + ",";
+        achievements = achievements + completedAchievements[i].getName() + "/,";
     }
     // Get final name without comma
     if (completedAchievements.length > 0)
@@ -932,19 +932,6 @@ class StoryNode
         // Resets story if story is completed
         if (isCompleted)
         {
-            // Adds achievement to achievements and history
-            for (let i = 0; i < createdAchievements.length; i++)
-            {
-                if (this.achievement === createdAchievements[i].getName())
-                {
-                    createdAchievements[i].complete();
-                }
-            }
-            if (this.achievement)
-            {
-                add_history_entry("Achievement unlocked: " + this.achievement);
-            }
-            
             reset();
             return;
         }
@@ -1004,6 +991,18 @@ class StoryNode
             {
                 this.addItem(this.special.addItem);
                 add_history_entry("Collected: " + this.special.addItem.name)
+            }
+
+            // Adds achievement to achievements and history
+            for (let i = 0; i < createdAchievements.length; i++)
+            {
+                console.log(this.achievement + " : " + createdAchievements[i].getName())
+                if (this.achievement === createdAchievements[i].getName())
+                {
+                    createdAchievements[i].complete();
+                    add_history_entry("Achievement unlocked: " + this.achievement);
+                    break;
+                }
             }
         }
 
