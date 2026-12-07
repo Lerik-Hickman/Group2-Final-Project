@@ -589,6 +589,7 @@ function main()
     {
         // Populate HMTL with first node
         currentNode.expandNode();
+        resetProgress()
     }
     
     // Creates Items
@@ -954,14 +955,14 @@ class StoryNode
         // input validation
         if (this.storyIndex >= this.content.length)
         {
-            CONTINUE_BUTTON.style.visibility = "hidden";
+            CONTINUE_BUTTON.style.display = "none";
             return;
         }
 
         // Make button appear again if necessary
         if (this.content.length > 1 && this.storyIndex === 0)
         {
-            CONTINUE_BUTTON.style.visibility = "visible";
+            CONTINUE_BUTTON.style.display = "";
         }
 
         // Set innerHTML to next block of story content
@@ -974,7 +975,7 @@ class StoryNode
         if (this.storyIndex === this.content.length - 1)
         {
             // Hide Button if no more story
-            CONTINUE_BUTTON.style.visibility = "hidden";
+            CONTINUE_BUTTON.style.display = "none";
 
             // Check for QTE
             if (this.special.qte)
@@ -1062,7 +1063,7 @@ class StoryNode
 
         // Show reset button
         CONTINUE_BUTTON.innerHTML = "Reset";
-        CONTINUE_BUTTON.style.visibility = "visible";
+        CONTINUE_BUTTON.style.display = "";
 
         // Mark story completed
         isCompleted = true;
@@ -1348,12 +1349,15 @@ function reset()
     CHOICE_TWO.style.visibility = "hidden";
 
     // Reset HTML elements
-    resetProgress();
+    
     CONTINUE_BUTTON.innerHTML = "Continue";
 
     // Reset story
     currentNode = getNode("N1");
+    document.getElementById("history-log").replaceChildren();
+    document.getElementById("alerts-list").replaceChildren();
     currentNode.expandNode();
+    resetProgress();
 }
 
 
@@ -1906,8 +1910,6 @@ if (document.readyState === "loading") {
 
 // Get references to the HTML elements
 const characterNameInput = document.getElementById("character-name");
-const princessNameInput = document.getElementById("princess-name");
-const wizardNameInput = document.getElementById("wizard-name");
 const beginButton = document.getElementById("begin-adventure");
 const welcomeOverlay = document.getElementById("welcome-overlay");
 const nameError = document.getElementById("name-error");
@@ -1916,40 +1918,15 @@ const nameError = document.getElementById("name-error");
 beginButton.addEventListener("click", function() {
     // Get the name entered by the player
     characterName = characterNameInput.value.trim();
-    princessName = princessNameInput.value.trim();
-    wizardName = wizardNameInput.value.trim();
-
-    //Create array for the character names
-    const characterNames = [characterName, princessName, wizardName];
-
-    // Create array for the character roles
-    const characterRoles = ["Adventurer", "Princess", "Wizard"];
 
      // Require at least one letter or number in the character name (validate before looping through the three names)
     const namePattern = /[a-zA-Z0-9]/;
 
-    //loop through the array to 
-    for (let i = 0; i < characterNames.length; i++) {
-
-         // Check whether the name is empty
-        if (characterNames[i] === "") {
-        nameError.textContent = "Please enter a name for the " + characterRoles[i] + ".";
+        // Check that the name contains at least one letter or number
+        if (!namePattern.test(characterName)) {
+        nameError.textContent = "The character's name must contain at least one letter or number.";
         return;
         }
-
-      // Check that the name contains at least one letter or number
-        if (!namePattern.test(characterNames[i])) {
-        nameError.textContent = "The " + characterRoles[i]+"'s name must contain at least one letter or number.";
-        return;
-        }
-
-}
-
-   
-
-   
-
-  
 
     // Clear any previous error message
     nameError.textContent = "";
@@ -2009,10 +1986,7 @@ function completeProgress() {
 
 }
 
-// Resets progress bar to starting value - Lerik
-function resetProgress()
-{
-    currentStage = 0;
-    progressBar.value = currentStage;
-    progressFraction.textContent = currentStage + "/" + totalStages;
+function resetProgress() {
+    currentStage = 1;
+    updateProgress();
 }
