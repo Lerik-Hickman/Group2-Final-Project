@@ -435,42 +435,42 @@ const DATA =
     '[\n' + 
         '{\n' +
             '"itemName": "Skeleton Key",\n' +
-            '"imagePath": "images/items/skeleton_key"\n' +
+            '"imagePath": "images/items/skeleton_key.png"\n' +
         '},\n' +
         '{\n' +
             '"itemName": "boblin",\n' +
-            '"imagePath": "images/items/boblin"\n' +
+            '"imagePath": "images/items/boblin.png"\n' +
         '},\n' +
         '{\n' +
             '"itemName": "Might Potion",\n' +
-            '"imagePath": "images/items/might_potion"\n' +
+            '"imagePath": "images/items/might_potion.png"\n' +
         '},\n' +
         '{\n' +
             '"itemName": "Flight Potion",\n' +
-            '"imagePath": "images/items/flight_potion"\n' +
+            '"imagePath": "images/items/flight_potion.png"\n' +
         '}\n' +
     '],\n' +
     '"achievements":\n' +
     '[\n' +
         '{\n' +
             '"achievementName": "Die Fighting",\n' +
-            '"imagePath": "images/achievements/die_fighting"\n' +
+            '"imagePath": "images/achievements/die_fighting.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "Die Falling",\n' +
-            '"imagePath": "images/achievements/die_falling"\n' +
+            '"imagePath": "images/achievements/die_falling.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "Save the Princess",\n' +
-            '"imagePath": "images/achievements/save_princess"\n' +
+            '"imagePath": "images/achievements/save_princess.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "The Treasure of Ages",\n' +
-            '"imagePath": "images/achievements/treasure_of_ages"\n' +
+            '"imagePath": "images/achievements/treasure_of_ages.png"\n' +
         '},\n' +
         '{\n' +
             '"achievementName": "No Maidens, no Treasure",\n' +
-            '"imagePath": "images/achievements/no_maidens_no_treasure"\n' +
+            '"imagePath": "images/achievements/no_maidens_no_treasure.png"\n' +
         '}\n' +
     ']\n' +
 '}';
