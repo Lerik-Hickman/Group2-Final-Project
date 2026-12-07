@@ -49,14 +49,15 @@ This is where all official documentation and code for the final project is kept
  - [x] Create Story Flowchart
  - [x] Create full story text
  - [x] Story Module
- - [ ] Special event handling
- - [ ] Conditional logic handling
- - [ ] Saving Module
- - [ ] Loading
- - [ ] Reset Module
- - [ ] Keyboard Listener
- - [ ] Log logic
- - [ ] Cooridinate log with someone (to make its dispay toggleable)
+ - [x] Variant story text handling
+ - [x] Conditional story-flow handling
+ - [x] Saving Module
+ - [x] Loading
+ - [x] Reset Module
+ - [x] Keyboard Listener
+ - [x] Log logic
+ - [x] QTE implementation
+ - [x] Achievement Tracking
 
 ## A. Negi TO-DO
 
