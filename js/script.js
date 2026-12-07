@@ -966,7 +966,7 @@ class StoryNode
         STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replace("charName", characterName);
 
         // Add story to log
-        add_history_entry(this.content[this.storyIndex]);
+        add_history_entry(this.content[this.storyIndex].replace("charName", characterName));
        
         if (this.storyIndex === this.content.length - 1)
         {
