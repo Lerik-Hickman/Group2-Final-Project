@@ -54,8 +54,8 @@ This is where all official documentation and code for the final project is kept
  - [x] Saving Module
  - [x] Loading
  - [x] Reset Module
- - [ ] Keyboard Listener
- - [ ] Log logic
+ - [x] Keyboard Listener
+ - [x] Log logic
  - [x] QTE implementation
  - [x] Achievement Tracking
 
