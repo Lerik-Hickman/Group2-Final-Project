@@ -894,15 +894,21 @@ class StoryNode
 
         try
         {
-            CHOICE_ONE.style.backgroundImage = `url("${this.pointers[0].image}")`;
+            CHOICE_ONE.style.setProperty(
+            "--choice-image",
+            `url("${new URL(this.pointers[0].getImage(), document.baseURI).href}")`
+            );
         }
         catch
         {
-            CHOICE_ONE.style.backgroundImage = "";
+            CHOICE_ONE.style.removeProperty("--choice-image");
         }
         try
         {
-            CHOICE_TWO.style.backgroundImage = `url("${this.pointers[0].image}")`;
+            CHOICE_TWO.style.setProperty(
+            "--choice-image",
+            `url("${new URL(this.pointers[1].getImage(), document.baseURI).href}")`
+            );
         }
         catch
         {
@@ -998,7 +1004,9 @@ class StoryNode
             {
                 add_history_entry("Collected: " + this.special.addItem.name)
             }
-            
+            if (this.pointers[0] === undefined && this.pointers[1] === undefined) {
+                completeProgress();
+            }
         }
 
         // Increment storyIndex to track progress
@@ -1969,7 +1977,7 @@ const progressMessage = document.getElementById("progress-message");
 
 
 // Track the player's progress
-let currentStage = 0;
+let currentStage = 1;
 const totalStages = 8;
 
 // Update the progress bar and percentage
@@ -1991,9 +1999,8 @@ function advanceProgress() {
     updateProgress();   
 }
 
-// Reset's progress bar - Lerik
-function resetProgress()
-{
-    currentStage = 0;
+function completeProgress() {
+    currentStage = totalStages;
     updateProgress();
+
 }

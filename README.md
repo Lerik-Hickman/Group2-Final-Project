@@ -70,18 +70,20 @@ This is where all official documentation and code for the final project is kept
 - [ ] Create icons for items and achievements
 
 ## K. Solloway TO-DO
- - [ ] Create Project Management tool in GitHub - in progress
- - [ ] text formatted correctly within a div
+ - [x] Create Project Management tool in GitHub
+ - [x] text formatted correctly within a div
  - [x] Generate story board images - 18
- - [ ] Create overlay images for animation (if time permits)
- - [ ] Hover Module
+ - [x] Create overlay images for animation
+ - [x] Hover Module
+ - [x] Choice buttons - hover behavior to toggle between image and text.
  - [x] User Input Module — Initial implementation complete (Main Character Name)
  - [x] User Input Module - Add Princess and Wizard Name input.
- - [x] Progress Bar Module — Initial fractional status implementation complete; story integration pending.
+ - [x] Progress Bar Module — Initial fractional status implementation complete; story integration complete.
  - [x] An interactive Figma lo-fi prototype was created to help guide the design and development of our branching story game.
        [View Prototype](https://www.figma.com/proto/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=5-34&t=gJgiWvKBoA760ZvC-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=5%3A34)
        [View Design Mode](https://www.figma.com/design/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=0-1&p=f&t=THFwbAcHwFUC9olr-0)
- - [ ] Hi-fi Prototype with styling
+ - [x] Hi-fi Prototype with styling - [View Hi-fi Mode](https://www.figma.com/proto/o63kfEyssQ4CYWlmtGU2ka/JavaScript-Final-Project?node-id=1-4&t=bjeyz6uwHjuRyqW3-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A4)
+ 
        
 </details>
 

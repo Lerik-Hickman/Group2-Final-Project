@@ -7,7 +7,8 @@
 
 
 // Tracks the currently playing scene sound
-let currentSound = null;
+let currentSound = null; //Tracks the audio currently playing.
+let soundTimer = null; //Tracks the timer waiting to start the audio.
 
 /* ========================================
    ANIMATION REGISTRY
@@ -54,29 +55,42 @@ function clearAnimation() {
     const container = document.getElementById("image-container");
 
     // Remove all previous scene animation classes
-for (const className of Array.from(container.classList)) {
-    if (className.startsWith("scene-")) {
-        container.classList.remove(className);
+    for (const className of Array.from(container.classList)) {
+        if (className.startsWith("scene-")) {
+            container.classList.remove(className);
+        }
     }
-}
 
     const layers = document.getElementsByClassName("animation-layer");
 
     while (layers.length > 0) {
         layers[0].parentNode.removeChild(layers[0]);
     }
+
+    // Cancel any pending sound timer
+    clearTimeout(soundTimer);
+    soundTimer = null;
+
+    // Stop the previous scene's sound
+    if (currentSound !== null) {
+        currentSound.pause();
+        currentSound.currentTime = 0;
+        currentSound = null;
+    }
 }
 
 
 //sound function
 function playSound(filename) {
-if (currentSound !== null) {  //Checks whether an audio object already exists.
-    currentSound.pause();  //Stops playback of the previous sound.
-    currentSound.currentTime = 0; //Rewinds the sound to the beginning.
-}
-currentSound = new Audio("sounds/" + filename);  //Creates a new audio object. Concatenates the folder path and filename.
-currentSound.volume = 0.5;  //Sets the volume to 50%.
-currentSound.play();  //Plays the new sound.
+    // Retrieve the CSS scene delay and convert seconds to milliseconds
+    const sceneDelay = parseFloat(getComputedStyle(document.documentElement)
+    .getPropertyValue("--scene-delay")) * 1000;
+
+    soundTimer = setTimeout(() => {
+    currentSound = new Audio("sounds/" + filename);  //Creates a new audio object. Concatenates the folder path and filename.
+    currentSound.volume = 0.5;  //Sets the volume to 50%.
+    currentSound.play();  //Plays the new sound.
+}, sceneDelay);
 }
 
 
@@ -338,7 +352,9 @@ function animateScene2() {
 
     container.setAttribute("aria-label", "The climbing rope breaks as the player plummets from the tower toward a river in the valley below.");
     container.classList.add("scene-11");
-    playSound("11 falling.m4a");
+    setTimeout(() => {
+        playSound("11 falling.m4a");
+    }, 1500);
 
 }
 

@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/animations.css">
-    <script src="JS/animations.js"></script>
+    <script src="js/animations.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -75,22 +75,26 @@
 
             <!-- Story Text -->
             <div id="story-text">
-
                 <p id="story-paragraph"></p>
+            </div>
+
+            <!-- STORY PROGRESS BAR - KRISTINA -->
+            <div id="progress-container">
+
+                <div id="progress-group">
+                    <label for="story-progress">Adventure Progress</label>
+
+                    <div id="progress-track">
+                        <progress id="story-progress" value="1" max="8"></progress>
+                        <span id="progress-fraction">1/8</span>
+                    </div>
+                </div>
 
                 <button id="continue-button">Continue</button>
 
             </div>
 
-            <!-- STORY PROGRESS BAR - KRISTINA -->
-            <div id="progress-container">
-                <label for="story-progress">Adventure Progress</label>
-                <progress id="story-progress" value="0" max="8"></progress>
-                <span id="progress-fraction">0/8</span>
-            </div>
-
             <p id="progress-message"></p>
-
 
             <!-- END STORY PROGRESS BAR -->
 
