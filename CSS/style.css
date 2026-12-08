@@ -431,6 +431,27 @@ header h1 {
     }
 }
 
+#inventory-list > div,
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#inventory-list img,
+.achievement-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#inventory-list span,
+.achievement-item span {
+    font-size: 14px;
+    line-height: 1.4;
+}
 
 /* ===================================
    QTE POPUP STYLING - ASHIKA
