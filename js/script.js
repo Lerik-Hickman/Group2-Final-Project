@@ -1177,6 +1177,14 @@ class StoryNode
                 transfer.push(this.content[itemIndex][i]);
             }
         }
+        else if (!hasItem && !hasAllEnd && !hasAllStart)
+        {
+            console.log("default")
+            for (let i = 0; i < this.content[0].length; i++)
+            {
+                transfer.push(this.content[0][i]);
+            }
+        }
         // Checks for universal end content
         if (hasAllEnd)
         {
