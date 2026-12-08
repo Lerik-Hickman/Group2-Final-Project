@@ -468,6 +468,20 @@ header h1 {
 }
 
 
+/*
+=============================
+QTE Button Effects - Lerik
+==============================
+*/
+
+#choices button.qte-active:hover,
+#choices button.qte-active:focus-visible {
+    background-image: none;
+    background-color: var(--honey-gold);
+    color: var(--midnight);
+}
+
+
 /* ===================================
    HISTORY OVERLAY STYLING - ASHIKA
    =================================== */
@@ -551,4 +565,3 @@ header h1 {
     }
 
 }
-
