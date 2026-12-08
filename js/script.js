@@ -42,7 +42,7 @@ const DATA =
         '},\n' +
         '{\n' +
             '"number": "N3",\n' +
-            '"name": "A Tresure Most Rare",\n' +
+            '"name": "A Key of Bone",\n' +
             '"content":\n' +
                 '[\n' +
                     '"\\"Many a tale, surely you have spun, of the fanciful treasures you have come upon. While I believe in nary a word, give me your artifacts, or face my sword.\\" The creature cowered under thinning hair, clasped his hands and wailed in despair. \\"Have mercy, oh giant, you beast so foul. I have not more than an adventurer\'s cowl.\\"",\n' +
@@ -64,7 +64,7 @@ const DATA =
         '},\n' +
         '{\n' +
             '"number": "N4",\n' +
-            '"name": "A Soldier to Face Dispair",\n' +
+            '"name": "An Ally to Face Dispair",\n' +
             '"content":\n' +
                 '[\n' +
                     '"\\"I have need of an ally, in case an ambush be sprung. Thou hast known only turmoil, and with thy aid, combat can be won.\\" The beady eyes gazed up in awe, and yellow saliva slid down his jaw. Up from his rear he did bound, grabbing a cap and a quiver, which to his hip he bound.",\n' +
@@ -225,7 +225,7 @@ const DATA =
                         '}\n' +
                 '},\n' +
             '"imagePath": "images/scenes/Scene 10 Climb the Outside of the Tower.png",\n' +
-            '"aimation": "scene-10",\n' +
+            '"animation": "scene-10",\n' +
             '"achievement": ""\n' +
         '},\n' +
         '{\n' +
@@ -1019,11 +1019,11 @@ class StoryNode
             if (this.special.qte && this.runQTE === true)
             {
                 let qteInfo = this.special.qte;// Saves space
-                // Format buttons
-                style_qte(qteInfo.buttonLeft, qteInfo.buttonRight);
                 // Starts QTE
                 start_qte(qteInfo.time, functionList[qteInfo.timeOutFunction],
                     functionList[qteInfo.successFunction]);
+                // Format buttons
+                style_qte(qteInfo.buttonLeft, qteInfo.buttonRight);
             }
             // Enable story progression buttons
             else if (this.pointers[0] && this.pointers[1])
@@ -1849,8 +1849,8 @@ function stop_qte() {
     qteChoiceAction = null;
 
     // Clear QTE formatting from buttons - Lerik
-    // CHOICE_ONE.classList.remove("qte-active");
-    // CHOICE_TWO.classList.remove("qte-active");
+    CHOICE_ONE.classList.remove("qte-active");
+    CHOICE_TWO.classList.remove("qte-active");
 
     const container = document.getElementById("qte-container");
 
@@ -1878,10 +1878,6 @@ function choose_qte(choiceNumber) {
 }
 
 // Stuff Lerik added. Mostly for compatability with JSON
-let qteCounters = {
-    climbedRocks: 0
-};
-
 function fall()
 {
     //console.log("fall")
@@ -1891,48 +1887,34 @@ function fall()
 
 function climb(choiceNumber)
 {
-    
-    qteCounters.climbedRocks++;
-    //console.log("Climbed Rocks: " + qteCounters.climbedRocks)
-    if (qteCounters.climbedRocks < 3)
+    // Cause fail on wrong input
+    if (choiceNumber === 1)
     {
-        // Cause fail on wrong input
-        if (choiceNumber === 1)
+        if (CHOICE_ONE.innerHTML === "Loose Rock")
         {
-            if (CHOICE_ONE.innerHTML === "Loose Rock")
+            if (qteTimeoutAction && typeof qteTimeoutAction === "function")
             {
-                if (qteTimeoutAction && typeof qteTimeoutAction === "function")
-                {
-                    qteTimeoutAction();
-                    stop_qte();
-                }
+                qteTimeoutAction();
+                stop_qte();
+                return;
             }
         }
-        else
-        {
-            if (CHOICE_TWO.innerHTML === "Loose Rock")
-            {
-                if (qteTimeoutAction && typeof qteTimeoutAction === "function")
-                {
-                    qteTimeoutAction();
-                    stop_qte();
-                }
-            }
-        }
-
-        // Swap buttons
-        let temp = CHOICE_ONE.innerHTML;
-        CHOICE_ONE.innerHTML = CHOICE_TWO.innerHTML;
-        CHOICE_TWO.innerHTML = temp;
     }
     else
     {
-        qteCounters.climbedRocks = 0;
-        //console.log("climb")
-        stop_qte();
-        currentNode = getNode("N12");
-        currentNode.expandNode();
+        if (CHOICE_TWO.innerHTML === "Loose Rock")
+        {
+            if (qteTimeoutAction && typeof qteTimeoutAction === "function")
+            {
+                qteTimeoutAction();
+                stop_qte();
+                return;
+            }
+        }
     }
+    stop_qte();
+    currentNode = getNode("N12");
+    currentNode.expandNode();
 }
 
 function style_qte(buttonOneText, buttonTwoText)
