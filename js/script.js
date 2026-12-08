@@ -225,7 +225,7 @@ const DATA =
                         '}\n' +
                 '},\n' +
             '"imagePath": "images/scenes/Scene 10 Climb the Outside of the Tower.png",\n' +
-            '"aimation": "scene-10",\n' +
+            '"animation": "scene-10",\n' +
             '"achievement": ""\n' +
         '},\n' +
         '{\n' +
