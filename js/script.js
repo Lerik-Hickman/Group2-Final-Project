@@ -483,7 +483,7 @@ const DATA =
         '}\n' +
     ']\n' +
 '}';
-// N10 has a QTE
+
 
 // Global constants
 const TOTAL_ACHIEVEMENTS = 5;
@@ -510,12 +510,17 @@ let storyFlags = [];
 
 // User Input Module - Kristina
 let characterName = "";
-let wizardName = "";
-let princessName = "";
 
 
-// This function is called once the file loads. Anything that needs
-//     to run before the user interacts with the site gets put here
+/*
+======================================
+Save/Load Module - Lerik Hickman
+======================================
+*/
+/*
+This function is called once the file loads.
+Anything that needs to run before the user interacts with the site gets put here
+*/
 function main()
 {
     /*
@@ -533,8 +538,7 @@ function main()
     //let cookieItems = [];
     for (let i = 0; i < saveCookie.length; i++)
     {
-        console.log(saveCookie[i])
-        console.log(saveCookie[i].startsWith("completedAchievements"));
+        //console.log(saveCookie[i])
         // if (saveCookie[i].startsWith("currentNode"))
         // {
         //     console.log(saveCookie[i].split("=")[1])
@@ -545,12 +549,9 @@ function main()
             try
             {
                 let achievementCookie = saveCookie[i].split("=");
-                console.log(achievementCookie)
                 achievementCookie = achievementCookie[1].split("/,");
-                console.log(achievementCookie)
                 for (let j = 0; j < achievementCookie.length; j++)
                 {
-                    console.log("achievement check: " + achievementCookie[j])
                     cookieAchievements.push(achievementCookie[j]);
                 }
             }
@@ -577,7 +578,6 @@ function main()
         // }
     }
 
-    console.log(cookieAchievements)
     // if (cookieCurrentNode)
     // {
     //    currentNode = getNode(cookieCurrentNode);
@@ -586,7 +586,6 @@ function main()
     {
         // Sets current node to first node
         currentNode = getNode("N1");
-        console.log(currentNode)
     }
     
     // Input validation
@@ -627,7 +626,8 @@ function getNode(targetNode)
     {
         if (nodes[i].number === targetNode)
         {
-            // If the node already exists, return the existing node instead of making a new one
+            // If the node already exists, return the existing node
+            //     instead of making a new one
             for (let j = 0; j < createdNodes.length; j++)
             {
                 if (createdNodes[j].number == targetNode)
@@ -636,9 +636,9 @@ function getNode(targetNode)
                 }
             }
             node = new StoryNode(nodes[i].number, nodes[i].name, nodes[i].content,
-            nodes[i].pointers, nodes[i].special, nodes[i].imagePath, nodes[i].animation, nodes[i].achievement);
+                nodes[i].pointers, nodes[i].special, nodes[i].imagePath,
+                nodes[i].animation, nodes[i].achievement);
             createdNodes.push(node); 
-            console.log(node)
             return node;
         }
     }
@@ -646,6 +646,7 @@ function getNode(targetNode)
     // If no node is found, return
     return;   
 }
+
 
 function getItems()
 {
@@ -667,7 +668,7 @@ function getItems()
         {
             createdItems.push(new Item(items[i].itemName, items[i].imagePath))
         }
-        console.log(createdItems)
+        //console.log(createdItems)
     }
 
     // Set items according to cookie
@@ -683,6 +684,7 @@ function getItems()
     // }
 }
 
+
 function getAchievements(saveCookie)
 {
     /*
@@ -696,7 +698,6 @@ function getAchievements(saveCookie)
     // If achievements aren't created, create them
     if (createdAchievements.length === 0)
     {
-        console.log("hello")
        // Get achievement JSON
         let achievements = data.achievements;
         // Construct achievements
@@ -704,7 +705,7 @@ function getAchievements(saveCookie)
         {
             createdAchievements.push(new Achievement(achievements[i].achievementName, achievements[i].imagePath));
         }
-        console.log(createdAchievements)
+        //console.log(createdAchievements)
     }
 
     // Set achievements according to cookie
@@ -712,7 +713,6 @@ function getAchievements(saveCookie)
     {
         for (let j = 0; j < createdAchievements.length; j++)
         {
-            console.log("Loop " + j + " save cookie " + saveCookie[i] + " created achievement " + createdAchievements[j].getName())
             if (createdAchievements[j].getName() === saveCookie[i])
             {
                 createdAchievements[j].complete();
@@ -734,11 +734,11 @@ function saveGame()
     Without flags, these features completely break, thus have been removed.
     They are saved for later reference/refinement.
     */
-
-
+   
     // Clear old cookie
-    document.cookie = "currentNode=; completedAchievements=; items=; expires=Thu, 01 Jan 1970 00:00:00";
-    let i
+    document.cookie = "currentNode=; completedAchievements=; " +
+        "items=; expires=Thu, 01 Jan 1970 00:00:00";
+    let i = 0;
 
     // Get list of completed achievement names
     let achievements = "";
@@ -751,7 +751,6 @@ function saveGame()
     {
         achievements = achievements + completedAchievements[i].getName(); 
     }
-    console.log("Achievement String: " + achievements) 
 
     // Get list of current items
     // let items = "";
@@ -769,8 +768,40 @@ function saveGame()
     // Save cookie
     // document.cookie = "currentNode=" + currentNode.getNumber() + "; max-age=604800";
     // document.cookie = "items=" + items + "; max-age=604800";
-    document.cookie = "completedAchievements=" + achievements + "; max-age=604800"; // Saves for one week
-    console.log(document.cookie);
+    document.cookie = "completedAchievements=" + achievements +
+        "; max-age=604800"; // Saves for one week
+}
+
+
+// Resets the story once the story is completed
+function reset()
+{
+    // Clear existing data
+    for (let i = 0; i < inventory.length; i++)
+    {
+        inventory[i].removeFromInventory();
+    }
+    qteCounters.climbedRocks = 0;
+    createdNodes = [];
+    storyFlags = [];
+
+    // Reset completion tracker
+    isCompleted = false;
+
+    // Clear unwanted HTML elements
+    CHOICE_ONE.style.visibility = "hidden";
+    CHOICE_TWO.style.visibility = "hidden";
+
+    // Reset HTML elements
+    
+    CONTINUE_BUTTON.innerHTML = "Continue";
+
+    // Reset story
+    currentNode = getNode("N1");
+    document.getElementById("history-log").replaceChildren();
+    document.getElementById("alerts-list").replaceChildren();
+    currentNode.expandNode();
+    resetProgress();
 }
 
 /*
@@ -809,13 +840,15 @@ specialAction() Performs a special action, if any
 class StoryNode
 {
     // Initializes/constructs the instance's variables
-    constructor(number, name, content, pointers, special, imagePath, animation, achievement)
+    constructor(number, name, content, pointers, special, imagePath,
+        animation, achievement)
     {
         // Sets object variables equal to the arguments
         this.number = number;
         this.name = name; // Name of the node
         this.content = content; // Story text content
-        this.pointers = [getNode(pointers[0]), getNode(pointers[1])]; // Array of StoryNodes this node leads to
+        // Array of StoryNodes this node leads to
+        this.pointers = [getNode(pointers[0]), getNode(pointers[1])];
         this.special = special; // String name of special action
         this.image = imagePath;
         this.animation = animation;
@@ -881,7 +914,7 @@ class StoryNode
         CHOICE_TWO.style.display = "block";
 
         // checks for special events. Each node can have multiple
-        console.log(this.special)
+        //console.log(this.special)
         if (this.special.determineNode)
         {
             this.determineNodeByItem(this.special.determineNode);
@@ -903,6 +936,7 @@ class StoryNode
             this.determineContentByItemAndFlag(this.special.determineContentByItemAndFlag);
         }
 
+        // Style buttons that control node progression
         try
         {
             CHOICE_ONE.style.setProperty(
@@ -923,7 +957,7 @@ class StoryNode
         }
         catch
         {
-            CHOICE_TWO.style.backgroundImage = "";
+            CHOICE_TWO.style.removeProperty("--choice-image");            
         }
 
         // Reset story index
@@ -970,27 +1004,26 @@ class StoryNode
         }
 
         // Set innerHTML to next block of story content
-        console.log(this.content[this.storyIndex])
         STORY_PARAGRAPH.innerHTML = this.content[this.storyIndex].replaceAll("charName", characterName);
 
         // Add story to log
         add_history_entry(this.content[this.storyIndex].replaceAll("charName", characterName));
        
+        // If no more story
         if (this.storyIndex === this.content.length - 1)
         {
-            // Hide Button if no more story
+            // Hide Button
             CONTINUE_BUTTON.style.display = "none";
 
             // Check for QTE
             if (this.special.qte && this.runQTE === true)
             {
-                let qteInfo = this.special.qte;
-                CHOICE_ONE.style.backgroundImage = "";
-                CHOICE_TWO.style.backgroundImage = "";
-                console.log(qteInfo.timeOutFunction)
-                console.log(qteInfo.successFunction)
-                start_qte(qteInfo.time, functionList[qteInfo.timeOutFunction], functionList[qteInfo.successFunction]);
+                let qteInfo = this.special.qte;// Saves space
+                // Format buttons
                 style_qte(qteInfo.buttonLeft, qteInfo.buttonRight);
+                // Starts QTE
+                start_qte(qteInfo.time, functionList[qteInfo.timeOutFunction],
+                    functionList[qteInfo.successFunction]);
             }
             // Enable story progression buttons
             else if (this.pointers[0] && this.pointers[1])
@@ -1014,10 +1047,9 @@ class StoryNode
                 add_history_entry("Collected: " + this.special.addItem.name)
             }
 
-            // Adds achievement to achievements and history
+            // Adds achievement to achievements and history log
             for (let i = 0; i < createdAchievements.length; i++)
             {
-                console.log(this.achievement + " : " + createdAchievements[i].getName())
                 if (this.achievement === createdAchievements[i].getName())
                 {
                     createdAchievements[i].complete();
@@ -1035,7 +1067,8 @@ class StoryNode
     // Format one option to be the prettiest princess at the ball
     singleNodeDisplay()
     {
-        if (this.pointers[1]) // Check for unexpected data output
+        // Check for unexpected data output
+        if (this.pointers[1]) 
         {
             this.pointers[0] = this.pointers[1];
         }
@@ -1074,6 +1107,7 @@ class StoryNode
         CHOICE_ONE.style.visibility = "hidden";
         CHOICE_TWO.style.visibility = "hidden";
 
+        // Formats progress bar
         completeProgress();
 
         // Show reset button
@@ -1095,32 +1129,29 @@ class StoryNode
     // Sets pointers based on if items are had, and only one should display
     determineNodeByItem(items)
     {
-        console.log(items)
-        console.log(items.length)
         let hasItem = false;
+        // Check if the player has the item
         for (let i = 0; i < items.length; i++)
         {
-            console.log(items[i].itemName)
             if (this.checkItem(items[i].itemName))
             {
                 hasItem = true;
             }
         }
-        console.log(hasItem)
-        if (!hasItem) // If item doesn't exist, remove item-related node
+        
+        // If item doesn't exist, remove item-related node
+        if (!hasItem) 
         {
-            console.log("item doesn't exist")
-            console.log(items[0])
+            //console.log("item doesn't exist")
             this.pointers[items[0].pointerIndex] = "";
         }
+        // If the item does exist, remove other node
         else if (items[0].pointerIndex === 1)
         {
-            console.log(0)
             this.pointers[0] = "";
         }
         else
         {
-            console.log(1)
             this.pointers[1] = "";
         }
     }
@@ -1128,8 +1159,6 @@ class StoryNode
     // Checks which content should be cycled through using items
     determineContentByItem(items)
     {
-        // Checks if the player has the item
-        console.log("items: " + items)
         let hasItem = false;
         let hasAllEnd = false;
         let hasAllStart = false;
@@ -1137,6 +1166,8 @@ class StoryNode
         let allEndIndex = 0;
         let allStartIndex = 0;
         let transfer = [];
+
+        // Checks if the player has the item
         for (let i = 0; i < items.length; i++)
         {
             // Checks for item
@@ -1157,29 +1188,29 @@ class StoryNode
                 allStartIndex = items[i].contentIndex;
             }
         }
-        console.log(hasItem)
-        console.log(transfer)
+        
         // Checks for universal start content
         if (hasAllStart)
         {
-            console.log("has all start")
+            //console.log("has all start")
             for (let i = 0; i < this.content[allStartIndex].length; i++)
             {
                 transfer.push(this.content[allStartIndex][i]);
             }
         }
-        // Determines text content
+        // Checks for item-based content
         if (hasItem)
         {
-            console.log("has item")
+            //console.log("has item")
             for (let i = 0; i < this.content[itemIndex].length; i++)
             {
                 transfer.push(this.content[itemIndex][i]);
             }
         }
-        else if (!hasItem && !hasAllEnd && !hasAllStart)
+        // if no content will be added, deafult
+        else if (!hasAllEnd && !hasAllStart)
         {
-            console.log("default")
+            //console.log("default")
             for (let i = 0; i < this.content[0].length; i++)
             {
                 transfer.push(this.content[0][i]);
@@ -1188,16 +1219,16 @@ class StoryNode
         // Checks for universal end content
         if (hasAllEnd)
         {
-            console.log("has all end")
+            //console.log("has all end")
             for (let i = 0; i < this.content[allEndIndex].length; i++)
             {
                 transfer.push(this.content[allEndIndex][i]);
             }
         }
+        // Sets final content to collection of selected content
         if (transfer.length > 0)
         {
             this.content = transfer;
-            console.log(this.content)
         }
     }
 
@@ -1205,8 +1236,6 @@ class StoryNode
     // Checks which content should be cycled through using flags
     determineContentByFlag(flags)
     {
-        // Checks if the player has the item
-        console.log("flags: " + flags)
         let hasAllStart = false;
         let hasAllEnd = false;
         let allEndIndex = 0;
@@ -1216,17 +1245,19 @@ class StoryNode
         // Process flags
         for (let i = 0; i < flags.length; i++)
         {
-            loadContent.push(false);
-            console.log("i: " + i)
+            loadContent.push(false); // By default, don't display a selection
+
             // Search for the flag
             for (let j = 0; j < storyFlags.length; j++)
             {
-                console.log("j: " + j + " flag name: " + flags[i].flagName + " check name " + storyFlags[j].getName())
-                console.log("flag " + flags[i].flagName + ": " + flags[i].flagTruthy + ", story flag " + storyFlags[j].getName() + ": " + storyFlags[j].isComplete)
-                if (flags[i].flagName === storyFlags[j].getName() && flags[i].flagTruthy === storyFlags[j].isComplete)
+                //console.log("j: " + j + " flag name: " + flags[i].flagName + " check name " + storyFlags[j].getName())
+                //console.log("flag " + flags[i].flagName + ": " + flags[i].flagTruthy + ", story flag " + storyFlags[j].getName() + ": " + storyFlags[j].isComplete)
+                // Check if the flag's truthiness matches the desired truthiness
+                if (flags[i].flagName === storyFlags[j].getName() &&
+                    flags[i].flagTruthy === storyFlags[j].isComplete)
                 {
+                    // Flag found, so mark content for display
                     loadContent[i] = true;
-                    console.log(flags[i].flagTruthy)
                 }
             }
             // Checks for content for all versions
@@ -1250,13 +1281,13 @@ class StoryNode
                 transfer.push(this.content[allStartIndex][i]);
             }
         }
-        // Determines text content
+        // Checks for flag-based content
         if (loadContent.length > 0)
         {
-            console.log("content changed")
+            //console.log("flag found")
             for (let i = 0; i < loadContent.length; i++)
             {
-                console.log("Is flag true? " + loadContent[i])
+                // Only display content for nodes marked to display
                 if (loadContent[i])    
                 {
                     for (let j = 0; j < this.content[flags[i].contentIndex].length; j++)
@@ -1276,20 +1307,17 @@ class StoryNode
             }
         }
         
-        console.log("transfer: " + transfer)
+        // Sets content to collection of selected content
         if (transfer.length > 0)
         {
             this.content = transfer;
-            console.log(this.content)
         }
     }
 
 
-    // Checks which content should be cycled through using both items and flagsItems
+    // Checks which content should be cycled through using both items and flags
     determineContentByItemAndFlag(flagsItems)
     {
-        // Checks if the player has the item
-        console.log("flagsItems: " + flagsItems)
         let hasAllStart = false;
         let hasAllEnd = false;
         let allEndIndex = 0;
@@ -1299,15 +1327,15 @@ class StoryNode
         // Process flags
         for (let i = 0; i < flagsItems.length; i++)
         {
-            loadContent.push(false);
-            console.log("i: " + i)
+            loadContent.push(false); // Do not display content by default
             // Search for the flag
             for (let j = 0; j < storyFlags.length; j++)
             {
+                //console.log("j: " + j + " flag name: " + flagsItems[i].flagName + " check name " + storyFlags[j].getName())
+                //console.log("flag " + flagsItems[i].flagName + ": " + flagsItems[i].flagTruthy + ", story flag " + storyFlags[j].getName() + ": " + storyFlags[j].isComplete)
                 // If the flag exists and matches the required truthiness
-                console.log("j: " + j + " flag name: " + flagsItems[i].flagName + " check name " + storyFlags[j].getName())
-                console.log("flag " + flagsItems[i].flagName + ": " + flagsItems[i].flagTruthy + ", story flag " + storyFlags[j].getName() + ": " + storyFlags[j].isComplete)
-                if (flagsItems[i].flagName === storyFlags[j].getName() && flagsItems[i].flagTruthy === storyFlags[j].isComplete)
+                if (flagsItems[i].flagName === storyFlags[j].getName() &&
+                    flagsItems[i].flagTruthy === storyFlags[j].isComplete)
                 {
                     // And if the item exists
                     for (let k = 0; k < inventory.length; k++)
@@ -1336,21 +1364,21 @@ class StoryNode
         // Checks for universal start content
         if (hasAllStart)
         {
-            console.log("Has all start")
+            //console.log("Has all start")
             for (let i = 0; i < this.content[allStartIndex].length; i++)
             {
                 transfer.push(this.content[allStartIndex][i]);
             }
         }
-        // Determines text content
+        // Checks for item and flag content
         if (loadContent.length > 0)
         {
             for (let i = 0; i < loadContent.length; i++)
             {
-                console.log("Is flag true? " + loadContent[i])
+                // Only output desired content
                 if (loadContent[i])    
                 {
-                    console.log("content changed")
+                    //console.log("item and flag found")
                     for (let j = 0; j < this.content[flagsItems[i].contentIndex].length; j++)
                     {
                         transfer.push(this.content[flagsItems[i].contentIndex][j]);
@@ -1362,37 +1390,32 @@ class StoryNode
         // Checks for universal end content
         if (hasAllEnd)
         {
-            console.log("Has all end")
-            console.log(allEndIndex)
+            //console.log("Has all end")
             for (let i = 0; i < this.content[allEndIndex].length; i++)
             {
                 transfer.push(this.content[allEndIndex][i]);
             }
         }
         
-        console.log("transfer: " + transfer)
+        // Sets content to collection of selected content
         if (transfer.length > 0)
         {
             this.content = transfer;
-            console.log(this.content)
         }
     }
 
 
-    // Checks if item is in inventory
+    // Checks if item is in inventory. Returns bool
     checkItem(item)
     {
         let hasItem = false;
         for (let i = 0; i < inventory.length; i++)
         {
-            console.log(inventory[i].getName())
             if (item === inventory[i].getName())
             {
-                console.log("item: " + item + ", inventory item: " + inventory[i].getName())
                 hasItem = true;
             }
         }
-        console.log("has item: " + hasItem)
         return hasItem;
     }
 
@@ -1400,7 +1423,6 @@ class StoryNode
     // Adds an item to the inventory
     addItem(item)
     {
-        console.log(item.name)
         let newitem = new Item(item.name, item.imagePath);
         newitem.addToInventory();
     }
@@ -1409,64 +1431,30 @@ class StoryNode
     // Adds a flag to the storyFlag array and checks for an associated item
     addItemFlag(flags) // flagInfo is an array
     {
-        console.log("add flag")
-        console.log(flags.items.length)
+        //console.log("add flag")
         let hasItem = false;
+        // Checks if the player has an item associated with a flag
         for (let i = 0; i < flags.items.length; i++)
         {
-            console.log("flag item: " + flags.items[i])
             if (this.checkItem(flags.items[i]))
             {
-                console.log("has item")
                 hasItem = true;
             }
         }
+        // Create flag
         storyFlags.push(new StoryFlag(flags.flagName));
+        // Set true if item is found
         if (hasItem)
         {
             for (let i = 0; i < storyFlags.length; i++)
             {
                 if (storyFlags[i].getName() === flags.flagName)
                 {
-                    console.log("complete flag")
                     storyFlags[i].complete();
                 }
             }
         }
     }
-}
-
-
-
-// Resets the story once the story is completed
-function reset()
-{
-    // Clear existing data
-    for (let i = 0; i < inventory.length; i++)
-    {
-        inventory[i].removeFromInventory();
-    }
-    qteCounters.climbedRocks = 0;
-    createdNodes = [];
-    storyFlags = [];
-
-    // Reset completion tracker
-    isCompleted = false;
-
-    // Clear unwanted HTML elements
-    CHOICE_ONE.style.visibility = "hidden";
-    CHOICE_TWO.style.visibility = "hidden";
-
-    // Reset HTML elements
-    
-    CONTINUE_BUTTON.innerHTML = "Continue";
-
-    // Reset story
-    currentNode = getNode("N1");
-    document.getElementById("history-log").replaceChildren();
-    document.getElementById("alerts-list").replaceChildren();
-    currentNode.expandNode();
-    resetProgress();
 }
 
 
@@ -1709,13 +1697,6 @@ class Achievement
 }
 
 
-// Log Module: Adds content to history log
-function updateLog(content)
-{
-    // Add content to log
-}
-
-
 /* ===================================
    ALERTS MODULE - ASHIKA
    =================================== */
@@ -1810,8 +1791,7 @@ let qteChoiceAction = null;
 // Starts a timed choice event.
 // seconds is for length of QTE, onTimeout is a function for what happens if the user runs out of time, onChoice is a function for what happens when the user succeeds
 function start_qte(seconds, onTimeout, onChoice) {
-    console.log("started qte")
-    console.log("success function " + qteChoiceAction)
+    //console.log("started qte")
     stop_qte();
 
     const container = document.getElementById("qte-container");
@@ -1831,15 +1811,11 @@ function start_qte(seconds, onTimeout, onChoice) {
     qteChoiceAction = onChoice;
     qteActive = true;
 
-    
-    console.log("success function " + qteChoiceAction)
-
     timer.textContent = qteTimeLeft;
     container.hidden = false;
 
     qteInterval = setInterval(function() {
         qteTimeLeft--;
-        console.log(qteTimeLeft)
 
         timer.textContent = qteTimeLeft;
 
@@ -1853,7 +1829,6 @@ function start_qte(seconds, onTimeout, onChoice) {
 
             // Lerik's story logic can provide the consequence.
             if (typeof timeoutAction === "function") {
-                console.log("timeoutAction")
                 timeoutAction();
             }
         }
@@ -1873,6 +1848,10 @@ function stop_qte() {
     qteTimeoutAction = null;
     qteChoiceAction = null;
 
+    // Clear QTE formatting from buttons - Lerik
+    // CHOICE_ONE.classList.remove("qte-active");
+    // CHOICE_TWO.classList.remove("qte-active");
+
     const container = document.getElementById("qte-container");
 
     if (container) {
@@ -1882,7 +1861,7 @@ function stop_qte() {
 
 // Handles a choice made before time runs out.
 function choose_qte(choiceNumber) {
-    console.log("choose qte")
+    //console.log("choose qte")
     if (!qteActive) {
         return false;
     }
@@ -1892,7 +1871,6 @@ function choose_qte(choiceNumber) {
     // stop_qte(); - Lerik comented out because mutliple clicks are necessary
 
     if (typeof choiceAction === "function") {
-        console.log("calling function")
         choiceAction(choiceNumber);
     }
 
@@ -1906,7 +1884,7 @@ let qteCounters = {
 
 function fall()
 {
-    console.log("fall")
+    //console.log("fall")
     currentNode = getNode("N11");
     currentNode.expandNode();
 }
@@ -1915,14 +1893,12 @@ function climb(choiceNumber)
 {
     
     qteCounters.climbedRocks++;
-    console.log("Climbed Rocks: " + qteCounters.climbedRocks)
+    //console.log("Climbed Rocks: " + qteCounters.climbedRocks)
     if (qteCounters.climbedRocks < 3)
     {
-        console.log(choiceNumber)
         // Cause fail on wrong input
         if (choiceNumber === 1)
         {
-            console.log(CHOICE_ONE.innerHTML)
             if (CHOICE_ONE.innerHTML === "Loose Rock")
             {
                 if (qteTimeoutAction && typeof qteTimeoutAction === "function")
@@ -1934,7 +1910,6 @@ function climb(choiceNumber)
         }
         else
         {
-            console.log(CHOICE_TWO.innerHTML)
             if (CHOICE_TWO.innerHTML === "Loose Rock")
             {
                 if (qteTimeoutAction && typeof qteTimeoutAction === "function")
@@ -1946,7 +1921,6 @@ function climb(choiceNumber)
         }
 
         // Swap buttons
-        console.log("Swap")
         let temp = CHOICE_ONE.innerHTML;
         CHOICE_ONE.innerHTML = CHOICE_TWO.innerHTML;
         CHOICE_TWO.innerHTML = temp;
@@ -1954,7 +1928,7 @@ function climb(choiceNumber)
     else
     {
         qteCounters.climbedRocks = 0;
-        console.log("climb")
+        //console.log("climb")
         stop_qte();
         currentNode = getNode("N12");
         currentNode.expandNode();
@@ -1963,10 +1937,15 @@ function climb(choiceNumber)
 
 function style_qte(buttonOneText, buttonTwoText)
 {
-    CHOICE_ONE.style.visibility = "visible";
-    CHOICE_TWO.style.visibility = "visible";
+    CHOICE_ONE.style.removeProperty("--choice-image");
+    CHOICE_TWO.style.removeProperty("--choice-image");
+    CHOICE_ONE.classList.add("qte-active");
+    CHOICE_TWO.classList.add("qte-active");
+    console.log(CHOICE_ONE.outerHTML);
     CHOICE_ONE.innerHTML = buttonOneText;
-    CHOICE_TWO.innerHTML = buttonTwoText;    
+    CHOICE_TWO.innerHTML = buttonTwoText;
+    CHOICE_ONE.style.visibility = "visible";
+    CHOICE_TWO.style.visibility = "visible";    
 }
 
 const functionList = {
