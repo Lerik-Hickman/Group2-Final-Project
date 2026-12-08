@@ -9,38 +9,31 @@
 
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/animations.css">
-    <script src="JS/animations.js"></script>
+    <script src="js/animations.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- USER INPUT - KRISTINA-->
-    <div id="welcome-overlay">
-        <h2>Welcome, Adventurer!</h2>
+<!-- USER INPUT - KRISTINA-->
+<div id="welcome-overlay">
+    <h2>Welcome, Adventurer!</h2>
 
-        <p>Enter the names of your characters to begin.</p>
+    <p>Enter your character's name to begin.</p>
 
-        <label for="character-name">Character Name:</label>
-        <input type="text" id="character-name" maxlength="20" autocomplete="off">
+    <label for="character-name">Character Name:</label>
+    <input type="text" id="character-name" maxlength="20" autocomplete="off">
 
-        <label for="princess-name">Princess Name:</label>
-        <input type="text" id="princess-name" maxlength="20" autocomplete="off">
+    <p id="name-error" role="alert"></p>
 
-        <label for="wizard-name">Wizard Name:</label>
-        <input type="text" id="wizard-name" maxlength="20" autocomplete="off">
+    <button id="begin-adventure" type="button">Begin Adventure</button>
+</div>
+<!-- END USER INPUT-->
 
-        <p id="name-error" role="alert"></p>
-
-        <button id="begin-adventure" type="button">Begin Adventure</button>
-    </div>
-    <!-- END USER INPUT-->
-
-    </div>
 
     <!-- Game Title -->
     <header>
-        <h1>Story Title</h1>
+        <h1>To Save a Maiden</h1>
     </header>
 
     <!-- Main Game Layout -->
@@ -75,22 +68,26 @@
 
             <!-- Story Text -->
             <div id="story-text">
-
                 <p id="story-paragraph"></p>
+            </div>
+
+            <!-- STORY PROGRESS BAR - KRISTINA -->
+            <div id="progress-container">
+
+                <div id="progress-group">
+                    <label for="story-progress">Adventure Progress</label>
+
+                    <div id="progress-track">
+                        <progress id="story-progress" value="1" max="8"></progress>
+                        <span id="progress-fraction">1/8</span>
+                    </div>
+                </div>
 
                 <button id="continue-button">Continue</button>
 
             </div>
 
-            <!-- STORY PROGRESS BAR - KRISTINA -->
-            <div id="progress-container">
-                <label for="story-progress">Adventure Progress</label>
-                <progress id="story-progress" value="1" max="7"></progress>
-                <span id="progress-fraction">1/7</span>
-            </div>
-
             <p id="progress-message"></p>
-
 
             <!-- END STORY PROGRESS BAR -->
 
@@ -106,11 +103,11 @@
             <!-- Story Choices -->
             <div id="choices">
 
-                <button id="choice-one" type="button">
+                <button id="choice-one" type="button" visibility="invisible">
                     Option 1
                 </button>
 
-                <button id="choice-two" type="button">
+                <button id="choice-two" type="button" visibility="invisible">
                     Option 2
                 </button>
 

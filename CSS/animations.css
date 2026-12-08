@@ -4,6 +4,9 @@
    CSS Generation - OpenAI ChatGPT
    ======================================== */
 
+:root {
+    --scene-delay: 1.5s;
+}
 
 /* ===================================
    SCENE 1 - THE ADVENTURE BEGINS
@@ -19,6 +22,8 @@
     object-fit: cover;
     transform-origin: 80% 25%;
     animation: scene1ZoomIn 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes scene1ZoomIn {
@@ -50,6 +55,8 @@
     object-fit: cover;
     transform-origin: 25% 50%;
     animation: hutZoomOut 4s ease-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 /* Character layer */
@@ -62,6 +69,8 @@
     z-index: 2;
     transform-origin: top left;
     animation: boblinZoomOut 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 /* Door layer */
@@ -74,6 +83,8 @@
     z-index: 3;
     pointer-events: none;
     animation: doorReveal 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 /* Keyframe animations */
@@ -116,14 +127,16 @@
     object-fit: cover;
     transform-origin: 45% 40%;
     animation: boblinAttack 4s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes boblinAttack {
 
     /* Starting position */
     0% {
-        transform: scale(1);
-        filter: brightness(1);
+    transform: scale(1);
+    filter: brightness(1) saturate(1);
     }
 
     /* Build tension */
@@ -156,10 +169,10 @@
         filter: brightness(1);
     }
 
-    /* Fade to black */
+    /* Darken and hold the final image */
     100% {
-        transform: scale(1.4);
-        filter: brightness(0);
+    transform: scale(1.4);
+    filter: brightness(0.5) saturate(0.4);
     }
 }
 
@@ -175,6 +188,8 @@
     object-fit: cover;
     transform-origin: 35% 65%;
     animation: boblinHandshake 4.5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes boblinHandshake {
@@ -245,6 +260,8 @@
 /* Crystal ball glow */
 .scene-5::before {
     animation: magicPulse 5s ease-in-out infinite alternate;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
     content: "";
     position: absolute;
     left: 44%; /*Horizontal location of the crystal ball*/
@@ -325,6 +342,8 @@
     pointer-events: none;
     z-index: 3;
     animation: magicParticles 3s ease-out infinite;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes magicParticles {
@@ -367,6 +386,8 @@
 /* Flying potion layer */
 .scene-6 #flying-potion {
     animation: potionLevitate 4s ease-in-out infinite;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
     position: absolute;
     left: 51%;  /*Aligns the potion with the golden stand.*/
     bottom: 21%;  /*Positions the potion above the stand.*/
@@ -411,6 +432,8 @@
 /* Might potion layer */
 .scene-7 #might-potion {
     animation: mightPower 5s ease-in-out infinite;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
     position: absolute;
     left: 50%;
     bottom: 13%;
@@ -477,6 +500,8 @@
     object-fit: cover;
     transform-origin: 75% 45%;
     animation: scene8ZoomIn 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 
     width: 100%;
     height: 100%;
@@ -484,6 +509,8 @@
     object-fit: cover;
     transform-origin: 80% 25%;
     animation: scene1ZoomIn 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 
@@ -508,6 +535,8 @@
     object-fit: cover;
     transform-origin: 42% 45%;
     animation: undeadAttack 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes undeadAttack {
@@ -559,6 +588,8 @@
     max-height: none;
     transform-origin: top left;
     animation: towerClimb 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 /*The alternating horizontal positions simulate the player's body swaying while climbing.*/
@@ -623,8 +654,12 @@
     animation: towerFall 5s ease-in forwards,
            fallSway 0.6s ease-in-out 8 alternate,
            fallBlackout 1s ease-in 4.5s forwards;
-}
 
+    animation-delay:
+    var(--scene-delay),
+    var(--scene-delay),
+    calc(var(--scene-delay) + 4.5s);
+}
 @keyframes towerFall {
     from {
         transform: translate(-2%, 0);
@@ -671,6 +706,8 @@
     object-fit: cover;
     transform-origin: 59% 35%;
     animation: approachOrb 6s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 /* Magical orb glow */
@@ -694,6 +731,8 @@
     z-index: 2;
     opacity: 0;
     animation: orbGlow 2s ease-in-out 6s infinite alternate;
+    animation-delay: calc(var(--scene-delay) + 6s);
+    animation-fill-mode: none;
 }
 
 .scene-12::after {
@@ -715,6 +754,8 @@
     z-index: 3;
     opacity: 0;
     animation: orbParticles 3s ease-out 6s infinite;
+    animation-delay: calc(var(--scene-delay) + 6s);
+    animation-fill-mode: none;
 }
 
 @keyframes orbParticles {
@@ -774,6 +815,8 @@
 
 .scene-13 #necromancer {
     animation: necromancerLevitate 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
     position: absolute;
     top: 2%;
     right: 0;
@@ -784,6 +827,8 @@
 
 .scene-13 #hero {
     animation: heroBattle 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
     position: absolute;
     bottom: -5%;
     left: -5%;
@@ -809,6 +854,8 @@
     pointer-events: none;
     z-index: 4;
     animation: battleMagic 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes battleMagic {
@@ -899,6 +946,8 @@
     object-fit: cover;
     transform-origin: 75% 85%;
     animation: finalBreath 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes finalBreath {
@@ -944,6 +993,8 @@
     object-fit: cover;
     transform-origin: 32% 60%;
     animation: treasureApproach 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes treasureApproach {
@@ -992,6 +1043,8 @@ mask-image: radial-gradient(
     z-index: 2;
     opacity: 0;
     animation: treasureGlow 2s ease-in-out 5s infinite alternate;
+    animation-delay: calc(var(--scene-delay) + 5s);
+    animation-fill-mode: none;
 }
 
 @keyframes treasureGlow {
@@ -1029,6 +1082,8 @@ mask-image: radial-gradient(
     z-index: 3;
     opacity: 0;
     animation: treasureGlow 3s ease-in-out 5s infinite;
+    animation-delay: calc(var(--scene-delay) + 5s);
+    animation-fill-mode: none;
 }
 
 @keyframes jewelSparkle {
@@ -1068,6 +1123,8 @@ mask-image: radial-gradient(
     max-height: none;
     object-fit: cover;
     animation: princessBackgroundDim 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 /* Princess layer */
@@ -1080,6 +1137,8 @@ mask-image: radial-gradient(
     z-index: 2;
     transform-origin: bottom center;
     animation: princessApproach 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 /* Hero's reaching hand */
@@ -1092,6 +1151,8 @@ mask-image: radial-gradient(
     z-index: 3;
     transform-origin: bottom left;
     animation: heroReach 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 .scene-16::after {
@@ -1100,6 +1161,8 @@ mask-image: radial-gradient(
     z-index: 4;
     opacity: 0;
     animation: fairytaleGlow 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes fairytaleGlow {
@@ -1157,6 +1220,8 @@ mask-image: radial-gradient(
     object-fit: cover;
     transform-origin: 75% 53%;
     animation: diamondApproach 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes diamondApproach {
@@ -1187,6 +1252,8 @@ mask-image: radial-gradient(
     z-index: 2;
     opacity: 0;
     animation: diamondGlow 2s ease-in-out 5s infinite alternate;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes diamondGlow {
@@ -1220,6 +1287,8 @@ mask-image: radial-gradient(
     z-index: 3;
     opacity: 0;
     animation: diamondSparkle 2s ease-in-out 5s infinite;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes diamondSparkle {
@@ -1246,6 +1315,8 @@ mask-image: radial-gradient(
     object-fit: cover;
     transform-origin: 38% 48%;
     animation: emptyTreasure 5s ease-in-out forwards;
+    animation-delay: var(--scene-delay);
+    animation-fill-mode: both;
 }
 
 @keyframes emptyTreasure {

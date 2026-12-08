@@ -1,12 +1,64 @@
+
+/* ===================================
+   GLOBAL COLORS AND TYPOGRAPHY - KRISTINA
+   =================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:wght@400;500;600&display=swap');
+
+/* Typography Styles */
+
+h1 {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+}
+
+h2 {
+    font-family: 'Cinzel', Georgia, serif;
+    color: var(--antique-gold);
+}
+
+#story-text {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 20px;
+}
+
+
+
+/* Global Color Variables */
+:root {
+/* Primary */
+    --deep-shadow: #111827;
+    --midnight: #192235;
+    --slate-blue: #344563;
+
+    /* Secondary */
+    --steel: #485775;
+    --muted-blue: #52688C;
+    --silver-blue: #A8B8D0;
+
+    /* Accent */
+    --antique-gold: #946B12;
+    --honey-gold: #E8B45C;
+    --parchment: #F5E6C8;
+
+    /* Functional */
+    --danger: #A52A2A;
+    --success: #527A58;
+    --light-text: #F5F5F5;
+    --error-text: #FCA5A5;
+}
+
+
+
+
 /* ===================================
    HISTORY LOG STYLING - ASHIKA
    =================================== */
 
 /* Main history panel */
 #history-panel {
-    background-color: #192235;
-    color: #f5f5f5;
-    border: 2px solid #485775;
+    background-color: var(--midnight);
+    color: var(--light-text);
+    border: 2px solid var(--steel);
     border-radius: 10px;
     padding: 15px;
     width: 240px;
@@ -15,7 +67,9 @@
 }
 
 /* History heading */
+/* History heading */
 #history-panel h2 {
+    color: var(--honey-gold);
     font-size: 20px;
     text-align: center;
     margin-top: 0;
@@ -24,8 +78,8 @@
 
 /* History toggle button */
 #toggle-history {
-    background-color: #344563;
-    color: white;
+    background-color: var(--slate-blue);
+    color: var(--light-text);
     border: none;
     border-radius: 6px;
     padding: 10px;
@@ -35,14 +89,15 @@
 
 /* Button hover effect */
 #toggle-history:hover {
-    background-color: #52688c;
+    background-color: var(--honey-gold);
+    color: var(--midnight);
 }
 
 /* History entries container */
 #history-log {
     margin-top: 15px;
     padding: 10px;
-    background-color: #111827;
+    background-color: var(--deep-shadow);
     border-radius: 6px;
     max-height: 400px;
     overflow-y: auto;
@@ -52,7 +107,7 @@
 #history-log p {
     margin: 0 0 10px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid var(--steel);
     font-size: 14px;
     line-height: 1.5;
 }
@@ -85,9 +140,9 @@ body:has(#welcome-overlay:not([style*="display: none"]))::before {
     max-width: calc(100% - 32px);
     box-sizing: border-box;
     padding: 30px;
-
-    background-color: white;
-    border: 1px solid #ccc;
+    background-color: var(--parchment);
+    border: 2px solid var(--steel);
+    color: var(--midnight);
     border-radius: 8px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 
@@ -108,19 +163,34 @@ body:has(#welcome-overlay:not([style*="display: none"]))::before {
     padding: 10px;
     margin: 12px 0;
 
-    border: 1px solid #999;
-    border-radius: 4px;
-    
+    border: 1px solid var(--steel);
+    background-color: var(--light-text);
+    color: var(--midnight);
+        
 }
 
 #name-error {
-    color: #b00020;
+    color: var(--danger);
     font-size: 14px;
 }
 
-#begin-adventure {
+/* Begin Adventure and Continue buttons */
+#begin-adventure,
+#continue-button {
     padding: 12px 24px;
     cursor: pointer;
+    background-color: var(--slate-blue);
+    color: var(--light-text);
+    border: 2px solid var(--steel);
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Button hover states */
+#begin-adventure:hover,
+#continue-button:hover {
+    background-color: var(--honey-gold);
+    color: var(--midnight);
 }
 
 
@@ -131,14 +201,48 @@ body:has(#welcome-overlay:not([style*="display: none"]))::before {
 #progress-container {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
     padding: 15px 0;
+}
+
+#progress-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+#progress-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 #story-progress {
     flex: 1;
     height: 16px;
-    accent-color: #946B12;
+    accent-color: var(--antique-gold);
+    appearance: none;
+    background-color: var(--silver-blue);
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Firefox progress bar fill */
+#story-progress::-moz-progress-bar {
+    background-color: var(--antique-gold);
+}
+
+/* Chrome, Edge and Safari progress bar track */
+#story-progress::-webkit-progress-bar {
+    background-color: var(--silver-blue);
+}
+
+/* Chrome, Edge and Safari progress bar fill */
+#story-progress::-webkit-progress-value {
+    background-color: var(--antique-gold);
 }
 
 #progress-fraction {
@@ -149,7 +253,7 @@ body:has(#welcome-overlay:not([style*="display: none"]))::before {
 #progress-message {
     text-align: center;
     font-weight: bold;
-    color: #946B12;
+    color: var(--antique-gold);
     margin: 0;
 }
 
@@ -157,7 +261,7 @@ body:has(#welcome-overlay:not([style*="display: none"]))::before {
     display: none;
 }
 
-/* END STORY PROGRESS BAR */
+
 
 
 
@@ -169,11 +273,29 @@ body:has(#welcome-overlay:not([style*="display: none"]))::before {
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    color: var(--midnight);
+
+    /* Textured parchment background */
+    background-color: var(--parchment);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.18' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.30'/%3E%3C/svg%3E"),
+        radial-gradient(
+            ellipse at center,
+            #FFF4DA 0%,
+            var(--parchment) 65%,
+            #D4B78C 100%
+        );
+    background-blend-mode: multiply, normal;
 }
 
 header {
     text-align: center;
-    padding: 20px;
+    padding: 10px;
+}
+
+header h1 {
+    margin: 10px 0;
+    color: var(--antique-gold);
 }
 
 /* Three-column layout */
@@ -196,7 +318,7 @@ header {
 #story-panel {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 10px;
     min-width: 0;
 }
 
@@ -215,6 +337,8 @@ header {
 
 #story-text {
     min-height: 60px;
+    margin: 0;
+    line-height: 1.4;
 }
 
 /* Choice buttons */
@@ -228,6 +352,34 @@ header {
     width: 100%;
     min-height: 130px;
     cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+
+    background-color: var(--slate-blue);
+    color: var(--light-text);
+    border: 2px solid var(--steel);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+#choices button:hover,
+#choices button:focus-visible {
+    background-image:
+    linear-gradient(
+        rgba(17, 24, 39, 0.55),
+        rgba(17, 24, 39, 0.55)
+    ),
+    var(--choice-image);
+    color: var(--light-text);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Center a single choice while preserving its original width */
+#choices[style*="grid-template-columns: 1fr;"] {
+    grid-template-columns: calc((100% - 15px) / 2) !important;
+    justify-content: center;
 }
 
 /* Right sidebar */
@@ -241,8 +393,22 @@ header {
 #achievements-panel,
 #alerts-panel {
     padding: 15px;
-    background-color: #eee;
+    background-color: var(--midnight);
+    color: var(--light-text);
+    border: 2px solid var(--steel);
+    border-radius: 10px;
     min-height: 130px;
+}
+
+/* Right sidebar headings */
+#inventory-panel h2,
+#achievements-panel h2,
+#alerts-panel h2 {
+    color: var(--honey-gold);
+    font-size: 20px;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
 }
 
 /* Smaller screens */
@@ -265,6 +431,27 @@ header {
     }
 }
 
+#inventory-list > div,
+.achievement-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+#inventory-list img,
+.achievement-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#inventory-list span,
+.achievement-item span {
+    font-size: 14px;
+    line-height: 1.4;
+}
 
 /* ===================================
    QTE POPUP STYLING - ASHIKA
@@ -282,9 +469,9 @@ header {
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-
-    background-color: #ffffff;
-    border: 2px solid #344563;
+    background-color: var(--parchment);
+    border: 2px solid var(--slate-blue);
+    color: var(--midnight);
     border-radius: 8px;
     padding: 20px 35px;
     text-align: center;
@@ -297,8 +484,22 @@ header {
     display: block;
     font-size: 32px;
     font-weight: bold;
-    color: #a52a2a;
+    color: var(--danger);
     margin-top: 10px;
+}
+
+
+/*
+=============================
+QTE Button Effects - Lerik
+==============================
+*/
+
+#choices button.qte-active:hover,
+#choices button.qte-active:focus-visible {
+    background-image: none;
+    background-color: var(--honey-gold);
+    color: var(--midnight);
 }
 
 
@@ -330,4 +531,58 @@ header {
 #toggle-history:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 3px;
+}
+
+
+/* ===================================
+   SHORT VIEWPORT RESPONSIVE LAYOUT
+   =================================== */
+
+@media (min-width: 851px) and (max-height: 850px) {
+
+    #game-container {
+        max-width: 1000px;
+        grid-template-columns: 200px minmax(0, 1fr) 190px;
+        gap: 15px;
+        padding: 5px 15px;
+    }
+
+    #history-panel {
+        width: 100%;
+        min-height: 400px;
+    }
+
+    #image-container {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    #story-text {
+    font-size: 18px;
+    line-height: 1.35;
+    }
+
+    #story-text p {
+        margin: 0;
+    }
+
+    #progress-container {
+        padding: 5px 0;
+    }
+
+    #choices button {
+        min-height: 85px;
+    }
+
+    #right-sidebar {
+        gap: 15px;
+    }
+
+    #inventory-panel,
+    #achievements-panel,
+    #alerts-panel {
+        min-height: 100px;
+    }
+
 }
