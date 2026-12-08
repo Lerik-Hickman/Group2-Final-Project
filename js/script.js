@@ -392,7 +392,7 @@ const DATA =
                             '}\n' +
                         ']\n' +
                 '},\n' +
-            '"imagePath": "/images/scenes/Scene 15 Forget the Princess, Get the Treasure.png",\n' +
+            '"imagePath": "images/scenes/Scene 15 Forget the Princess, Get the Treasure.png",\n' +
             '"animation": "scene-15",\n' +
             '"achievement": ""\n' +
         '},\n' +
