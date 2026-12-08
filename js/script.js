@@ -781,7 +781,6 @@ function reset()
     {
         inventory[i].removeFromInventory();
     }
-    qteCounters.climbedRocks = 0;
     createdNodes = [];
     storyFlags = [];
 
